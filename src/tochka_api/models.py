@@ -16,220 +16,220 @@ class AccountDetailModel(BaseModel):
     scheme_name: Annotated[
         str,
         Field(
-            examples=['RU.CBR.AccountNumber'],
-            serialization_alias='schemeName',
-            title='Наименование схемы идентификации счёта',
+            examples=["RU.CBR.AccountNumber"],
+            serialization_alias="schemeName",
+            title="Наименование схемы идентификации счёта",
         ),
     ]
     identification: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
+            examples=["40817810802000000008/044525104"],
             max_length=40,
-            title='Уникальный и неизменный идентификатор счёта',
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
-    name: Annotated[str, Field(examples=['Основной текущий счёт'], title='Название идентификатора счёта')]
+    name: Annotated[str, Field(examples=["Основной текущий счёт"], title="Название идентификатора счёта")]
 
 
 class AccountIdentificationEnum(Enum):
-    RU_CBR_PAN = 'RU.CBR.PAN'
-    RU_CBR_CELLPHONE_NUMBER = 'RU.CBR.CellphoneNumber'
-    RU_CBR_BBAN = 'RU.CBR.BBAN'
+    RU_CBR_PAN = "RU.CBR.PAN"
+    RU_CBR_CELLPHONE_NUMBER = "RU.CBR.CellphoneNumber"
+    RU_CBR_BBAN = "RU.CBR.BBAN"
 
 
 class AcquiringChargeSubscriptionRequestModel(BaseModel):
-    amount: Annotated[float, Field(examples=['1234.00'], title='Сумма платежа')]
+    amount: Annotated[float, Field(examples=["1234.00"], title="Сумма платежа")]
 
 
 class AcquiringCreatedStatus(Enum):
-    CREATED = 'CREATED'
+    CREATED = "CREATED"
 
 
 class AcquiringPaymentMode(Enum):
-    SBP = 'sbp'
-    CARD = 'card'
-    TINKOFF = 'tinkoff'
-    DOLYAME = 'dolyame'
+    SBP = "sbp"
+    CARD = "card"
+    TINKOFF = "tinkoff"
+    DOLYAME = "dolyame"
 
 
 class AcquiringPaymentOperationRefundModel(BaseModel):
-    is_refund: Annotated[bool, Field(examples=[True], serialization_alias='isRefund', title='Оформлен ли возврат')]
+    is_refund: Annotated[bool, Field(examples=[True], serialization_alias="isRefund", title="Оформлен ли возврат")]
     operation_id: Annotated[
         str,
         Field(
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='operationId',
-            title='Идентификатор платежа',
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="operationId",
+            title="Идентификатор платежа",
         ),
     ]
-    amount: Annotated[float, Field(examples=['1234.00'], title='Сумма платежа')]
-    date: Annotated[date_aliased, Field(examples=['2025-04-11'], title='Дата запроса на возврат')]
-    order_id: Annotated[str, Field(examples=[1], serialization_alias='orderId', title='Идентификатор операции возрата')]
+    amount: Annotated[float, Field(examples=["1234.00"], title="Сумма платежа")]
+    date: Annotated[date_aliased, Field(examples=["2025-04-11"], title="Дата запроса на возврат")]
+    order_id: Annotated[str, Field(examples=[1], serialization_alias="orderId", title="Идентификатор операции возрата")]
 
 
 class AcquiringPaymentOrderRefundRequestModel(BaseModel):
     amount: Annotated[
-        float, Field(description='Не больше суммы оплаты', examples=['1234.00'], gt=0.0, title='Сумма платежа')
+        float, Field(description="Не больше суммы оплаты", examples=["1234.00"], gt=0.0, title="Сумма платежа")
     ]
 
 
 class AcquiringPaymentStatus(Enum):
-    CREATED = 'CREATED'
-    APPROVED = 'APPROVED'
-    ON_REFUND = 'ON-REFUND'
-    REFUNDED = 'REFUNDED'
-    EXPIRED = 'EXPIRED'
-    REFUNDED_PARTIALLY = 'REFUNDED_PARTIALLY'
-    AUTHORIZED = 'AUTHORIZED'
-    WAIT_FULL_PAYMENT = 'WAIT_FULL_PAYMENT'
+    CREATED = "CREATED"
+    APPROVED = "APPROVED"
+    ON_REFUND = "ON-REFUND"
+    REFUNDED = "REFUNDED"
+    EXPIRED = "EXPIRED"
+    REFUNDED_PARTIALLY = "REFUNDED_PARTIALLY"
+    AUTHORIZED = "AUTHORIZED"
+    WAIT_FULL_PAYMENT = "WAIT_FULL_PAYMENT"
 
 
 class AcquiringRetailerStatus(Enum):
-    NEW = 'NEW'
-    ADDRESS_DADATA = 'ADDRESS_DADATA'
-    OPEN_ACCOUNT = 'OPEN_ACCOUNT'
-    TWPG_SENDED = 'TWPG_SENDED'
-    RETAILER_CREATED = 'RETAILER_CREATED'
-    TERMINAL_CREATED = 'TERMINAL_CREATED'
-    FILE_SENT = 'FILE_SENT'
-    REG = 'REG'
-    CLOSE = 'CLOSE'
+    NEW = "NEW"
+    ADDRESS_DADATA = "ADDRESS_DADATA"
+    OPEN_ACCOUNT = "OPEN_ACCOUNT"
+    TWPG_SENDED = "TWPG_SENDED"
+    RETAILER_CREATED = "RETAILER_CREATED"
+    TERMINAL_CREATED = "TERMINAL_CREATED"
+    FILE_SENT = "FILE_SENT"
+    REG = "REG"
+    CLOSE = "CLOSE"
 
 
 class AcquiringSubscriptionPeriodInput(Enum):
-    DAY = 'Day'
-    MONTH = 'Month'
-    YEAR = 'Year'
+    DAY = "Day"
+    MONTH = "Month"
+    YEAR = "Year"
 
 
 class AcquiringSubscriptionPeriodOutput(Enum):
-    DAY = 'Day'
-    MONTH = 'Month'
-    YEAR = 'Year'
-    QUARTER = 'Quarter'
+    DAY = "Day"
+    MONTH = "Month"
+    YEAR = "Year"
+    QUARTER = "Quarter"
 
 
 class AcquiringSubscriptionStatus(Enum):
-    ACTIVE = 'Active'
-    CANCELLED = 'Cancelled'
-    COMPLETED = 'Completed'
-    EXPIRED = 'Expired'
-    FAILED = 'Failed'
-    PAST_DUE = 'PastDue'
-    PREPARING = 'Preparing'
-    REFUSED = 'Refused'
-    REJECTED = 'Rejected'
-    SUSPENDED = 'Suspended'
-    TRIAL = 'Trial'
+    ACTIVE = "Active"
+    CANCELLED = "Cancelled"
+    COMPLETED = "Completed"
+    EXPIRED = "Expired"
+    FAILED = "Failed"
+    PAST_DUE = "PastDue"
+    PREPARING = "Preparing"
+    REFUSED = "Refused"
+    REJECTED = "Rejected"
+    SUSPENDED = "Suspended"
+    TRIAL = "Trial"
 
 
 class AcquiringSubscriptionStatusInput(Enum):
-    CANCELLED = 'Cancelled'
+    CANCELLED = "Cancelled"
 
 
 class ActivateCashboxQrCodeRequestModel(BaseModel):
-    amount: Annotated[int, Field(examples=['500000'], gt=0, lt=1000000000000, title='Сумма в копейках.')]
-    currency: Annotated[str | None, Field(description='Валюта операции', title='Currency')] = 'RUB'
+    amount: Annotated[int, Field(examples=["500000"], gt=0, lt=1000000000000, title="Сумма в копейках.")]
+    currency: Annotated[str | None, Field(description="Валюта операции", title="Currency")] = "RUB"
     payment_purpose: Annotated[
         str | None,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ] = None
-    ttl: Annotated[int | None, Field(examples=[7], ge=5, le=20, title='Период использования QR-кода в минутах')] = 5
+    ttl: Annotated[int | None, Field(examples=[7], ge=5, le=20, title="Период использования QR-кода в минутах")] = 5
 
 
 class ActivateCashboxQrCodeResponseModel(BaseModel):
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
-    amount: Annotated[int, Field(examples=[0], title='Сумма в копейках')]
-    currency: Annotated[str | None, Field(examples=['RUB'], title='Валюта операции')] = 'RUB'
+    amount: Annotated[int, Field(examples=[0], title="Сумма в копейках")]
+    currency: Annotated[str | None, Field(examples=["RUB"], title="Валюта операции")] = "RUB"
     params_id: Annotated[
-        str, Field(serialization_alias='paramsId', title='Идентификатор активных значений параметров QR-кода')
+        str, Field(serialization_alias="paramsId", title="Идентификатор активных значений параметров QR-кода")
     ]
     payment_purpose: Annotated[
         str | None,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ] = None
 
 
 class BalanceAmountModel(BaseModel):
-    amount: Annotated[float, Field(examples=[1234.56], title='Сумма')]
-    currency: Annotated[str, Field(examples=['RUB'], title='Валюта ведения счета. Используется стандарт ISO 4217')]
+    amount: Annotated[float, Field(examples=[1234.56], title="Сумма")]
+    currency: Annotated[str, Field(examples=["RUB"], title="Валюта ведения счета. Используется стандарт ISO 4217")]
 
 
 class BooleanResponse(BaseModel):
-    result: Annotated[bool, Field(examples=[True], title='Статус операции')]
+    result: Annotated[bool, Field(examples=[True], title="Статус операции")]
 
 
 class CapabilitiesEnum(Enum):
-    FIELD_001 = '001'
-    FIELD_010 = '010'
-    FIELD_011 = '011'
-    FIELD_100 = '100'
-    FIELD_101 = '101'
-    FIELD_110 = '110'
-    FIELD_111 = '111'
+    FIELD_001 = "001"
+    FIELD_010 = "010"
+    FIELD_011 = "011"
+    FIELD_100 = "100"
+    FIELD_101 = "101"
+    FIELD_110 = "110"
+    FIELD_111 = "111"
 
 
 class CardTransactionAmountModel(BaseModel):
-    amount: Annotated[float, Field(description='Сумма транзакции', examples=[1234.56], title='Amount')]
+    amount: Annotated[float, Field(description="Сумма транзакции", examples=[1234.56], title="Amount")]
     currency: Annotated[
-        str, Field(description='Валюта транзакции, используется ISO 4217', examples=['RUB'], title='Currency')
+        str, Field(description="Валюта транзакции, используется ISO 4217", examples=["RUB"], title="Currency")
     ]
 
 
 class CardTransactionTerminalData(BaseModel):
-    city: Annotated[str | None, Field(description='Город терминала', examples=['Perm'], title='City')] = None
-    location: Annotated[str | None, Field(description='Адрес терминала', examples=['Ekaterinburg'], title='Location')] = (
-        None
-    )
-    owner: Annotated[str | None, Field(description='Название торговой точки', title='Owner')] = None
+    city: Annotated[str | None, Field(description="Город терминала", examples=["Perm"], title="City")] = None
+    location: Annotated[
+        str | None, Field(description="Адрес терминала", examples=["Ekaterinburg"], title="Location")
+    ] = None
+    owner: Annotated[str | None, Field(description="Название торговой точки", title="Owner")] = None
 
 
 class CashAccountInfoModel(BaseModel):
     scheme_name: Annotated[
         AccountIdentificationEnum,
-        Field(examples=['RU.CBR.PAN'], serialization_alias='schemeName', title='Название схемы'),
+        Field(examples=["RU.CBR.PAN"], serialization_alias="schemeName", title="Название схемы"),
     ]
     identification: Annotated[
         str | None,
         Field(
-            examples=['60000000000000000001'],
+            examples=["60000000000000000001"],
             max_length=256,
-            title='Идентификатор счета(может отсутствовать в валютном платеже)',
+            title="Идентификатор счета(может отсутствовать в валютном платеже)",
         ),
     ] = None
 
 
 class CashboxQrCodeOutputCommission(BaseModel):
-    mcc: Annotated[str | None, Field(title='MCC код')] = None
-    percent: Annotated[float | None, Field(title='Размер комиссии в процентах')] = None
-    description: Annotated[str | None, Field(title='Описание')] = None
+    mcc: Annotated[str | None, Field(title="MCC код")] = None
+    percent: Annotated[float | None, Field(title="Размер комиссии в процентах")] = None
+    description: Annotated[str | None, Field(title="Описание")] = None
 
 
 class ChangeCashboxQRCodeAccountRequestModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
 
@@ -238,87 +238,87 @@ class ChangeCashboxQRCodeAccountResponseModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
 
 
 class ConsentStatusEnum(Enum):
-    AWAITING_AUTHORISATION = 'AwaitingAuthorisation'
-    AUTHORISED = 'Authorised'
-    REJECTED = 'Rejected'
-    REVOKED = 'Revoked'
+    AWAITING_AUTHORISATION = "AwaitingAuthorisation"
+    AUTHORISED = "Authorised"
+    REJECTED = "Rejected"
+    REVOKED = "Revoked"
 
 
 class ConsentTypeEnum(Enum):
-    READ_ACCOUNTS_BASIC = 'ReadAccountsBasic'
-    READ_ACCOUNTS_DETAIL = 'ReadAccountsDetail'
-    READ_BALANCES = 'ReadBalances'
-    READ_STATEMENTS = 'ReadStatements'
-    READ_TRANSACTIONS_BASIC = 'ReadTransactionsBasic'
-    READ_TRANSACTIONS_CREDITS = 'ReadTransactionsCredits'
-    READ_TRANSACTIONS_DEBITS = 'ReadTransactionsDebits'
-    READ_TRANSACTIONS_DETAIL = 'ReadTransactionsDetail'
-    READ_CUSTOMER_DATA = 'ReadCustomerData'
-    READ_SBP_DATA = 'ReadSBPData'
-    EDIT_SBP_DATA = 'EditSBPData'
-    READ_SBP_DATA1_C = 'ReadSBPData1C'
-    EDIT_SBP_DATA1_C = 'EditSBPData1C'
-    CREATE_PAYMENT_FOR_SIGN = 'CreatePaymentForSign'
-    CREATE_PAYMENT_ORDER = 'CreatePaymentOrder'
-    READ_ACQUIRING_DATA = 'ReadAcquiringData'
-    MAKE_ACQUIRING_OPERATION = 'MakeAcquiringOperation'
-    MANAGE_INVOICE_DATA = 'ManageInvoiceData'
-    MANAGE_WEBHOOK_DATA = 'ManageWebhookData'
-    MAKE_CUSTOMER = 'MakeCustomer'
-    MANAGE_GUARANTEE = 'ManageGuarantee'
+    READ_ACCOUNTS_BASIC = "ReadAccountsBasic"
+    READ_ACCOUNTS_DETAIL = "ReadAccountsDetail"
+    READ_BALANCES = "ReadBalances"
+    READ_STATEMENTS = "ReadStatements"
+    READ_TRANSACTIONS_BASIC = "ReadTransactionsBasic"
+    READ_TRANSACTIONS_CREDITS = "ReadTransactionsCredits"
+    READ_TRANSACTIONS_DEBITS = "ReadTransactionsDebits"
+    READ_TRANSACTIONS_DETAIL = "ReadTransactionsDetail"
+    READ_CUSTOMER_DATA = "ReadCustomerData"
+    READ_SBP_DATA = "ReadSBPData"
+    EDIT_SBP_DATA = "EditSBPData"
+    READ_SBP_DATA1_C = "ReadSBPData1C"
+    EDIT_SBP_DATA1_C = "EditSBPData1C"
+    CREATE_PAYMENT_FOR_SIGN = "CreatePaymentForSign"
+    CREATE_PAYMENT_ORDER = "CreatePaymentOrder"
+    READ_ACQUIRING_DATA = "ReadAcquiringData"
+    MAKE_ACQUIRING_OPERATION = "MakeAcquiringOperation"
+    MANAGE_INVOICE_DATA = "ManageInvoiceData"
+    MANAGE_WEBHOOK_DATA = "ManageWebhookData"
+    MAKE_CUSTOMER = "MakeCustomer"
+    MANAGE_GUARANTEE = "ManageGuarantee"
 
 
 class ContractorInfoModel(BaseModel):
-    inn: Annotated[str | None, Field(examples=['660000000000'], max_length=12, title='ИНН контрагента')] = None
+    inn: Annotated[str | None, Field(examples=["660000000000"], max_length=12, title="ИНН контрагента")] = None
     name: Annotated[
-        str | None, Field(examples=['Индивидуальный Предприниматель Тест'], title='Наименование контрагента')
+        str | None, Field(examples=["Индивидуальный Предприниматель Тест"], title="Наименование контрагента")
     ] = None
-    kpp: Annotated[str | None, Field(examples=['660000000'], max_length=9, title='КПП контрагента')] = None
+    kpp: Annotated[str | None, Field(examples=["660000000"], max_length=9, title="КПП контрагента")] = None
 
 
 class CounterpartTypeEnum(Enum):
-    IP = 'ip'
-    COMPANY = 'company'
+    IP = "ip"
+    COMPANY = "company"
 
 
 class CustomerCodeAndBankCode(BaseModel):
     customer_code: Annotated[
         str,
-        Field(examples=['300000092'], max_length=9, serialization_alias='customerCode', title='Уникальный код клиента'),
+        Field(examples=["300000092"], max_length=9, serialization_alias="customerCode", title="Уникальный код клиента"),
     ]
     bank_code: Annotated[
         str,
-        Field(examples=['044525104'], max_length=9, min_length=9, serialization_alias='bankCode', title='БИК банка'),
+        Field(examples=["044525104"], max_length=9, min_length=9, serialization_alias="bankCode", title="БИК банка"),
     ]
 
 
 class CustomerCodeAndBankCodeRequest(BaseModel):
-    data: Annotated[CustomerCodeAndBankCode, Field(serialization_alias='Data')]
+    data: Annotated[CustomerCodeAndBankCode, Field(serialization_alias="Data")]
 
 
 class DocumentCreateResponse(BaseModel):
     document_id: Annotated[
         str,
         Field(
-            examples=['1cf95c4f-e794-4407-bac4-0829f19bd2be'],
-            serialization_alias='documentId',
-            title='Уникальный идентификатор документа',
+            examples=["1cf95c4f-e794-4407-bac4-0829f19bd2be"],
+            serialization_alias="documentId",
+            title="Уникальный идентификатор документа",
         ),
     ]
 
@@ -327,22 +327,22 @@ class ErrorModel(BaseModel):
     error_code: Annotated[
         str,
         Field(
-            examples=['HTTPInternalError'],
-            serialization_alias='errorCode',
-            title='Низкоуровневое текстовое описание ошибки',
+            examples=["HTTPInternalError"],
+            serialization_alias="errorCode",
+            title="Низкоуровневое текстовое описание ошибки",
         ),
     ]
     message: Annotated[
         str,
         Field(
-            examples=['Something going wrong'],
+            examples=["Something going wrong"],
             max_length=603,
-            title='Описание ошибки. Обрезается если длина ошибки превышает максимальное значение',
+            title="Описание ошибки. Обрезается если длина ошибки превышает максимальное значение",
         ),
     ]
     url: Annotated[
         str,
-        Field(examples=['"http://enter.tochka.com/open-banking/docs"'], title='URL для помощи в устранении проблемы'),
+        Field(examples=['"http://enter.tochka.com/open-banking/docs"'], title="URL для помощи в устранении проблемы"),
     ]
 
 
@@ -350,200 +350,200 @@ class ErrorResponse(BaseModel):
     code: Annotated[
         str,
         Field(
-            examples=['500'],
+            examples=["500"],
             max_length=40,
-            title='Высокоуровневый текстовый код ошибки, необходимый для классификации.',
+            title="Высокоуровневый текстовый код ошибки, необходимый для классификации.",
         ),
     ]
     id: Annotated[
         str,
         Field(
-            examples=['c397b21a-d998-4c4d-9471-e60eaf816b87'],
+            examples=["c397b21a-d998-4c4d-9471-e60eaf816b87"],
             max_length=40,
-            title='Уникальный идентификатор ошибки, для целей аудита',
+            title="Уникальный идентификатор ошибки, для целей аудита",
         ),
     ]
     message: Annotated[
-        str, Field(examples=['Что-то пошло не так'], max_length=600, title='Краткое сообщение об ошибке.')
+        str, Field(examples=["Что-то пошло не так"], max_length=600, title="Краткое сообщение об ошибке.")
     ]
-    errors: Annotated[Sequence[ErrorModel], Field(serialization_alias='Errors', title='Подробное описание ошибок')]
+    errors: Annotated[Sequence[ErrorModel], Field(serialization_alias="Errors", title="Подробное описание ошибок")]
 
 
 class ExternalAccountStatusEnum(Enum):
-    ENABLED = 'Enabled'
-    DISABLED = 'Disabled'
-    DELETED = 'Deleted'
-    PRO_FORMA = 'ProForma'
-    PENDING = 'Pending'
+    ENABLED = "Enabled"
+    DISABLED = "Disabled"
+    DELETED = "Deleted"
+    PRO_FORMA = "ProForma"
+    PENDING = "Pending"
 
 
 class ExternalAccountSubTypeEnum(Enum):
-    CREDIT_CARD = 'CreditCard'
-    CURRENT_ACCOUNT = 'CurrentAccount'
-    LOAN = 'Loan'
-    MORTGAGE = 'Mortgage'
-    PRE_PAID_CARD = 'PrePaidCard'
-    SAVINGS = 'Savings'
-    SPECIAL = 'Special'
+    CREDIT_CARD = "CreditCard"
+    CURRENT_ACCOUNT = "CurrentAccount"
+    LOAN = "Loan"
+    MORTGAGE = "Mortgage"
+    PRE_PAID_CARD = "PrePaidCard"
+    SAVINGS = "Savings"
+    SPECIAL = "Special"
 
 
 class ExternalAcquiringPaymentTypeEnum(Enum):
-    SBP = 'sbp'
-    CARD = 'card'
-    TINKOFF = 'tinkoff'
-    DOLYAME = 'dolyame'
+    SBP = "sbp"
+    CARD = "card"
+    TINKOFF = "tinkoff"
+    DOLYAME = "dolyame"
 
 
 class ExternalBalanceStaticTypeEnum(Enum):
-    OPENING_AVAILABLE = 'OpeningAvailable'
-    CLOSING_AVAILABLE = 'ClosingAvailable'
-    EXPECTED = 'Expected'
-    OVERDRAFT_AVAILABLE = 'OverdraftAvailable'
+    OPENING_AVAILABLE = "OpeningAvailable"
+    CLOSING_AVAILABLE = "ClosingAvailable"
+    EXPECTED = "Expected"
+    OVERDRAFT_AVAILABLE = "OverdraftAvailable"
 
 
 class ExternalBalanceTypeEnum(Enum):
-    CREDIT = 'Credit'
-    DEBIT = 'Debit'
+    CREDIT = "Credit"
+    DEBIT = "Debit"
 
 
 class ExternalConsentTypeEnum(Enum):
-    READ_ACCOUNTS_BASIC = 'ReadAccountsBasic'
-    READ_ACCOUNTS_DETAIL = 'ReadAccountsDetail'
-    READ_BALANCES = 'ReadBalances'
-    READ_STATEMENTS = 'ReadStatements'
-    READ_TRANSACTIONS_BASIC = 'ReadTransactionsBasic'
-    READ_TRANSACTIONS_CREDITS = 'ReadTransactionsCredits'
-    READ_TRANSACTIONS_DEBITS = 'ReadTransactionsDebits'
-    READ_TRANSACTIONS_DETAIL = 'ReadTransactionsDetail'
-    READ_CUSTOMER_DATA = 'ReadCustomerData'
-    READ_SBP_DATA = 'ReadSBPData'
-    EDIT_SBP_DATA = 'EditSBPData'
-    CREATE_PAYMENT_FOR_SIGN = 'CreatePaymentForSign'
-    CREATE_PAYMENT_ORDER = 'CreatePaymentOrder'
-    READ_ACQUIRING_DATA = 'ReadAcquiringData'
-    MAKE_ACQUIRING_OPERATION = 'MakeAcquiringOperation'
-    MANAGE_INVOICE_DATA = 'ManageInvoiceData'
-    MANAGE_WEBHOOK_DATA = 'ManageWebhookData'
-    MAKE_CUSTOMER = 'MakeCustomer'
-    MANAGE_GUARANTEE = 'ManageGuarantee'
+    READ_ACCOUNTS_BASIC = "ReadAccountsBasic"
+    READ_ACCOUNTS_DETAIL = "ReadAccountsDetail"
+    READ_BALANCES = "ReadBalances"
+    READ_STATEMENTS = "ReadStatements"
+    READ_TRANSACTIONS_BASIC = "ReadTransactionsBasic"
+    READ_TRANSACTIONS_CREDITS = "ReadTransactionsCredits"
+    READ_TRANSACTIONS_DEBITS = "ReadTransactionsDebits"
+    READ_TRANSACTIONS_DETAIL = "ReadTransactionsDetail"
+    READ_CUSTOMER_DATA = "ReadCustomerData"
+    READ_SBP_DATA = "ReadSBPData"
+    EDIT_SBP_DATA = "EditSBPData"
+    CREATE_PAYMENT_FOR_SIGN = "CreatePaymentForSign"
+    CREATE_PAYMENT_ORDER = "CreatePaymentOrder"
+    READ_ACQUIRING_DATA = "ReadAcquiringData"
+    MAKE_ACQUIRING_OPERATION = "MakeAcquiringOperation"
+    MANAGE_INVOICE_DATA = "ManageInvoiceData"
+    MANAGE_WEBHOOK_DATA = "ManageWebhookData"
+    MAKE_CUSTOMER = "MakeCustomer"
+    MANAGE_GUARANTEE = "ManageGuarantee"
 
 
 class ExternalCreditDebitIndicatorEnum(Enum):
-    CREDIT = 'Credit'
-    DEBIT = 'Debit'
+    CREDIT = "Credit"
+    DEBIT = "Debit"
 
 
 class ExternalTransactionStatusEnum(Enum):
-    BOOKED = 'Booked'
-    PENDING = 'Pending'
+    BOOKED = "Booked"
+    PENDING = "Pending"
 
 
 class ExternalTransationTypeEnum(Enum):
-    НЕОПРЕДЕЛЕННОЕ_ЗНАЧЕНИЕ = 'Неопределенное значение'
-    ПЛАТЕЖНОЕ_ПОРУЧЕНИЕ = 'Платежное поручение'
-    ПЛАТЕЖНОЕ_ТРЕБОВАНИЕ = 'Платежное требование'
-    ДЕНЕЖНЫЙ_ЧЕК__РКО = 'Денежный чек, РКО'
-    ОБЪЯВЛЕНИЕ_НА_ВЗНОС_НАЛИЧНЫМИ__ПКО = 'Объявление на взнос наличными, ПКО'
-    ТРЕБОВАНИЕ_ПОРУЧЕНИЕ = 'Требование-поручение'
-    ИНКАССОВОЕ_ПОРУЧЕНИЕ = 'Инкассовое поручение'
-    РАСЧЕТНЫЙ_ЧЕК = 'Расчетный чек'
-    АККРЕДИТИВ = 'Аккредитив'
-    МЕМОРИАЛЬНЫЙ_ОРДЕР = 'Мемориальный ордер'
-    ПОГАШЕНИЕ_КРЕДИТА = 'Погашение кредита'
-    ВЫДАЧА_КРЕДИТА = 'Выдача кредита'
-    АВИЗО = 'Авизо'
-    БАНКОВСКИЕ_КАРТЫ = 'Банковские карты'
-    ПЛАТЕЖНЫЙ_ОРДЕР = 'Платежный ордер'
-    БАНКОВСКИЙ_ОРДЕР = 'Банковский ордер'
-    ОРДЕР_ПО_ПЕРЕДАЧЕ_ЦЕННОСТЕЙ = 'Ордер по передаче ценностей'
-    ПРОГРАММНЫЙ_ОРДЕР = 'Программный ордер'
-    ИМПОРТИРОВАННАЯ_ЗАПИСЬ = 'Импортированная запись'
+    НЕОПРЕДЕЛЕННОЕ_ЗНАЧЕНИЕ = "Неопределенное значение"
+    ПЛАТЕЖНОЕ_ПОРУЧЕНИЕ = "Платежное поручение"
+    ПЛАТЕЖНОЕ_ТРЕБОВАНИЕ = "Платежное требование"
+    ДЕНЕЖНЫЙ_ЧЕК__РКО = "Денежный чек, РКО"
+    ОБЪЯВЛЕНИЕ_НА_ВЗНОС_НАЛИЧНЫМИ__ПКО = "Объявление на взнос наличными, ПКО"
+    ТРЕБОВАНИЕ_ПОРУЧЕНИЕ = "Требование-поручение"
+    ИНКАССОВОЕ_ПОРУЧЕНИЕ = "Инкассовое поручение"
+    РАСЧЕТНЫЙ_ЧЕК = "Расчетный чек"
+    АККРЕДИТИВ = "Аккредитив"
+    МЕМОРИАЛЬНЫЙ_ОРДЕР = "Мемориальный ордер"
+    ПОГАШЕНИЕ_КРЕДИТА = "Погашение кредита"
+    ВЫДАЧА_КРЕДИТА = "Выдача кредита"
+    АВИЗО = "Авизо"
+    БАНКОВСКИЕ_КАРТЫ = "Банковские карты"
+    ПЛАТЕЖНЫЙ_ОРДЕР = "Платежный ордер"
+    БАНКОВСКИЙ_ОРДЕР = "Банковский ордер"
+    ОРДЕР_ПО_ПЕРЕДАЧЕ_ЦЕННОСТЕЙ = "Ордер по передаче ценностей"
+    ПРОГРАММНЫЙ_ОРДЕР = "Программный ордер"
+    ИМПОРТИРОВАННАЯ_ЗАПИСЬ = "Импортированная запись"
 
 
 class ExternalTypeEnum(Enum):
-    BUSINESS = 'Business'
-    PERSONAL = 'Personal'
+    BUSINESS = "Business"
+    PERSONAL = "Personal"
 
 
 class FinancialInstitutionIdentificationEnum(Enum):
-    RU_CBR_BICFI = 'RU.CBR.BICFI'
-    RU_CBR_BIK = 'RU.CBR.BIK'
+    RU_CBR_BICFI = "RU.CBR.BICFI"
+    RU_CBR_BIK = "RU.CBR.BIK"
 
 
 class GetCashboxQRCodeListResponseItemModel(BaseModel):
     payload: Annotated[
         str,
         Field(
-            examples=['https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2'],
-            title='Payload зарегистрированного QR-кода в СБП',
+            examples=["https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2"],
+            title="Payload зарегистрированного QR-кода в СБП",
         ),
     ]
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     merchant_id: Annotated[
         str,
-        Field(examples=['MF0000000001'], max_length=12, serialization_alias='merchantId', title='Идентификатор ТСП'),
+        Field(examples=["MF0000000001"], max_length=12, serialization_alias="merchantId", title="Идентификатор ТСП"),
     ]
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
     created_at: Annotated[
         str,
-        Field(examples=['2019-01-01T06:06:06.364+00:00'], serialization_alias='createdAt', title='Время регистрации'),
+        Field(examples=["2019-01-01T06:06:06.364+00:00"], serialization_alias="createdAt", title="Время регистрации"),
     ]
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
-    amount: Annotated[int | None, Field(examples=[0], title='Сумма в копейках')] = None
-    currency: Annotated[str | None, Field(examples=['RUB'], title='Валюта операции')] = None
+    amount: Annotated[int | None, Field(examples=[0], title="Сумма в копейках")] = None
+    currency: Annotated[str | None, Field(examples=["RUB"], title="Валюта операции")] = None
     payment_purpose: Annotated[
         str | None,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ] = None
     params_id: Annotated[
         str | None,
         Field(
-            examples=['AS331309594501970709180285778247'],
-            serialization_alias='paramsId',
-            title='Идентификатор активных значений параметров QR-кода',
+            examples=["AS331309594501970709180285778247"],
+            serialization_alias="paramsId",
+            title="Идентификатор активных значений параметров QR-кода",
         ),
     ] = None
-    ttl: Annotated[int | None, Field(examples=[20], title='Период использования в минутах')] = None
-    commission: Annotated[CashboxQrCodeOutputCommission | None, Field(title='Комиссия')] = None
+    ttl: Annotated[int | None, Field(examples=[20], title="Период использования в минутах")] = None
+    commission: Annotated[CashboxQrCodeOutputCommission | None, Field(title="Комиссия")] = None
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/success'],
-            serialization_alias='redirectUrl',
-            title='Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП',
+            examples=["https://example.com/success"],
+            serialization_alias="redirectUrl",
+            title="Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП",
         ),
     ] = None
 
 
 class GetCashboxQRCodeListResponseModel(BaseModel):
     qr_codes: Annotated[
-        Sequence[GetCashboxQRCodeListResponseItemModel], Field(serialization_alias='qrCodes', title='Список QR-кодов')
+        Sequence[GetCashboxQRCodeListResponseItemModel], Field(serialization_alias="qrCodes", title="Список QR-кодов")
     ]
 
 
@@ -551,20 +551,20 @@ class HTTPNotFound(BaseModel):
     error_code: Annotated[
         str,
         Field(
-            examples=['HTTPNotFound'], serialization_alias='errorCode', title='Низкоуровневое текстовое описание ошибки'
+            examples=["HTTPNotFound"], serialization_alias="errorCode", title="Низкоуровневое текстовое описание ошибки"
         ),
     ]
     message: Annotated[
         str,
         Field(
-            examples=['Something going wrong'],
+            examples=["Something going wrong"],
             max_length=603,
-            title='Описание ошибки. Обрезается если длина ошибки превышает максимальное значение',
+            title="Описание ошибки. Обрезается если длина ошибки превышает максимальное значение",
         ),
     ]
     url: Annotated[
         str,
-        Field(examples=['"http://enter.tochka.com/open-banking/docs"'], title='URL для помощи в устранении проблемы'),
+        Field(examples=['"http://enter.tochka.com/open-banking/docs"'], title="URL для помощи в устранении проблемы"),
     ]
 
 
@@ -572,474 +572,474 @@ class HTTPNotFoundResponse(BaseModel):
     code: Annotated[
         str,
         Field(
-            examples=['404'],
+            examples=["404"],
             max_length=40,
-            title='Высокоуровневый текстовый код ошибки, необходимый для классификации.',
+            title="Высокоуровневый текстовый код ошибки, необходимый для классификации.",
         ),
     ]
     id: Annotated[
         str,
         Field(
-            examples=['c397b21a-d998-4c4d-9471-e60eaf816b87'],
+            examples=["c397b21a-d998-4c4d-9471-e60eaf816b87"],
             max_length=40,
-            title='Уникальный идентификатор ошибки, для целей аудита',
+            title="Уникальный идентификатор ошибки, для целей аудита",
         ),
     ]
     message: Annotated[
-        str, Field(examples=['Что-то пошло не так'], max_length=600, title='Краткое сообщение об ошибке.')
+        str, Field(examples=["Что-то пошло не так"], max_length=600, title="Краткое сообщение об ошибке.")
     ]
-    errors: Annotated[Sequence[HTTPNotFound], Field(serialization_alias='Errors', title='Errors')]
+    errors: Annotated[Sequence[HTTPNotFound], Field(serialization_alias="Errors", title="Errors")]
 
 
 class LinkModel(BaseModel):
-    self: Annotated[AnyUrl, Field(examples=['https://enter.tochka.com/uapi'], title='Self')]
+    self: Annotated[AnyUrl, Field(examples=["https://enter.tochka.com/uapi"], title="Self")]
 
 
 class Measure(Enum):
-    Г_ = 'г.'
-    КГ_ = 'кг.'
-    Т_ = 'т.'
-    СМ_ = 'см.'
-    ДМ_ = 'дм.'
-    М_ = 'м.'
-    СМ2_ = 'см2.'
-    ДМ2_ = 'дм2.'
-    М2_ = 'м2.'
-    МЛ_ = 'мл.'
-    Л_ = 'л.'
-    М3 = 'м3'
-    КВТ_Ч_ = 'кВт.ч.'
-    ГКАЛ_ = 'Гкал.'
-    ДН_ = 'дн.'
-    Ч_ = 'ч.'
-    МИН_ = 'мин.'
-    СЕК_ = 'сек.'
-    КБ_ = 'Кб.'
-    МБ_ = 'Мб.'
-    ГБ_ = 'Гб.'
-    ТБ_ = 'Тб.'
-    ШТ_ = 'шт.'
+    Г_ = "г."
+    КГ_ = "кг."
+    Т_ = "т."
+    СМ_ = "см."
+    ДМ_ = "дм."
+    М_ = "м."
+    СМ2_ = "см2."
+    ДМ2_ = "дм2."
+    М2_ = "м2."
+    МЛ_ = "мл."
+    Л_ = "л."
+    М3 = "м3"
+    КВТ_Ч_ = "кВт.ч."
+    ГКАЛ_ = "Гкал."
+    ДН_ = "дн."
+    Ч_ = "ч."
+    МИН_ = "мин."
+    СЕК_ = "сек."
+    КБ_ = "Кб."
+    МБ_ = "Мб."
+    ГБ_ = "Гб."
+    ТБ_ = "Тб."
+    ШТ_ = "шт."
 
 
 class MediaTypeEnum(Enum):
-    IMAGE_PNG = 'image/png'
-    IMAGE_SVG_XML = 'image/svg+xml'
+    IMAGE_PNG = "image/png"
+    IMAGE_SVG_XML = "image/svg+xml"
 
 
 class MerchantId(BaseModel):
     merchant_id: Annotated[
         str,
-        Field(examples=['MF0000000001'], max_length=12, serialization_alias='merchantId', title='Идентификатор ТСП'),
+        Field(examples=["MF0000000001"], max_length=12, serialization_alias="merchantId", title="Идентификатор ТСП"),
     ]
 
 
 class MetaModel(BaseModel):
-    total_pages: Annotated[int, Field(examples=[1], serialization_alias='totalPages', title='Totalpages')]
+    total_pages: Annotated[int, Field(examples=[1], serialization_alias="totalPages", title="Totalpages")]
 
 
 class NdsKindEnum(Enum):
-    NDS_0 = 'nds_0'
-    NDS_5 = 'nds_5'
-    NDS_7 = 'nds_7'
-    NDS_10 = 'nds_10'
-    NDS_22 = 'nds_22'
-    WITHOUT_NDS = 'without_nds'
+    NDS_0 = "nds_0"
+    NDS_5 = "nds_5"
+    NDS_7 = "nds_7"
+    NDS_10 = "nds_10"
+    NDS_22 = "nds_22"
+    WITHOUT_NDS = "without_nds"
 
 
 class OptionalLegalId(BaseModel):
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
 
 
 class OrderType(Enum):
-    REFUND = 'refund'
-    APPROVAL = 'approval'
-    AUTHORIZED = 'authorized'
+    REFUND = "refund"
+    APPROVAL = "approval"
+    AUTHORIZED = "authorized"
 
 
 class PaginatedLinkModel(BaseModel):
-    self: Annotated[AnyUrl, Field(examples=['https://enter.tochka.com/uapi'], title='Self')]
-    first: Annotated[AnyUrl | None, Field(examples=['https://enter.tochka.com/uapi'], title='First')] = None
-    prev: Annotated[AnyUrl | None, Field(examples=['https://enter.tochka.com/uapi'], title='Prev')] = None
-    next: Annotated[AnyUrl | None, Field(examples=['https://enter.tochka.com/uapi'], title='Next')] = None
-    last: Annotated[AnyUrl | None, Field(examples=['https://enter.tochka.com/uapi'], title='Last')] = None
+    self: Annotated[AnyUrl, Field(examples=["https://enter.tochka.com/uapi"], title="Self")]
+    first: Annotated[AnyUrl | None, Field(examples=["https://enter.tochka.com/uapi"], title="First")] = None
+    prev: Annotated[AnyUrl | None, Field(examples=["https://enter.tochka.com/uapi"], title="Prev")] = None
+    next: Annotated[AnyUrl | None, Field(examples=["https://enter.tochka.com/uapi"], title="Next")] = None
+    last: Annotated[AnyUrl | None, Field(examples=["https://enter.tochka.com/uapi"], title="Last")] = None
 
 
 class PaymentForSignListItemModel(BaseModel):
     account_code: Annotated[
         str | None,
         Field(
-            examples=['40702810840020002503'],
+            examples=["40702810840020002503"],
             max_length=20,
             min_length=20,
-            serialization_alias='accountCode',
-            title='Номер счёта отправителя',
+            serialization_alias="accountCode",
+            title="Номер счёта отправителя",
         ),
     ] = None
     bank_code: Annotated[
         str | None,
         Field(
-            examples=['044525104'], max_length=9, min_length=9, serialization_alias='bankCode', title='БИК отправителя'
+            examples=["044525104"], max_length=9, min_length=9, serialization_alias="bankCode", title="БИК отправителя"
         ),
     ] = None
     counterparty_bank_bic: Annotated[
         str,
         Field(
-            examples=['044525104'],
+            examples=["044525104"],
             max_length=9,
             min_length=9,
-            serialization_alias='counterpartyBankBic',
-            title='БИК получателя',
+            serialization_alias="counterpartyBankBic",
+            title="БИК получателя",
         ),
     ]
     counterparty_account_number: Annotated[
         str,
         Field(
-            examples=['40702810840020002504'],
+            examples=["40702810840020002504"],
             max_length=20,
             min_length=20,
-            serialization_alias='counterpartyAccountNumber',
-            title='Счёт получателя',
+            serialization_alias="counterpartyAccountNumber",
+            title="Счёт получателя",
         ),
     ]
     counterparty_inn: Annotated[
         str | None,
         Field(
             description='Допустимые значения "0", 10 или 12 значное число',
-            examples=['5001038736'],
-            serialization_alias='counterpartyINN',
-            title='ИНН получателя длинна строки',
+            examples=["5001038736"],
+            serialization_alias="counterpartyINN",
+            title="ИНН получателя длинна строки",
         ),
     ] = None
     counterparty_kpp: Annotated[
         str | None,
         Field(
             description='Допустимые значения "0" или 9 значное число',
-            examples=['500101001'],
-            serialization_alias='counterpartyKPP',
-            title='КПП получателя',
+            examples=["500101001"],
+            serialization_alias="counterpartyKPP",
+            title="КПП получателя",
         ),
     ] = None
     counterparty_name: Annotated[
         str,
         Field(
             examples=['ООО "БАЙКАЛ-СЕРВИС ТК"'],
-            serialization_alias='counterpartyName',
-            title='Наименование получателя платежа',
+            serialization_alias="counterpartyName",
+            title="Наименование получателя платежа",
         ),
     ]
     payment_amount: Annotated[
-        float, Field(examples=[700.33], serialization_alias='paymentAmount', title='Сумма платежа')
+        float, Field(examples=[700.33], serialization_alias="paymentAmount", title="Сумма платежа")
     ]
     payment_date: Annotated[
         AwareDatetime,
-        Field(examples=['2018-03-29'], serialization_alias='paymentDate', title='Дата последней смены статуса платежа'),
+        Field(examples=["2018-03-29"], serialization_alias="paymentDate", title="Дата последней смены статуса платежа"),
     ]
     payment_number: Annotated[
         str | None,
         Field(
-            examples=['9195'], max_length=6, min_length=1, serialization_alias='paymentNumber', title='Номер платежа'
+            examples=["9195"], max_length=6, min_length=1, serialization_alias="paymentNumber", title="Номер платежа"
         ),
     ] = None
     payment_purpose: Annotated[
         str,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=210,
             min_length=1,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ]
     payer_inn: Annotated[
         str | None,
         Field(
             description='Допустимые значения "0", 10 или 12 значное число',
-            examples=['5001038736'],
-            serialization_alias='payerINN',
-            title='ИНН за кого платят',
+            examples=["5001038736"],
+            serialization_alias="payerINN",
+            title="ИНН за кого платят",
         ),
     ] = None
     payer_kpp: Annotated[
         str | None,
         Field(
             description='Допустимые значения "0" или 9 значное число',
-            examples=['500101001'],
-            serialization_alias='payerKPP',
-            title='КПП за кого платят',
+            examples=["500101001"],
+            serialization_alias="payerKPP",
+            title="КПП за кого платят",
         ),
     ] = None
     counterparty_bank_corr_account: Annotated[
         str | None,
         Field(
-            examples=['30101810745374525104'],
+            examples=["30101810745374525104"],
             max_length=20,
             min_length=20,
-            serialization_alias='counterpartyBankCorrAccount',
-            title='Кор. счёт банка получателя',
+            serialization_alias="counterpartyBankCorrAccount",
+            title="Кор. счёт банка получателя",
         ),
     ] = None
     payment_priority: Annotated[
         str | None,
         Field(
-            examples=['5'], max_length=1, min_length=1, serialization_alias='paymentPriority', title='Приоритет платежа'
+            examples=["5"], max_length=1, min_length=1, serialization_alias="paymentPriority", title="Приоритет платежа"
         ),
-    ] = '5'
+    ] = "5"
     code_purpose: Annotated[
-        str | None, Field(examples=['1'], max_length=1, serialization_alias='codePurpose', title='Поле 20')
+        str | None, Field(examples=["1"], max_length=1, serialization_alias="codePurpose", title="Поле 20")
     ] = None
     supplier_bill_id: Annotated[
-        str | None, Field(examples=['1'], serialization_alias='supplierBillId', title='Код УИН (поле 22)')
+        str | None, Field(examples=["1"], serialization_alias="supplierBillId", title="Код УИН (поле 22)")
     ] = None
     budget_payment_code: Annotated[
         str | None,
-        Field(examples=['1'], serialization_alias='budgetPaymentCode', title='Код выплат из бюджета на ФЛ (поле 110)'),
+        Field(examples=["1"], serialization_alias="budgetPaymentCode", title="Код выплат из бюджета на ФЛ (поле 110)"),
     ] = None
     email: Annotated[
-        EmailStr | None, Field(examples=['ivanov@mail.com'], title='Email для отправки платежного поручения')
+        EmailStr | None, Field(examples=["ivanov@mail.com"], title="Email для отправки платежного поручения")
     ] = None
     tax_info_document_date: Annotated[
         str | None,
         Field(
-            examples=['2018-03-29'],
-            serialization_alias='taxInfoDocumentDate',
+            examples=["2018-03-29"],
+            serialization_alias="taxInfoDocumentDate",
             title='Дата документа (поле 109). Используется стандарт ISO8601. Допустимо значение "0"',
         ),
     ] = None
     tax_info_document_number: Annotated[
         str | None,
         Field(
-            examples=['12'],
+            examples=["12"],
             min_length=1,
-            serialization_alias='taxInfoDocumentNumber',
-            title='Номера документа (поле 108)',
+            serialization_alias="taxInfoDocumentNumber",
+            title="Номера документа (поле 108)",
         ),
     ] = None
     tax_info_kbk: Annotated[
-        str | None, Field(examples=['18210202020061000160'], serialization_alias='taxInfoKBK', title='КБК (поле 104)')
+        str | None, Field(examples=["18210202020061000160"], serialization_alias="taxInfoKBK", title="КБК (поле 104)")
     ] = None
     tax_info_okato: Annotated[
-        str | None, Field(examples=['65401364000'], serialization_alias='taxInfoOKATO', title='ОКАТО (поле 105)')
+        str | None, Field(examples=["65401364000"], serialization_alias="taxInfoOKATO", title="ОКАТО (поле 105)")
     ] = None
     tax_info_period: Annotated[
         str | None,
         Field(
-            examples=['МС.08.2009'],
-            serialization_alias='taxInfoPeriod',
+            examples=["МС.08.2009"],
+            serialization_alias="taxInfoPeriod",
             title='Налоговый период (поле 107). Допустимо значение "0"',
         ),
     ] = None
     tax_info_reason_code: Annotated[
-        str | None, Field(examples=['ТП'], serialization_alias='taxInfoReasonCode', title='Основание (поле 106)')
+        str | None, Field(examples=["ТП"], serialization_alias="taxInfoReasonCode", title="Основание (поле 106)")
     ] = None
     tax_info_status: Annotated[
-        str | None, Field(examples=['08'], serialization_alias='taxInfoStatus', title='Статус (поле 101)')
+        str | None, Field(examples=["08"], serialization_alias="taxInfoStatus", title="Статус (поле 101)")
     ] = None
 
 
 class PaymentForSignListResponseModel(BaseModel):
-    payment: Annotated[Sequence[PaymentForSignListItemModel], Field(serialization_alias='Payment', title='Payment')]
+    payment: Annotated[Sequence[PaymentForSignListItemModel], Field(serialization_alias="Payment", title="Payment")]
 
 
 class PaymentForSignRequestModel(BaseModel):
     account_code: Annotated[
         str,
         Field(
-            examples=['40702810840020002503'],
+            examples=["40702810840020002503"],
             max_length=20,
             min_length=20,
-            serialization_alias='accountCode',
-            title='Номер счёта отправителя',
+            serialization_alias="accountCode",
+            title="Номер счёта отправителя",
         ),
     ]
     bank_code: Annotated[
         str,
         Field(
-            examples=['044525104'], max_length=9, min_length=9, serialization_alias='bankCode', title='БИК отправителя'
+            examples=["044525104"], max_length=9, min_length=9, serialization_alias="bankCode", title="БИК отправителя"
         ),
     ]
     payer_inn: Annotated[
         str | None,
         Field(
             description='- 10-значный — для юрлиц\n- 12-значный — для физлиц\n- "0" — если у лица, за которого платите, нет ИНН в РФ',
-            examples=['5001038736'],
-            serialization_alias='payerINN',
-            title='ИНН лица, за которого поступит платёж',
+            examples=["5001038736"],
+            serialization_alias="payerINN",
+            title="ИНН лица, за которого поступит платёж",
         ),
     ] = None
     payer_kpp: Annotated[
         str | None,
         Field(
             description='Обязательное поле при платеже в бюджет или за нерезидента РФ. Значением может быть "0" или девятизначное число.\n\n- Если платите за себя в бюджет на единый налоговый счёт (ЕНС), укажите "0"\n- Если это платёж за другое лицо, которое не является налоговым резидентом РФ, передайте "0" или девятизначное число',
-            examples=['500101001'],
-            serialization_alias='payerKPP',
-            title='КПП лица, за которого поступит платёж',
+            examples=["500101001"],
+            serialization_alias="payerKPP",
+            title="КПП лица, за которого поступит платёж",
         ),
     ] = None
     counterparty_bank_bic: Annotated[
         str,
         Field(
-            examples=['044525104'],
+            examples=["044525104"],
             max_length=9,
             min_length=9,
-            serialization_alias='counterpartyBankBic',
-            title='БИК получателя',
+            serialization_alias="counterpartyBankBic",
+            title="БИК получателя",
         ),
     ]
     counterparty_account_number: Annotated[
         str,
         Field(
-            examples=['40702810840020002504'],
+            examples=["40702810840020002504"],
             max_length=20,
             min_length=20,
-            serialization_alias='counterpartyAccountNumber',
-            title='Счёт получателя',
+            serialization_alias="counterpartyAccountNumber",
+            title="Счёт получателя",
         ),
     ]
     counterparty_inn: Annotated[
         str | None,
         Field(
-            examples=['5001038736'],
+            examples=["5001038736"],
             max_length=12,
             min_length=10,
-            serialization_alias='counterpartyINN',
-            title='ИНН получателя',
+            serialization_alias="counterpartyINN",
+            title="ИНН получателя",
         ),
     ] = None
     counterparty_kpp: Annotated[
         str | None,
         Field(
             description='Допустимые значения "0" или 9 значное число',
-            examples=['500101001'],
+            examples=["500101001"],
             max_length=9,
-            serialization_alias='counterpartyKPP',
-            title='КПП получателя',
+            serialization_alias="counterpartyKPP",
+            title="КПП получателя",
         ),
     ] = None
     counterparty_name: Annotated[
         str,
-        Field(examples=['ООО "БАЙКАЛ-СЕРВИС ТК"'], serialization_alias='counterpartyName', title='Получатель платежа'),
+        Field(examples=['ООО "БАЙКАЛ-СЕРВИС ТК"'], serialization_alias="counterpartyName", title="Получатель платежа"),
     ]
     counterparty_bank_corr_account: Annotated[
         str | None,
         Field(
-            examples=['30101810745374525104'],
+            examples=["30101810745374525104"],
             max_length=20,
             min_length=20,
-            serialization_alias='counterpartyBankCorrAccount',
-            title='Кор. счёт банка получателя',
+            serialization_alias="counterpartyBankCorrAccount",
+            title="Кор. счёт банка получателя",
         ),
     ] = None
     payment_amount: Annotated[
-        float, Field(examples=[700.33], serialization_alias='paymentAmount', title='Сумма платежа')
+        float, Field(examples=[700.33], serialization_alias="paymentAmount", title="Сумма платежа")
     ]
     payment_date: Annotated[
         date_aliased,
         Field(
-            description='Дата платежа, приведенная к часовому поясу Москвы',
-            examples=['2018-03-29'],
-            serialization_alias='paymentDate',
-            title='Дата платежа. Используется стандарт ISO8601',
+            description="Дата платежа, приведенная к часовому поясу Москвы",
+            examples=["2018-03-29"],
+            serialization_alias="paymentDate",
+            title="Дата платежа. Используется стандарт ISO8601",
         ),
     ]
     payment_number: Annotated[
-        int | None, Field(examples=[9195], gt=0, lt=1000000, serialization_alias='paymentNumber', title='Номер платежа')
+        int | None, Field(examples=[9195], gt=0, lt=1000000, serialization_alias="paymentNumber", title="Номер платежа")
     ] = None
     payment_priority: Annotated[
         str | None,
         Field(
-            examples=['5'], max_length=1, min_length=1, serialization_alias='paymentPriority', title='Приоритет платежа'
+            examples=["5"], max_length=1, min_length=1, serialization_alias="paymentPriority", title="Приоритет платежа"
         ),
-    ] = '5'
+    ] = "5"
     payment_purpose: Annotated[
         str,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=210,
             min_length=1,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ]
     code_purpose: Annotated[
         str | None,
         Field(
             description="Заполняется только при платеже физ лицам на счета:('40810', '40817', '40823', '40824', '40826', '423', '30232', '40803', '40813', '40820', '426'). Допустимые значения 1,2,3,4,5 и пусто",
-            examples=['1'],
+            examples=["1"],
             max_length=1,
-            serialization_alias='codePurpose',
-            title='Поле 20',
+            serialization_alias="codePurpose",
+            title="Поле 20",
         ),
     ] = None
     supplier_bill_id: Annotated[
-        str | None, Field(examples=['1'], serialization_alias='supplierBillId', title='Код УИН (поле 22)')
+        str | None, Field(examples=["1"], serialization_alias="supplierBillId", title="Код УИН (поле 22)")
     ] = None
     tax_info_document_date: Annotated[
         str | None,
         Field(
-            examples=['2018-03-29'],
-            serialization_alias='taxInfoDocumentDate',
+            examples=["2018-03-29"],
+            serialization_alias="taxInfoDocumentDate",
             title='Дата документа (поле 109). Используется стандарт ISO8601. Допустимо значение "0"',
         ),
     ] = None
     tax_info_document_number: Annotated[
         str | None,
         Field(
-            examples=['12'],
+            examples=["12"],
             max_length=15,
             min_length=1,
-            serialization_alias='taxInfoDocumentNumber',
-            title='Номера документа (поле 108)',
+            serialization_alias="taxInfoDocumentNumber",
+            title="Номера документа (поле 108)",
         ),
     ] = None
     tax_info_kbk: Annotated[
-        str | None, Field(examples=['18210202020061000160'], serialization_alias='taxInfoKBK', title='КБК (поле 104)')
+        str | None, Field(examples=["18210202020061000160"], serialization_alias="taxInfoKBK", title="КБК (поле 104)")
     ] = None
     tax_info_okato: Annotated[
-        str | None, Field(examples=['65401364000'], serialization_alias='taxInfoOKATO', title='ОКАТО (поле 105)')
+        str | None, Field(examples=["65401364000"], serialization_alias="taxInfoOKATO", title="ОКАТО (поле 105)")
     ] = None
     tax_info_period: Annotated[
         str | None,
         Field(
-            examples=['МС.08.2009'],
-            serialization_alias='taxInfoPeriod',
+            examples=["МС.08.2009"],
+            serialization_alias="taxInfoPeriod",
             title='Налоговый период (поле 107). Допустимо значение "0"',
         ),
     ] = None
     tax_info_reason_code: Annotated[
         str | None,
         Field(
-            examples=['ТП'],
+            examples=["ТП"],
             max_length=2,
             min_length=1,
-            serialization_alias='taxInfoReasonCode',
-            title='Основание (поле 106)',
+            serialization_alias="taxInfoReasonCode",
+            title="Основание (поле 106)",
         ),
     ] = None
     tax_info_status: Annotated[
         str | None,
         Field(
-            examples=['08'], max_length=2, min_length=2, serialization_alias='taxInfoStatus', title='Статус (поле 101)'
+            examples=["08"], max_length=2, min_length=2, serialization_alias="taxInfoStatus", title="Статус (поле 101)"
         ),
     ] = None
     budget_payment_code: Annotated[
         str | None,
         Field(
-            examples=['1'],
+            examples=["1"],
             max_length=1,
             min_length=1,
-            serialization_alias='budgetPaymentCode',
-            title='Код выплат из бюджета на ФЛ (поле 110)',
+            serialization_alias="budgetPaymentCode",
+            title="Код выплат из бюджета на ФЛ (поле 110)",
         ),
     ] = None
     email: Annotated[
-        EmailStr | None, Field(examples=['ivanov@mail.com'], title='Email для отправки платежного поручения')
+        EmailStr | None, Field(examples=["ivanov@mail.com"], title="Email для отправки платежного поручения")
     ] = None
 
 
@@ -1047,240 +1047,242 @@ class PaymentForSignResponseModel(BaseModel):
     request_id: Annotated[
         str,
         Field(
-            examples=['openapi-b96d770e-769f-49ce-9630-890e00d47720'],
-            serialization_alias='requestId',
-            title='ID запроса',
+            examples=["openapi-b96d770e-769f-49ce-9630-890e00d47720"],
+            serialization_alias="requestId",
+            title="ID запроса",
         ),
     ]
     redirect_url: Annotated[
         str,
         Field(
-            examples=['https://i.tochka.com/bank/m/payment-preview/openapi-b96d770e-769f-49ce-9630-890e00d47720?customerCode=300000092'],
-            serialization_alias='redirectURL',
-            title='Ссылка на страницу подписания платежа',
+            examples=[
+                "https://i.tochka.com/bank/m/payment-preview/openapi-b96d770e-769f-49ce-9630-890e00d47720?customerCode=300000092"
+            ],
+            serialization_alias="redirectURL",
+            title="Ссылка на страницу подписания платежа",
         ),
     ]
 
 
 class PaymentForSignStatusEnum(Enum):
-    WAITING_FOR_CREATE = 'WaitingForCreate'
-    CREATED = 'Created'
-    PAID = 'Paid'
-    CANCELED = 'Canceled'
-    REJECTED = 'Rejected'
+    WAITING_FOR_CREATE = "WaitingForCreate"
+    CREATED = "Created"
+    PAID = "Paid"
+    CANCELED = "Canceled"
+    REJECTED = "Rejected"
 
 
 class PaymentItemModel(BaseModel):
-    purpose: Annotated[str, Field(examples=['Футболка женская молочная'], title='Назначение платежа')]
-    status: Annotated[
-        AcquiringPaymentStatus | None, Field(examples=['CREATED'], title='Статус операции')
-    ] = AcquiringPaymentStatus.CREATED
-    amount: Annotated[float, Field(examples=['1234.00'], title='Сумма платежа')]
+    purpose: Annotated[str, Field(examples=["Футболка женская молочная"], title="Назначение платежа")]
+    status: Annotated[AcquiringPaymentStatus | None, Field(examples=["CREATED"], title="Статус операции")] = (
+        AcquiringPaymentStatus.CREATED
+    )
+    amount: Annotated[float, Field(examples=["1234.00"], title="Сумма платежа")]
     operation_id: Annotated[
         str,
         Field(
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='operationId',
-            title='Идентификатор платежа',
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="operationId",
+            title="Идентификатор платежа",
         ),
     ]
     payment_link: Annotated[
         str,
         Field(
-            examples=['https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43'],
-            serialization_alias='paymentLink',
-            title='Ссылка на оплату',
+            examples=["https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43"],
+            serialization_alias="paymentLink",
+            title="Ссылка на оплату",
         ),
     ]
     time: Annotated[
         str,
         Field(
-            examples=['2022-10-18T08:28:59+00:00'],
-            title='Дата и время создания операции. Используется стандарт ISO8601',
+            examples=["2022-10-18T08:28:59+00:00"],
+            title="Дата и время создания операции. Используется стандарт ISO8601",
         ),
     ]
-    number: Annotated[str, Field(examples=['123456'], title='Номер платежа')]
-    commission: Annotated[float, Field(examples=[18548.39], title='Комиссия за зачисление платежа')]
+    number: Annotated[str, Field(examples=["123456"], title="Номер платежа")]
+    commission: Annotated[float, Field(examples=[18548.39], title="Комиссия за зачисление платежа")]
     enrollment_amount: Annotated[
-        float, Field(examples=[18548.39], serialization_alias='enrollmentAmount', title='Сумма за вычетом комиссии')
+        float, Field(examples=[18548.39], serialization_alias="enrollmentAmount", title="Сумма за вычетом комиссии")
     ]
 
 
 class PaymentMethod(Enum):
-    FULL_PAYMENT = 'full_payment'
-    FULL_PREPAYMENT = 'full_prepayment'
+    FULL_PAYMENT = "full_payment"
+    FULL_PREPAYMENT = "full_prepayment"
 
 
 class PaymentObject(Enum):
-    GOODS = 'goods'
-    SERVICE = 'service'
-    WORK = 'work'
+    GOODS = "goods"
+    SERVICE = "service"
+    WORK = "work"
 
 
 class PaymentStatusResponseModel(BaseModel):
     request_id: Annotated[
         str,
         Field(
-            examples=['openapi-b96d770e-769f-49ce-9630-890e00d47720'],
-            serialization_alias='requestId',
-            title='ID запроса',
+            examples=["openapi-b96d770e-769f-49ce-9630-890e00d47720"],
+            serialization_alias="requestId",
+            title="ID запроса",
         ),
     ]
-    status: Annotated[PaymentForSignStatusEnum, Field(examples=['WaitingForCreate'], title='Статус')]
-    errors: Annotated[Sequence[Any] | None, Field(examples=[], title='Ошибки')] = []
+    status: Annotated[PaymentForSignStatusEnum, Field(examples=["WaitingForCreate"], title="Статус")]
+    errors: Annotated[Sequence[Any] | None, Field(examples=[], title="Ошибки")] = []
 
 
 class QRCodePaymentStatusExternal(Enum):
-    NOT_STARTED = 'NotStarted'
-    RECEIVED = 'Received'
-    IN_PROGRESS = 'InProgress'
-    ACCEPTED = 'Accepted'
-    REJECTED = 'Rejected'
+    NOT_STARTED = "NotStarted"
+    RECEIVED = "Received"
+    IN_PROGRESS = "InProgress"
+    ACCEPTED = "Accepted"
+    REJECTED = "Rejected"
 
 
 class QRCodeRequestParams(BaseModel):
-    width: Annotated[int, Field(ge=200, le=2000, title='Ширина изображения (>=200, по умолчанию: 300)')]
-    height: Annotated[int, Field(ge=200, le=2000, title='Высота изображения (>=200, по умолчанию: 300)')]
+    width: Annotated[int, Field(ge=200, le=2000, title="Ширина изображения (>=200, по умолчанию: 300)")]
+    height: Annotated[int, Field(ge=200, le=2000, title="Высота изображения (>=200, по умолчанию: 300)")]
     media_type: Annotated[
         MediaTypeEnum | None,
-        Field(serialization_alias='mediaType', title='Тип контента ("image/png" или "image/svg+xml" )'),
+        Field(serialization_alias="mediaType", title='Тип контента ("image/png" или "image/svg+xml" )'),
     ] = MediaTypeEnum.IMAGE_PNG
 
 
 class QrCodeContent(BaseModel):
-    width: Annotated[int, Field(title='Ширина изображения (>=200, по умолчанию: 300)')]
-    height: Annotated[int, Field(title='Высота изображения (>=200, по умолчанию: 300)')]
-    media_type: Annotated[
-        MediaTypeEnum | None, Field(serialization_alias='mediaType', title='Тип контента')
-    ] = MediaTypeEnum.IMAGE_PNG
+    width: Annotated[int, Field(title="Ширина изображения (>=200, по умолчанию: 300)")]
+    height: Annotated[int, Field(title="Высота изображения (>=200, по умолчанию: 300)")]
+    media_type: Annotated[MediaTypeEnum | None, Field(serialization_alias="mediaType", title="Тип контента")] = (
+        MediaTypeEnum.IMAGE_PNG
+    )
     content: Annotated[
         str,
         Field(
-            examples=['iVBORw0KGgoAAAANSUhEUgAAASwAAAEs...'],
-            title='содержимое изображения (для image/png - в кодировке base64)',
+            examples=["iVBORw0KGgoAAAANSUhEUgAAASwAAAEs..."],
+            title="содержимое изображения (для image/png - в кодировке base64)",
         ),
     ]
 
 
 class QrCodeImageParams(BaseModel):
-    width: Annotated[int, Field(ge=200, title='Ширина изображения (>=200, по умолчанию: 300)')]
-    height: Annotated[int, Field(ge=200, title='Высота изображения (>=200, по умолчанию: 300)')]
-    media_type: Annotated[
-        MediaTypeEnum | None, Field(serialization_alias='mediaType', title='Тип контента')
-    ] = MediaTypeEnum.IMAGE_PNG
+    width: Annotated[int, Field(ge=200, title="Ширина изображения (>=200, по умолчанию: 300)")]
+    height: Annotated[int, Field(ge=200, title="Высота изображения (>=200, по умолчанию: 300)")]
+    media_type: Annotated[MediaTypeEnum | None, Field(serialization_alias="mediaType", title="Тип контента")] = (
+        MediaTypeEnum.IMAGE_PNG
+    )
 
 
 class QrCodePaymentStatus(BaseModel):
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
-    code: Annotated[str, Field(examples=['RQ00000'], title='Код операции')]
+    code: Annotated[str, Field(examples=["RQ00000"], title="Код операции")]
     status: Annotated[
         QRCodePaymentStatusExternal | None,
-        Field(examples=['InProgress'], title='Статус операции, инициированной Dynamic QR-кодом'),
+        Field(examples=["InProgress"], title="Статус операции, инициированной Dynamic QR-кодом"),
     ] = None
-    message: Annotated[str, Field(examples=['Запрос обработан успешно'], title='Текстовое представление статуса')]
+    message: Annotated[str, Field(examples=["Запрос обработан успешно"], title="Текстовое представление статуса")]
     trx_id: Annotated[
         str | None,
         Field(
-            examples=['X1A2S3D5F6G7H8J9K0C4S5C6D7V5D1K2'],
-            serialization_alias='trxId',
-            title='Идентификатор операции, инициированной Dynamic QR-кодом',
+            examples=["X1A2S3D5F6G7H8J9K0C4S5C6D7V5D1K2"],
+            serialization_alias="trxId",
+            title="Идентификатор операции, инициированной Dynamic QR-кодом",
         ),
     ] = None
 
 
 class QrTypeEnum(Enum):
-    FIELD_01 = '01'
-    FIELD_02 = '02'
+    FIELD_01 = "01"
+    FIELD_02 = "02"
 
 
 class ReceiptClientModel(BaseModel):
     name: Annotated[
         str | None,
         Field(
-            examples=['Иванов Иван Иванович'],
-            title='Для юрлица — название организации, для ИП и физического лица — ФИО',
+            examples=["Иванов Иван Иванович"],
+            title="Для юрлица — название организации, для ИП и физического лица — ФИО",
         ),
     ] = None
     email: Annotated[
-        EmailStr, Field(examples=['ivanov@mail.com'], title='Email покупателя, на который будет отправлен чек')
+        EmailStr, Field(examples=["ivanov@mail.com"], title="Email покупателя, на который будет отправлен чек")
     ]
-    phone: Annotated[str | None, Field(examples=['+7999999999'], title='Телефон пользователя для отправки чека.')] = (
+    phone: Annotated[str | None, Field(examples=["+7999999999"], title="Телефон пользователя для отправки чека.")] = (
         None
     )
 
 
 class RegisterB2BQRCode(BaseModel):
-    amount: Annotated[int, Field(examples=[0], ge=1, le=100000000, title='Сумма в копейках')]
+    amount: Annotated[int, Field(examples=[0], ge=1, le=100000000, title="Сумма в копейках")]
     payment_purpose: Annotated[
         str,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ]
     source_name: Annotated[
         str,
         Field(
-            description='Система, создавшая QR-код',
+            description="Система, создавшая QR-код",
             max_length=50,
-            serialization_alias='sourceName',
-            title='Название источника (системы создавшей QR-код)',
+            serialization_alias="sourceName",
+            title="Название источника (системы создавшей QR-код)",
         ),
     ]
-    take_tax: Annotated[bool, Field(description='Наличие НДС', serialization_alias='takeTax', title='Taketax')]
+    take_tax: Annotated[bool, Field(description="Наличие НДС", serialization_alias="takeTax", title="Taketax")]
     total_tax_amount: Annotated[
         int | None,
-        Field(description='Сумма НДС в копейках', serialization_alias='totalTaxAmount', title='Totaltaxamount'),
+        Field(description="Сумма НДС в копейках", serialization_alias="totalTaxAmount", title="Totaltaxamount"),
     ] = None
-    ttl: Annotated[int | None, Field(examples=[60], ge=1, le=129600, title='Период использования в минутах')] = 4320
+    ttl: Annotated[int | None, Field(examples=[60], ge=1, le=129600, title="Период использования в минутах")] = 4320
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            description='Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП',
-            serialization_alias='redirectUrl',
-            title='URL адрес',
+            description="Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП",
+            serialization_alias="redirectUrl",
+            title="URL адрес",
         ),
     ] = None
-    uip: Annotated[str | None, Field(max_length=35, title='Уникальный идентификатор платежа, назначаемый получателем')] = (
-        None
-    )
+    uip: Annotated[
+        str | None, Field(max_length=35, title="Уникальный идентификатор платежа, назначаемый получателем")
+    ] = None
 
 
 class RegisterB2BQRCodeRequest(BaseModel):
-    data: Annotated[RegisterB2BQRCode, Field(serialization_alias='Data')]
+    data: Annotated[RegisterB2BQRCode, Field(serialization_alias="Data")]
 
 
 class RegisterCashboxQrCodeRequestModel(BaseModel):
     merchant_id: Annotated[
         str,
-        Field(examples=['MF0000000001'], max_length=12, serialization_alias='merchantId', title='Идентификатор ТСП'),
+        Field(examples=["MF0000000001"], max_length=12, serialization_alias="merchantId", title="Идентификатор ТСП"),
     ]
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            serialization_alias='redirectUrl',
-            title='Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП',
+            serialization_alias="redirectUrl",
+            title="Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП",
         ),
     ] = None
     image_params: Annotated[
-        QrCodeImageParams | None, Field(serialization_alias='imageParams', title='Параметры изображения')
+        QrCodeImageParams | None, Field(serialization_alias="imageParams", title="Параметры изображения")
     ] = None
 
 
@@ -1288,82 +1290,82 @@ class RegisterCashboxQrCodeResponseModel(BaseModel):
     payload: Annotated[
         str,
         Field(
-            examples=['https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2'],
-            title='Payload зарегистрированного QR-кода в СБП',
+            examples=["https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2"],
+            title="Payload зарегистрированного QR-кода в СБП",
         ),
     ]
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
     image: QrCodeContent | None = None
 
 
 class RegisterLegalEntityResponseModel(BaseModel):
-    data: Annotated[OptionalLegalId, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[OptionalLegalId, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class RegisterQRCode(BaseModel):
     amount: Annotated[
         int | None,
-        Field(description='Поле обязательно для заполнения, если тип QR = QR-Dynamic', title='Сумма в копейках'),
+        Field(description="Поле обязательно для заполнения, если тип QR = QR-Dynamic", title="Сумма в копейках"),
     ] = None
-    currency: Annotated[str | None, Field(examples=['RUB'], title='Валюта операции')] = None
+    currency: Annotated[str | None, Field(examples=["RUB"], title="Валюта операции")] = None
     payment_purpose: Annotated[
         str,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ]
-    qrc_type: Annotated[QrTypeEnum, Field(examples=['01'], serialization_alias='qrcType', title='Тип QR-кода')]
+    qrc_type: Annotated[QrTypeEnum, Field(examples=["01"], serialization_alias="qrcType", title="Тип QR-кода")]
     image_params: Annotated[
-        QRCodeRequestParams | None, Field(serialization_alias='imageParams', title='Параметры изображения')
+        QRCodeRequestParams | None, Field(serialization_alias="imageParams", title="Параметры изображения")
     ] = None
     source_name: Annotated[
         str | None,
-        Field(description='Cистема, создавшая QR-код', serialization_alias='sourceName', title='Название источника'),
+        Field(description="Cистема, создавшая QR-код", serialization_alias="sourceName", title="Название источника"),
     ] = None
     ttl: Annotated[
         int | None,
-        Field(description='Задается, только если тип QR = QR-Dynamic', title='Период использования QR-кода в минутах'),
+        Field(description="Задается, только если тип QR = QR-Dynamic", title="Период использования QR-кода в минутах"),
     ] = None
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            description='Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП',
-            serialization_alias='redirectUrl',
-            title='URL адрес',
+            description="Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП",
+            serialization_alias="redirectUrl",
+            title="URL адрес",
         ),
     ] = None
 
 
 class RegisterQRCodeRequest(BaseModel):
-    data: Annotated[RegisterQRCode, Field(serialization_alias='Data')]
+    data: Annotated[RegisterQRCode, Field(serialization_alias="Data")]
 
 
 class RegisteredB2BQrCode(BaseModel):
     payload: Annotated[
         str,
         Field(
-            examples=['https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2'],
-            title='Payload зарегистрированного QR-кода в СБП',
+            examples=["https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2"],
+            title="Payload зарегистрированного QR-кода в СБП",
         ),
     ]
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
 
@@ -1372,242 +1374,242 @@ class RegisteredQrCode(BaseModel):
     payload: Annotated[
         str,
         Field(
-            examples=['https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2'],
-            title='Payload зарегистрированного QR-кода в СБП',
+            examples=["https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2"],
+            title="Payload зарегистрированного QR-кода в СБП",
         ),
     ]
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
     image: QrCodeContent | None = None
 
 
 class SBPCashboxOperationQrCodeStatus(Enum):
-    DEACTIVATED = 'DEACTIVATED'
-    WAITING_PAYMENT = 'WAITING_PAYMENT'
-    IN_PROGRESS = 'IN_PROGRESS'
+    DEACTIVATED = "DEACTIVATED"
+    WAITING_PAYMENT = "WAITING_PAYMENT"
+    IN_PROGRESS = "IN_PROGRESS"
 
 
 class SBPCashboxQrCodeStatus(Enum):
-    INACTIVATED = 'INACTIVATED'
-    WAITING_PAYMENT = 'WAITING_PAYMENT'
-    IN_PROGRESS = 'IN_PROGRESS'
+    INACTIVATED = "INACTIVATED"
+    WAITING_PAYMENT = "WAITING_PAYMENT"
+    IN_PROGRESS = "IN_PROGRESS"
 
 
 class SBPCashboxTrxStatus(Enum):
-    ACWP = 'ACWP'
-    RJCT = 'RJCT'
-    RCVD = 'RCVD'
-    NTST = 'NTST'
+    ACWP = "ACWP"
+    RJCT = "RJCT"
+    RCVD = "RCVD"
+    NTST = "NTST"
 
 
 class SBPPaymentStatus(Enum):
-    WAITING_FOR_CLIENT_CONFIRM = 'WaitingForClientConfirm'
-    INITIATED = 'Initiated'
-    WAITING_FOR_CONFIRM = 'WaitingForConfirm'
-    CONFIRMED = 'Confirmed'
-    WAITING_FOR_ACCEPT = 'WaitingForAccept'
-    ACCEPTED = 'Accepted'
-    REJECTED = 'Rejected'
+    WAITING_FOR_CLIENT_CONFIRM = "WaitingForClientConfirm"
+    INITIATED = "Initiated"
+    WAITING_FOR_CONFIRM = "WaitingForConfirm"
+    CONFIRMED = "Confirmed"
+    WAITING_FOR_ACCEPT = "WaitingForAccept"
+    ACCEPTED = "Accepted"
+    REJECTED = "Rejected"
 
 
 class SBPRefund(BaseModel):
     bank_code: Annotated[
         str,
         Field(
-            description='БИК отправителя',
-            examples=['044525104'],
+            description="БИК отправителя",
+            examples=["044525104"],
             max_length=9,
-            serialization_alias='bankCode',
-            title='Bankcode',
+            serialization_alias="bankCode",
+            title="Bankcode",
         ),
     ]
     account_code: Annotated[
         str,
         Field(
-            description='Уникальный и неизменный идентификатор счёта',
-            examples=['40817810802000000008'],
+            description="Уникальный и неизменный идентификатор счёта",
+            examples=["40817810802000000008"],
             max_length=20,
-            serialization_alias='accountCode',
-            title='Accountcode',
+            serialization_alias="accountCode",
+            title="Accountcode",
         ),
     ]
-    amount: Annotated[str, Field(description='Cумма операции в рублях', examples=['10'], title='Amount')]
-    currency: Annotated[str | None, Field(description='Валюта операции', title='Currency')] = 'RUB'
+    amount: Annotated[str, Field(description="Cумма операции в рублях", examples=["10"], title="Amount")]
+    currency: Annotated[str | None, Field(description="Валюта операции", title="Currency")] = "RUB"
     qrc_id: Annotated[
         str,
         Field(
-            description='ID qr-кода, по которому был сделан платеж',
-            examples=['AS10007GLJ1216F4905A1MTT3CP7GK3N'],
-            serialization_alias='qrcId',
-            title='Qrcid',
+            description="ID qr-кода, по которому был сделан платеж",
+            examples=["AS10007GLJ1216F4905A1MTT3CP7GK3N"],
+            serialization_alias="qrcId",
+            title="Qrcid",
         ),
     ]
     purpose: Annotated[
         str | None,
         Field(
-            description='Назначение платежа',
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            description="Назначение платежа",
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            title='Purpose',
+            title="Purpose",
         ),
     ] = None
     ref_transaction_id: Annotated[
         str | None,
         Field(
-            description='Идентификатор транзакции, по которой осуществляется возврат',
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='refTransactionId',
-            title='Reftransactionid',
+            description="Идентификатор транзакции, по которой осуществляется возврат",
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="refTransactionId",
+            title="Reftransactionid",
         ),
     ] = None
     trx_id: Annotated[
         str | None,
         Field(
-            description='Идентификатор операции в НСПК, по которой можно осуществить возврат',
-            examples=['A1A2S3D5F6G7H8J9K0C4S5C6D7V5D1K2'],
-            serialization_alias='trxId',
-            title='Trxid',
+            description="Идентификатор операции в НСПК, по которой можно осуществить возврат",
+            examples=["A1A2S3D5F6G7H8J9K0C4S5C6D7V5D1K2"],
+            serialization_alias="trxId",
+            title="Trxid",
         ),
     ] = None
 
 
 class SBPRefundRequest(BaseModel):
-    data: Annotated[SBPRefund, Field(serialization_alias='Data')]
+    data: Annotated[SBPRefund, Field(serialization_alias="Data")]
 
 
 class SBPRefundRequestResponse(BaseModel):
     request_id: Annotated[
         str,
         Field(
-            examples=['openapi-b96d770e-769f-49ce-9630-890e00d47720'],
-            serialization_alias='requestId',
-            title='ID запроса',
+            examples=["openapi-b96d770e-769f-49ce-9630-890e00d47720"],
+            serialization_alias="requestId",
+            title="ID запроса",
         ),
     ]
-    status: Annotated[SBPPaymentStatus, Field(examples=['Confirmed'], title='Статус по процессу возрата')]
+    status: Annotated[SBPPaymentStatus, Field(examples=["Confirmed"], title="Статус по процессу возрата")]
 
 
 class SBPRefundRequestResponseModel(BaseModel):
-    data: Annotated[SBPRefundRequestResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[SBPRefundRequestResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class SBPRefundStatus(BaseModel):
     request_id: Annotated[
         str,
         Field(
-            examples=['openapi-b96d770e-769f-49ce-9630-890e00d47720'],
-            serialization_alias='requestId',
-            title='ID запроса',
+            examples=["openapi-b96d770e-769f-49ce-9630-890e00d47720"],
+            serialization_alias="requestId",
+            title="ID запроса",
         ),
     ]
-    status: Annotated[SBPPaymentStatus, Field(examples=['Confirmed'], title='Статус по процессу возрата')]
+    status: Annotated[SBPPaymentStatus, Field(examples=["Confirmed"], title="Статус по процессу возрата")]
     status_description: Annotated[
         str | None,
         Field(
-            description='Описание статуса (причина ошибки или сообщение об успехе)',
-            serialization_alias='statusDescription',
-            title='Statusdescription',
+            description="Описание статуса (причина ошибки или сообщение об успехе)",
+            serialization_alias="statusDescription",
+            title="Statusdescription",
         ),
     ] = None
 
 
 class SBPRefundStatusModel(BaseModel):
-    data: Annotated[SBPRefundStatus, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[SBPRefundStatus, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class SalesModeEnum(Enum):
-    REMOTE = 'REMOTE'
-    FACE_TO_FACE = 'FACE_TO_FACE'
+    REMOTE = "REMOTE"
+    FACE_TO_FACE = "FACE_TO_FACE"
 
 
 class ScenarioEnum(Enum):
-    C2_B = 'C2B'
-    B2_B = 'B2B'
+    C2_B = "C2B"
+    B2_B = "B2B"
 
 
 class SecondSideModel(BaseModel):
     account_id: Annotated[
         str | None,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ] = None
     legal_address: Annotated[
         str | None,
         Field(
-            examples=['624205, РОССИЯ, СВЕРДЛОВСКАЯ обл, ЛЕСНОЙ г, ЛЕНИНА ул, ДОМ 96, офис КВ. 19'],
-            serialization_alias='legalAddress',
-            title='Юридический адрес',
+            examples=["624205, РОССИЯ, СВЕРДЛОВСКАЯ обл, ЛЕСНОЙ г, ЛЕНИНА ул, ДОМ 96, офис КВ. 19"],
+            serialization_alias="legalAddress",
+            title="Юридический адрес",
         ),
     ] = None
-    kpp: Annotated[str | None, Field(examples=['668101001'], title='КПП')] = None
+    kpp: Annotated[str | None, Field(examples=["668101001"], title="КПП")] = None
     bank_name: Annotated[
-        str | None, Field(examples=['ООО БАНК ТОЧКА'], serialization_alias='bankName', title='Название банка')
+        str | None, Field(examples=["ООО БАНК ТОЧКА"], serialization_alias="bankName", title="Название банка")
     ] = None
     bank_corr_account: Annotated[
         str | None,
         Field(
-            examples=['30101810745374525104'],
-            serialization_alias='bankCorrAccount',
-            title='Корреспондентский счет банка',
+            examples=["30101810745374525104"],
+            serialization_alias="bankCorrAccount",
+            title="Корреспондентский счет банка",
         ),
     ] = None
     tax_code: Annotated[
-        str, Field(examples=['660000000000'], serialization_alias='taxCode', title='ИНН покупателя или заказчика')
+        str, Field(examples=["660000000000"], serialization_alias="taxCode", title="ИНН покупателя или заказчика")
     ]
-    type: Annotated[CounterpartTypeEnum, Field(examples=['company'], title='Тип покупателя или заказчика')]
+    type: Annotated[CounterpartTypeEnum, Field(examples=["company"], title="Тип покупателя или заказчика")]
     second_side_name: Annotated[
         str | None,
         Field(
-            examples=['ООО Студия дизайна М-АРТ'],
-            serialization_alias='secondSideName',
-            title='Наименование покупателя или заказчика',
+            examples=["ООО Студия дизайна М-АРТ"],
+            serialization_alias="secondSideName",
+            title="Наименование покупателя или заказчика",
         ),
     ] = None
 
 
 class SendDocumentToEmailRequestModel(BaseModel):
-    email: Annotated[EmailStr, Field(title='Электронная почта, на которую нужно отправить')]
+    email: Annotated[EmailStr, Field(title="Электронная почта, на которую нужно отправить")]
 
 
 class ShipmentDocumentModel(BaseModel):
-    name: Annotated[str, Field(title='Наименование документа об отгрузке')]
-    date: Annotated[date_aliased, Field(examples=['2010-10-29'], title='Дата документа об отгрузке')]
-    number: Annotated[str, Field(title='Номер документа об отгрузке')]
+    name: Annotated[str, Field(title="Наименование документа об отгрузке")]
+    date: Annotated[date_aliased, Field(examples=["2010-10-29"], title="Дата документа об отгрузке")]
+    number: Annotated[str, Field(title="Номер документа об отгрузке")]
 
 
 class SomethingGoingWrong(BaseModel):
     error_code: Annotated[
         str,
         Field(
-            examples=['Something going wrong'],
-            serialization_alias='errorCode',
-            title='Низкоуровневое текстовое описание ошибки',
+            examples=["Something going wrong"],
+            serialization_alias="errorCode",
+            title="Низкоуровневое текстовое описание ошибки",
         ),
     ]
     message: Annotated[
         str,
         Field(
-            examples=['Something going wrong'],
+            examples=["Something going wrong"],
             max_length=603,
-            title='Описание ошибки. Обрезается если длина ошибки превышает максимальное значение',
+            title="Описание ошибки. Обрезается если длина ошибки превышает максимальное значение",
         ),
     ]
     url: Annotated[
         str,
-        Field(examples=['"http://enter.tochka.com/open-banking/docs"'], title='URL для помощи в устранении проблемы'),
+        Field(examples=['"http://enter.tochka.com/open-banking/docs"'], title="URL для помощи в устранении проблемы"),
     ]
 
 
@@ -1615,167 +1617,167 @@ class StatementInitReqModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
+            examples=["40817810802000000008/044525104"],
             max_length=40,
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     start_date_time: Annotated[
         date_aliased,
         Field(
-            examples=['2019-01-01'],
-            serialization_alias='startDateTime',
-            title='Дата начала выписки. Используется стандарт ISO8601',
+            examples=["2019-01-01"],
+            serialization_alias="startDateTime",
+            title="Дата начала выписки. Используется стандарт ISO8601",
         ),
     ]
     end_date_time: Annotated[
         date_aliased,
         Field(
-            examples=['2019-01-01'],
-            serialization_alias='endDateTime',
-            title='Дата окончания выписки. Используется стандарт ISO8601',
+            examples=["2019-01-01"],
+            serialization_alias="endDateTime",
+            title="Дата окончания выписки. Используется стандарт ISO8601",
         ),
     ]
 
 
 class StatementInitRequestModel(BaseModel):
-    statement: Annotated[StatementInitReqModel, Field(serialization_alias='Statement')]
+    statement: Annotated[StatementInitReqModel, Field(serialization_alias="Statement")]
 
 
 class StatementStatus(Enum):
-    CREATED = 'Created'
-    PROCESSING = 'Processing'
-    ERROR = 'Error'
-    READY = 'Ready'
+    CREATED = "Created"
+    PROCESSING = "Processing"
+    ERROR = "Error"
+    READY = "Ready"
 
 
 class StatusEnum(Enum):
-    ACTIVE = 'Active'
-    SUSPENDED = 'Suspended'
+    ACTIVE = "Active"
+    SUSPENDED = "Suspended"
 
 
 class SupplierModel(BaseModel):
     phone: Annotated[
         str,
         Field(
-            examples=['+7999999999'],
+            examples=["+7999999999"],
             max_length=15,
             min_length=11,
-            pattern='^\\+?\\d+$',
-            title='Номер телефона поставщика',
+            pattern="^\\+?\\d+$",
+            title="Номер телефона поставщика",
         ),
     ]
-    name: Annotated[str, Field(examples=['ООО Альтер'], title='Наименование поставщика')]
+    name: Annotated[str, Field(examples=["ООО Альтер"], title="Наименование поставщика")]
     tax_code: Annotated[
         str,
         Field(
-            examples=['660000000000'],
+            examples=["660000000000"],
             max_length=12,
             min_length=10,
-            pattern='^\\d+$',
-            serialization_alias='taxCode',
-            title='ИНН поставщика',
+            pattern="^\\d+$",
+            serialization_alias="taxCode",
+            title="ИНН поставщика",
         ),
     ]
 
 
 class TaxFieldsModel(BaseModel):
     originator_status: Annotated[
-        str | None, Field(serialization_alias='originatorStatus', title='Статус плательщика бюджетного платежа')
+        str | None, Field(serialization_alias="originatorStatus", title="Статус плательщика бюджетного платежа")
     ] = None
-    kbk: Annotated[str | None, Field(title='КБК')] = None
-    oktmo: Annotated[str | None, Field(title='ОКТМО')] = None
-    base: Annotated[str | None, Field(title='Основание налогового платежа')] = None
+    kbk: Annotated[str | None, Field(title="КБК")] = None
+    oktmo: Annotated[str | None, Field(title="ОКТМО")] = None
+    base: Annotated[str | None, Field(title="Основание налогового платежа")] = None
     document_number: Annotated[
-        str | None, Field(serialization_alias='documentNumber', title='Номер налогового документа')
+        str | None, Field(serialization_alias="documentNumber", title="Номер налогового документа")
     ] = None
     document_date: Annotated[
-        int | date_aliased | None, Field(serialization_alias='documentDate', title='Дата налогового документа')
+        int | date_aliased | None, Field(serialization_alias="documentDate", title="Дата налогового документа")
     ] = None
-    type: Annotated[str | None, Field(title='Вид платежа')] = None
-    field107: Annotated[str | None, Field(title='Налоговой период / код таможенного органа')] = None
+    type: Annotated[str | None, Field(title="Вид платежа")] = None
+    field107: Annotated[str | None, Field(title="Налоговой период / код таможенного органа")] = None
 
 
 class TaxSystemCodeInput(Enum):
-    OSN = 'osn'
-    USN_INCOME = 'usn_income'
-    USN_INCOME_OUTCOME = 'usn_income_outcome'
-    ESN = 'esn'
-    PATENT = 'patent'
+    OSN = "osn"
+    USN_INCOME = "usn_income"
+    USN_INCOME_OUTCOME = "usn_income_outcome"
+    ESN = "esn"
+    PATENT = "patent"
 
 
 class TaxSystemCodeOutput(Enum):
-    OSN = 'osn'
-    USN_INCOME = 'usn_income'
-    USN_INCOME_OUTCOME = 'usn_income_outcome'
-    ESN = 'esn'
-    PATENT = 'patent'
-    ENVD = 'envd'
+    OSN = "osn"
+    USN_INCOME = "usn_income"
+    USN_INCOME_OUTCOME = "usn_income_outcome"
+    ESN = "esn"
+    PATENT = "patent"
+    ENVD = "envd"
 
 
 class TransactionAmountModel(BaseModel):
-    amount: Annotated[float, Field(examples=[1234.56], title='Сумма транзакции запроса в валюте счета')]
+    amount: Annotated[float, Field(examples=[1234.56], title="Сумма транзакции запроса в валюте счета")]
     amount_nat: Annotated[
         float | None,
         Field(
             examples=[400.0],
-            serialization_alias='amountNat',
-            title='Сумма транзакции по счету запроса в рублях по курсу ЦБ на дату транзакции',
+            serialization_alias="amountNat",
+            title="Сумма транзакции по счету запроса в рублях по курсу ЦБ на дату транзакции",
         ),
     ] = None
-    currency: Annotated[str, Field(examples=['RUB'], title='Валюта ведения счета. Используется стандарт ISO 4217')]
+    currency: Annotated[str, Field(examples=["RUB"], title="Валюта ведения счета. Используется стандарт ISO 4217")]
 
 
 class UnitCodeEnum(Enum):
-    ШТ_ = 'шт.'
-    ТЫС_ШТ_ = 'тыс.шт.'
-    КОМПЛ_ = 'компл.'
-    ПАР_ = 'пар.'
-    УСЛ_ЕД_ = 'усл.ед.'
-    УПАК_ = 'упак.'
-    УСЛУГА_ = 'услуга.'
-    ПАЧ_ = 'пач.'
-    МИН_ = 'мин.'
-    Ч_ = 'ч.'
-    СУТ_ = 'сут.'
-    Г_ = 'г.'
-    КГ_ = 'кг.'
-    Л_ = 'л.'
-    М_ = 'м.'
-    М2_ = 'м2.'
-    М3_ = 'м3.'
-    КМ_ = 'км.'
-    ГА_ = 'га.'
-    КВТ_ = 'кВт.'
-    КВТ_Ч_ = 'кВт.ч.'
+    ШТ_ = "шт."
+    ТЫС_ШТ_ = "тыс.шт."
+    КОМПЛ_ = "компл."
+    ПАР_ = "пар."
+    УСЛ_ЕД_ = "усл.ед."
+    УПАК_ = "упак."
+    УСЛУГА_ = "услуга."
+    ПАЧ_ = "пач."
+    МИН_ = "мин."
+    Ч_ = "ч."
+    СУТ_ = "сут."
+    Г_ = "г."
+    КГ_ = "кг."
+    Л_ = "л."
+    М_ = "м."
+    М2_ = "м2."
+    М3_ = "м3."
+    КМ_ = "км."
+    ГА_ = "га."
+    КВТ_ = "кВт."
+    КВТ_Ч_ = "кВт.ч."
 
 
 class UpdFunctionEnum(Enum):
-    DOP = 'dop'
-    SCHFDOP = 'schfdop'
+    DOP = "dop"
+    SCHFDOP = "schfdop"
 
 
 class ValidationError(BaseModel):
     error_code: Annotated[
         str,
         Field(
-            examples=['Validation Error'],
-            serialization_alias='errorCode',
-            title='Низкоуровневое текстовое описание ошибки',
+            examples=["Validation Error"],
+            serialization_alias="errorCode",
+            title="Низкоуровневое текстовое описание ошибки",
         ),
     ]
     message: Annotated[
         str,
         Field(
-            examples=['Something going wrong'],
+            examples=["Something going wrong"],
             max_length=603,
-            title='Описание ошибки. Обрезается если длина ошибки превышает максимальное значение',
+            title="Описание ошибки. Обрезается если длина ошибки превышает максимальное значение",
         ),
     ]
     url: Annotated[
         str,
-        Field(examples=['"http://enter.tochka.com/open-banking/docs"'], title='URL для помощи в устранении проблемы'),
+        Field(examples=['"http://enter.tochka.com/open-banking/docs"'], title="URL для помощи в устранении проблемы"),
     ]
 
 
@@ -1783,346 +1785,346 @@ class ValidationErrorResponse(BaseModel):
     code: Annotated[
         str,
         Field(
-            examples=['400'],
+            examples=["400"],
             max_length=40,
-            title='Высокоуровневый текстовый код ошибки, необходимый для классификации.',
+            title="Высокоуровневый текстовый код ошибки, необходимый для классификации.",
         ),
     ]
     id: Annotated[
         str,
         Field(
-            examples=['c397b21a-d998-4c4d-9471-e60eaf816b87'],
+            examples=["c397b21a-d998-4c4d-9471-e60eaf816b87"],
             max_length=40,
-            title='Уникальный идентификатор ошибки, для целей аудита',
+            title="Уникальный идентификатор ошибки, для целей аудита",
         ),
     ]
     message: Annotated[
-        str, Field(examples=['Что-то пошло не так'], max_length=600, title='Краткое сообщение об ошибке.')
+        str, Field(examples=["Что-то пошло не так"], max_length=600, title="Краткое сообщение об ошибке.")
     ]
-    errors: Annotated[Sequence[ValidationError], Field(serialization_alias='Errors', title='Errors')]
+    errors: Annotated[Sequence[ValidationError], Field(serialization_alias="Errors", title="Errors")]
 
 
 class VatType(Enum):
-    NONE = 'none'
-    VAT0 = 'vat0'
-    VAT5 = 'vat5'
-    VAT7 = 'vat7'
-    VAT10 = 'vat10'
-    VAT22 = 'vat22'
-    VAT105 = 'vat105'
-    VAT107 = 'vat107'
-    VAT110 = 'vat110'
-    VAT122 = 'vat122'
+    NONE = "none"
+    VAT0 = "vat0"
+    VAT5 = "vat5"
+    VAT7 = "vat7"
+    VAT10 = "vat10"
+    VAT22 = "vat22"
+    VAT105 = "vat105"
+    VAT107 = "vat107"
+    VAT110 = "vat110"
+    VAT122 = "vat122"
 
 
 class VatTypeHistorical(Enum):
-    NONE = 'none'
-    VAT0 = 'vat0'
-    VAT5 = 'vat5'
-    VAT7 = 'vat7'
-    VAT10 = 'vat10'
-    VAT20 = 'vat20'
-    VAT22 = 'vat22'
-    VAT105 = 'vat105'
-    VAT107 = 'vat107'
-    VAT110 = 'vat110'
-    VAT120 = 'vat120'
-    VAT122 = 'vat122'
+    NONE = "none"
+    VAT0 = "vat0"
+    VAT5 = "vat5"
+    VAT7 = "vat7"
+    VAT10 = "vat10"
+    VAT20 = "vat20"
+    VAT22 = "vat22"
+    VAT105 = "vat105"
+    VAT107 = "vat107"
+    VAT110 = "vat110"
+    VAT120 = "vat120"
+    VAT122 = "vat122"
 
 
 class WebhookTypeEnum(Enum):
-    INCOMING_PAYMENT = 'incomingPayment'
-    OUTGOING_PAYMENT = 'outgoingPayment'
-    INCOMING_SBP_PAYMENT = 'incomingSbpPayment'
-    ACQUIRING_INTERNET_PAYMENT = 'acquiringInternetPayment'
-    INCOMING_SBP_B2_B_PAYMENT = 'incomingSbpB2BPayment'
+    INCOMING_PAYMENT = "incomingPayment"
+    OUTGOING_PAYMENT = "outgoingPayment"
+    INCOMING_SBP_PAYMENT = "incomingSbpPayment"
+    ACQUIRING_INTERNET_PAYMENT = "acquiringInternetPayment"
+    INCOMING_SBP_B2_B_PAYMENT = "incomingSbpB2BPayment"
 
 
 class ApplicationInvoiceModelsEnumsPaymentStatusEnum(Enum):
-    PAYMENT_WAITING = 'payment_waiting'
-    PAYMENT_EXPIRED = 'payment_expired'
-    PAYMENT_PAID = 'payment_paid'
+    PAYMENT_WAITING = "payment_waiting"
+    PAYMENT_EXPIRED = "payment_expired"
+    PAYMENT_PAID = "payment_paid"
 
 
 class ApplicationSbpModelsEnumsPaymentStatusEnum(Enum):
-    CONFIRMING = 'Confirming'
-    CONFIRMED = 'Confirmed'
-    INITIATED = 'Initiated'
-    ACCEPTING = 'Accepting'
-    ACCEPTED = 'Accepted'
-    IN_PROGRESS = 'InProgress'
-    REJECTED = 'Rejected'
-    ERROR = 'Error'
-    TIMEOUT = 'Timeout'
+    CONFIRMING = "Confirming"
+    CONFIRMED = "Confirmed"
+    INITIATED = "Initiated"
+    ACCEPTING = "Accepting"
+    ACCEPTED = "Accepted"
+    IN_PROGRESS = "InProgress"
+    REJECTED = "Rejected"
+    ERROR = "Error"
+    TIMEOUT = "Timeout"
 
 
 class CommonErrorsModelsSomethingGoingWrongResponse1(BaseModel):
     code: Annotated[
         str,
         Field(
-            examples=['424'],
+            examples=["424"],
             max_length=40,
-            title='Высокоуровневый текстовый код ошибки, необходимый для классификации.',
+            title="Высокоуровневый текстовый код ошибки, необходимый для классификации.",
         ),
     ]
     id: Annotated[
         str,
         Field(
-            examples=['c397b21a-d998-4c4d-9471-e60eaf816b87'],
+            examples=["c397b21a-d998-4c4d-9471-e60eaf816b87"],
             max_length=40,
-            title='Уникальный идентификатор ошибки, для целей аудита',
+            title="Уникальный идентификатор ошибки, для целей аудита",
         ),
     ]
     message: Annotated[
-        str, Field(examples=['Что-то пошло не так'], max_length=600, title='Краткое сообщение об ошибке.')
+        str, Field(examples=["Что-то пошло не так"], max_length=600, title="Краткое сообщение об ошибке.")
     ]
-    errors: Annotated[Sequence[SomethingGoingWrong], Field(serialization_alias='Errors', title='Errors')]
+    errors: Annotated[Sequence[SomethingGoingWrong], Field(serialization_alias="Errors", title="Errors")]
 
 
 class CommonErrorsModelsSomethingGoingWrongResponse2(BaseModel):
     code: Annotated[
         str,
         Field(
-            examples=['403'],
+            examples=["403"],
             max_length=40,
-            title='Высокоуровневый текстовый код ошибки, необходимый для классификации.',
+            title="Высокоуровневый текстовый код ошибки, необходимый для классификации.",
         ),
     ]
     id: Annotated[
         str,
         Field(
-            examples=['c397b21a-d998-4c4d-9471-e60eaf816b87'],
+            examples=["c397b21a-d998-4c4d-9471-e60eaf816b87"],
             max_length=40,
-            title='Уникальный идентификатор ошибки, для целей аудита',
+            title="Уникальный идентификатор ошибки, для целей аудита",
         ),
     ]
     message: Annotated[
-        str, Field(examples=['Что-то пошло не так'], max_length=600, title='Краткое сообщение об ошибке.')
+        str, Field(examples=["Что-то пошло не так"], max_length=600, title="Краткое сообщение об ошибке.")
     ]
-    errors: Annotated[Sequence[SomethingGoingWrong], Field(serialization_alias='Errors', title='Errors')]
+    errors: Annotated[Sequence[SomethingGoingWrong], Field(serialization_alias="Errors", title="Errors")]
 
 
 class Account(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
-    status: Annotated[StatusEnum, Field(examples=['Active'], title='Статус объекта')]
+    status: Annotated[StatusEnum, Field(examples=["Active"], title="Статус объекта")]
     created_at: Annotated[
         str,
-        Field(examples=['2019-01-01T06:06:06.364+00:00'], serialization_alias='createdAt', title='Время регистрации'),
+        Field(examples=["2019-01-01T06:06:06.364+00:00"], serialization_alias="createdAt", title="Время регистрации"),
     ]
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
 
 
 class AccountListResponse(BaseModel):
-    account_list: Annotated[Sequence[Account], Field(serialization_alias='AccountList', title='Accountlist')]
+    account_list: Annotated[Sequence[Account], Field(serialization_alias="AccountList", title="Accountlist")]
 
 
 class AccountModel(BaseModel):
     customer_code: Annotated[
         str,
-        Field(examples=['300000092'], max_length=9, serialization_alias='customerCode', title='Уникальный код клиента'),
+        Field(examples=["300000092"], max_length=9, serialization_alias="customerCode", title="Уникальный код клиента"),
     ]
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
+            examples=["40817810802000000008/044525104"],
             max_length=40,
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     transit_account: Annotated[
-        str | None, Field(serialization_alias='transitAccount', title='Идентификатор транзитного счета')
+        str | None, Field(serialization_alias="transitAccount", title="Идентификатор транзитного счета")
     ] = None
-    status: Annotated[ExternalAccountStatusEnum, Field(examples=['Enabled'], title='Статус счёта в форме кода')]
+    status: Annotated[ExternalAccountStatusEnum, Field(examples=["Enabled"], title="Статус счёта в форме кода")]
     status_update_date_time: Annotated[
         str,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='statusUpdateDateTime',
-            title='Дата и время изменения статуса счёта. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="statusUpdateDateTime",
+            title="Дата и время изменения статуса счёта. Используется стандарт ISO8601",
         ),
     ]
-    currency: Annotated[str, Field(examples=['RUB'], title='Валюта ведения счёта. Используется стандарт ISO 4217')]
+    currency: Annotated[str, Field(examples=["RUB"], title="Валюта ведения счёта. Используется стандарт ISO 4217")]
     account_type: Annotated[
         ExternalTypeEnum,
         Field(
-            examples=['Personal'],
-            serialization_alias='accountType',
-            title='Тип счёта (физическое или юридическое лицо)',
+            examples=["Personal"],
+            serialization_alias="accountType",
+            title="Тип счёта (физическое или юридическое лицо)",
         ),
     ]
     account_sub_type: Annotated[
         ExternalAccountSubTypeEnum,
-        Field(examples=['CurrentAccount'], serialization_alias='accountSubType', title='Подтип счёта '),
+        Field(examples=["CurrentAccount"], serialization_alias="accountSubType", title="Подтип счёта "),
     ]
     registration_date: Annotated[
         date_aliased,
-        Field(examples=['2020-10-20'], serialization_alias='registrationDate', title='Дата регистрации счета'),
+        Field(examples=["2020-10-20"], serialization_alias="registrationDate", title="Дата регистрации счета"),
     ]
     account_details: Annotated[
-        Sequence[AccountDetailModel] | None, Field(serialization_alias='accountDetails', title='Accountdetails')
+        Sequence[AccountDetailModel] | None, Field(serialization_alias="accountDetails", title="Accountdetails")
     ] = None
 
 
 class AccountResponseModel(BaseModel):
-    data: Annotated[AccountModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AccountModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringCapturePaymentResponseModel(BaseModel):
-    data: Annotated[BooleanResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[BooleanResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringChargeSubscriptionRequestDataModel(BaseModel):
-    data: Annotated[AcquiringChargeSubscriptionRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[AcquiringChargeSubscriptionRequestModel, Field(serialization_alias="Data")]
 
 
 class AcquiringChargeSubscriptionResponseDataModel(BaseModel):
-    data: Annotated[BooleanResponse, Field(serialization_alias='Data')]
+    data: Annotated[BooleanResponse, Field(serialization_alias="Data")]
 
 
 class AcquiringCreatePaymentOperationRequestModel(BaseModel):
     customer_code: Annotated[
         str,
         Field(
-            examples=['300000092'],
+            examples=["300000092"],
             max_length=9,
             min_length=9,
-            serialization_alias='customerCode',
-            title='Уникальный код клиента',
+            serialization_alias="customerCode",
+            title="Уникальный код клиента",
         ),
     ]
-    amount: Annotated[float, Field(examples=['1234.00'], gt=0.0, title='Сумма платежа')]
+    amount: Annotated[float, Field(examples=["1234.00"], gt=0.0, title="Сумма платежа")]
     purpose: Annotated[
-        str, Field(examples=['Перевод за оказанные услуги'], max_length=140, min_length=1, title='Назначение платежа')
+        str, Field(examples=["Перевод за оказанные услуги"], max_length=140, min_length=1, title="Назначение платежа")
     ]
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com'],
-            serialization_alias='redirectUrl',
-            title='URL адрес, куда будет переправлен клиент после оплаты услуги',
+            examples=["https://example.com"],
+            serialization_alias="redirectUrl",
+            title="URL адрес, куда будет переправлен клиент после оплаты услуги",
         ),
     ] = None
     fail_redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/fail'],
-            serialization_alias='failRedirectUrl',
-            title='URL адрес, куда будет переправлен клиент в случае неуспешной оплаты',
+            examples=["https://example.com/fail"],
+            serialization_alias="failRedirectUrl",
+            title="URL адрес, куда будет переправлен клиент в случае неуспешной оплаты",
         ),
     ] = None
     payment_mode: Annotated[
         Sequence[AcquiringPaymentMode],
         Field(
-            examples=[['sbp', 'card', 'tinkoff', 'dolyame']],
+            examples=[["sbp", "card", "tinkoff", "dolyame"]],
             min_length=1,
-            serialization_alias='paymentMode',
-            title='Способ оплаты',
+            serialization_alias="paymentMode",
+            title="Способ оплаты",
         ),
     ]
     save_card: Annotated[
         bool | None,
-        Field(examples=[True], serialization_alias='saveCard', title='Предложить покупателю сохранить карту'),
+        Field(examples=[True], serialization_alias="saveCard", title="Предложить покупателю сохранить карту"),
     ] = None
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
+            examples=["200000000001056"],
             max_length=15,
             min_length=15,
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
     pre_authorization: Annotated[
-        bool | None, Field(serialization_alias='preAuthorization', title='Создать платёж с двухэтапной оплатой')
+        bool | None, Field(serialization_alias="preAuthorization", title="Создать платёж с двухэтапной оплатой")
     ] = None
-    ttl: Annotated[int | None, Field(ge=1, le=44640, title='Время жизни платёжной ссылки в минутах')] = 10080
+    ttl: Annotated[int | None, Field(ge=1, le=44640, title="Время жизни платёжной ссылки в минутах")] = 10080
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
 
 
 class AcquiringCreatePaymentOperationResponseModel(BaseModel):
-    purpose: Annotated[str, Field(examples=['Футболка женская молочная'], title='Назначение платежа')]
-    status: Annotated[
-        AcquiringPaymentStatus | None, Field(examples=['CREATED'], title='Статус операции')
-    ] = AcquiringPaymentStatus.CREATED
-    amount: Annotated[float, Field(examples=['1234.00'], title='Сумма платежа')]
+    purpose: Annotated[str, Field(examples=["Футболка женская молочная"], title="Назначение платежа")]
+    status: Annotated[AcquiringPaymentStatus | None, Field(examples=["CREATED"], title="Статус операции")] = (
+        AcquiringPaymentStatus.CREATED
+    )
+    amount: Annotated[float, Field(examples=["1234.00"], title="Сумма платежа")]
     operation_id: Annotated[
         str,
         Field(
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='operationId',
-            title='Идентификатор платежа',
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="operationId",
+            title="Идентификатор платежа",
         ),
     ]
     payment_link: Annotated[
         str,
         Field(
-            examples=['https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43'],
-            serialization_alias='paymentLink',
-            title='Ссылка на оплату',
+            examples=["https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43"],
+            serialization_alias="paymentLink",
+            title="Ссылка на оплату",
         ),
     ]
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            examples=["200000000001056"],
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
     pre_authorization: Annotated[
-        bool | None, Field(serialization_alias='preAuthorization', title='Создать платёж с двухэтапной оплатой')
+        bool | None, Field(serialization_alias="preAuthorization", title="Создать платёж с двухэтапной оплатой")
     ] = None
-    ttl: Annotated[int | None, Field(ge=1, le=44640, title='Время жизни платёжной ссылки в минутах')] = 10080
+    ttl: Annotated[int | None, Field(ge=1, le=44640, title="Время жизни платёжной ссылки в минутах")] = 10080
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
     payment_mode: Annotated[
         Sequence[AcquiringPaymentMode],
         Field(
-            examples=[['sbp', 'card', 'tinkoff', 'dolyame']],
+            examples=[["sbp", "card", "tinkoff", "dolyame"]],
             min_length=1,
-            serialization_alias='paymentMode',
-            title='Способ оплаты',
+            serialization_alias="paymentMode",
+            title="Способ оплаты",
         ),
     ]
 
@@ -2132,649 +2134,649 @@ class AcquiringGetSubscriptionStatusResponseModel(BaseModel):
 
 
 class AcquiringPaymentOperationRefundResponseModel(BaseModel):
-    data: Annotated[AcquiringPaymentOperationRefundModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringPaymentOperationRefundModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringPaymentOrderRefundRequestDataModel(BaseModel):
-    data: Annotated[AcquiringPaymentOrderRefundRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[AcquiringPaymentOrderRefundRequestModel, Field(serialization_alias="Data")]
 
 
 class AcquiringPaymentRegistryItemModel(BaseModel):
     payment_type: Annotated[
         ExternalAcquiringPaymentTypeEnum,
-        Field(examples=['card'], serialization_alias='paymentType', title='Тип оплаты'),
+        Field(examples=["card"], serialization_alias="paymentType", title="Тип оплаты"),
     ]
     total_amount: Annotated[
-        float, Field(examples=[18548.39], serialization_alias='totalAmount', title=' Сумма всех позиций из этого блока')
+        float, Field(examples=[18548.39], serialization_alias="totalAmount", title=" Сумма всех позиций из этого блока")
     ]
     payment_id: Annotated[
         str | None,
         Field(
-            examples=['A22031016256670100000533E625FCB3'],
-            serialization_alias='paymentId',
-            title='Уникальный идентификатор платежа',
+            examples=["A22031016256670100000533E625FCB3"],
+            serialization_alias="paymentId",
+            title="Уникальный идентификатор платежа",
         ),
     ] = None
-    payments: Annotated[Sequence[PaymentItemModel], Field(min_length=1, title='Список товаров в заказе')]
+    payments: Annotated[Sequence[PaymentItemModel], Field(min_length=1, title="Список товаров в заказе")]
 
 
 class AcquiringPaymentRegistryModel(BaseModel):
     registry: Annotated[
-        Sequence[AcquiringPaymentRegistryItemModel], Field(serialization_alias='Registry', title='Registry')
+        Sequence[AcquiringPaymentRegistryItemModel], Field(serialization_alias="Registry", title="Registry")
     ]
 
 
 class AcquiringPaymentRegistryResponseDataModel(BaseModel):
-    data: Annotated[AcquiringPaymentRegistryModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringPaymentRegistryModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringRetailerModel(BaseModel):
-    status: Annotated[AcquiringRetailerStatus, Field(examples=['REG'], title='Статус регистрации')]
+    status: Annotated[AcquiringRetailerStatus, Field(examples=["REG"], title="Статус регистрации")]
     is_active: Annotated[
-        bool, Field(examples=[True], serialization_alias='isActive', title='Статус готовности к работе')
+        bool, Field(examples=[True], serialization_alias="isActive", title="Статус готовности к работе")
     ]
-    mcc: Annotated[str, Field(examples=['5111'], title='Код МСС')]
-    rate: Annotated[float, Field(examples=[2, 2.6], title='Комиссия')]
-    name: Annotated[str, Field(examples=['ООО Альтер'], title='Наименование')]
-    url: Annotated[str | None, Field(examples=['https://alter.ru'], title='Сайт регистрации')] = None
+    mcc: Annotated[str, Field(examples=["5111"], title="Код МСС")]
+    rate: Annotated[float, Field(examples=[2, 2.6], title="Комиссия")]
+    name: Annotated[str, Field(examples=["ООО Альтер"], title="Наименование")]
+    url: Annotated[str | None, Field(examples=["https://alter.ru"], title="Сайт регистрации")] = None
     merchant_id: Annotated[
         str | None,
         Field(
-            description='Может отсутствовать при значениях поля status: NEW, ADDRESS_DADATA и OPEN_ACCOUNT',
-            examples=['200000000001056'],
-            serialization_alias='merchantId',
-            title='ID мерчанта',
+            description="Может отсутствовать при значениях поля status: NEW, ADDRESS_DADATA и OPEN_ACCOUNT",
+            examples=["200000000001056"],
+            serialization_alias="merchantId",
+            title="ID мерчанта",
         ),
     ] = None
     terminal_id: Annotated[
         str | None,
         Field(
-            description='Будет заполнен при значениях поля status: TERMINAL_CREATED, FILE_SENT, REG',
-            examples=['20000032'],
-            serialization_alias='terminalId',
-            title='ID терминала',
+            description="Будет заполнен при значениях поля status: TERMINAL_CREATED, FILE_SENT, REG",
+            examples=["20000032"],
+            serialization_alias="terminalId",
+            title="ID терминала",
         ),
     ] = None
     payment_modes: Annotated[
         Sequence[AcquiringPaymentMode],
         Field(
-            examples=[['sbp', 'card', 'tinkoff', 'dolyame']],
+            examples=[["sbp", "card", "tinkoff", "dolyame"]],
             min_length=0,
-            serialization_alias='paymentModes',
-            title='Способ оплаты',
+            serialization_alias="paymentModes",
+            title="Способ оплаты",
         ),
     ]
-    cashbox: Annotated[str | None, Field(examples=['businessRu'], title='Название подключённой кассы')] = None
+    cashbox: Annotated[str | None, Field(examples=["businessRu"], title="Название подключённой кассы")] = None
 
 
 class AcquiringSetSubscriptionStatusRequestModel(BaseModel):
-    status: Annotated[AcquiringSubscriptionStatusInput, Field(title='Статус подписки')]
+    status: Annotated[AcquiringSubscriptionStatusInput, Field(title="Статус подписки")]
 
 
 class AcquiringSetSubscriptionStatusResponseDataModel(BaseModel):
-    data: Annotated[BooleanResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[BooleanResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringSubscriptionInputOptions(BaseModel):
     tranche_count: Annotated[
         int | None,
-        Field(examples=[12], gt=0, serialization_alias='trancheCount', title='Количество списаний по подписке'),
+        Field(examples=[12], gt=0, serialization_alias="trancheCount", title="Количество списаний по подписке"),
     ] = 12
     period: Annotated[
-        AcquiringSubscriptionPeriodInput | None, Field(examples=['Month'], title='Периодичность списания')
+        AcquiringSubscriptionPeriodInput | None, Field(examples=["Month"], title="Периодичность списания")
     ] = AcquiringSubscriptionPeriodInput.MONTH
     days_in_period: Annotated[
         int | None,
         Field(
             examples=[14],
             gt=0,
-            serialization_alias='daysInPeriod',
-            title='Длина периодичности в днях. Работает только с периодом Day',
+            serialization_alias="daysInPeriod",
+            title="Длина периодичности в днях. Работает только с периодом Day",
         ),
     ] = None
 
 
 class AcquiringSubscriptionOutputOptions(BaseModel):
     tranche_count: Annotated[
-        int | None, Field(examples=[12], serialization_alias='trancheCount', title='Количество списаний по подписке')
+        int | None, Field(examples=[12], serialization_alias="trancheCount", title="Количество списаний по подписке")
     ] = None
     period: Annotated[
-        AcquiringSubscriptionPeriodOutput | None, Field(examples=['Month'], title='Периодичность списания')
+        AcquiringSubscriptionPeriodOutput | None, Field(examples=["Month"], title="Периодичность списания")
     ] = None
     days_in_period: Annotated[
         int | None,
-        Field(serialization_alias='daysInPeriod', title='Длина периодичности в днях. Работает только с периодом Day'),
+        Field(serialization_alias="daysInPeriod", title="Длина периодичности в днях. Работает только с периодом Day"),
     ] = None
 
 
 class ActivateCashboxQrCodeRequestDataModel(BaseModel):
-    data: Annotated[ActivateCashboxQrCodeRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[ActivateCashboxQrCodeRequestModel, Field(serialization_alias="Data")]
 
 
 class ActivateCashboxQrCodeResponseDataModel(BaseModel):
-    data: Annotated[ActivateCashboxQrCodeResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[ActivateCashboxQrCodeResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class B2BQRCodeModelResponseModel(BaseModel):
-    data: Annotated[RegisteredB2BQrCode, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[RegisteredB2BQrCode, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class B2BQrCode(BaseModel):
     payload: Annotated[
         str,
         Field(
-            examples=['https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2'],
-            title='Payload зарегистрированного QR-кода в СБП',
+            examples=["https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2"],
+            title="Payload зарегистрированного QR-кода в СБП",
         ),
     ]
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     created_at: Annotated[
         str,
-        Field(examples=['2019-01-01T06:06:06.364+00:00'], serialization_alias='createdAt', title='Время регистрации'),
+        Field(examples=["2019-01-01T06:06:06.364+00:00"], serialization_alias="createdAt", title="Время регистрации"),
     ]
     merchant_id: Annotated[
         str,
-        Field(examples=['MF0000000001'], max_length=12, serialization_alias='merchantId', title='Идентификатор ТСП'),
+        Field(examples=["MF0000000001"], max_length=12, serialization_alias="merchantId", title="Идентификатор ТСП"),
     ]
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
-    amount: Annotated[int | None, Field(examples=[0], title='Сумма в копейках')] = None
-    ttl: Annotated[str | None, Field(examples=['60'], title='Период использования в минутах')] = None
+    amount: Annotated[int | None, Field(examples=[0], title="Сумма в копейках")] = None
+    ttl: Annotated[str | None, Field(examples=["60"], title="Период использования в минутах")] = None
     payment_purpose: Annotated[
         str | None,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ] = None
     image: QrCodeContent | None = None
     redirect_url: Annotated[
         str | None,
         Field(
-            examples=['https://tsp.ru/path'],
-            serialization_alias='redirectUrl',
-            title='Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП',
+            examples=["https://tsp.ru/path"],
+            serialization_alias="redirectUrl",
+            title="Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП",
         ),
     ] = None
-    take_tax: Annotated[bool, Field(description='Наличие НДС', serialization_alias='takeTax', title='Taketax')]
+    take_tax: Annotated[bool, Field(description="Наличие НДС", serialization_alias="takeTax", title="Taketax")]
     total_tax_amount: Annotated[
         int | None,
-        Field(description='Сумма НДС в копейках', serialization_alias='totalTaxAmount', title='Totaltaxamount'),
+        Field(description="Сумма НДС в копейках", serialization_alias="totalTaxAmount", title="Totaltaxamount"),
     ] = None
-    uip: Annotated[str | None, Field(title='Уникальный идентификатор платежа, назначаемый получателем')] = None
+    uip: Annotated[str | None, Field(title="Уникальный идентификатор платежа, назначаемый получателем")] = None
 
 
 class B2BQrCodeResponseModel(BaseModel):
-    data: Annotated[B2BQrCode, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[B2BQrCode, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class BalanceModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
+            examples=["40817810802000000008/044525104"],
             max_length=40,
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     credit_debit_indicator: Annotated[
         ExternalBalanceTypeEnum,
         Field(
-            examples=['Credit'],
-            serialization_alias='creditDebitIndicator',
-            title='Определяет является баланс кредитовым или дебетовым',
+            examples=["Credit"],
+            serialization_alias="creditDebitIndicator",
+            title="Определяет является баланс кредитовым или дебетовым",
         ),
     ]
     type: Annotated[
         ExternalBalanceStaticTypeEnum,
-        Field(examples=['OpeningAvailable'], title='Тип баланса, заполняется согласно ISO 20022'),
+        Field(examples=["OpeningAvailable"], title="Тип баланса, заполняется согласно ISO 20022"),
     ]
     date_time: Annotated[
         str,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='dateTime',
-            title='Дата и время построения отчета. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="dateTime",
+            title="Дата и время построения отчета. Используется стандарт ISO8601",
         ),
     ]
-    amount: Annotated[BalanceAmountModel, Field(serialization_alias='Amount')]
+    amount: Annotated[BalanceAmountModel, Field(serialization_alias="Amount")]
 
 
 class BooleanResponseModel(BaseModel):
-    data: Annotated[BooleanResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[BooleanResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class CardTransactionModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
+            examples=["40817810802000000008/044525104"],
             max_length=40,
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
-    pan: Annotated[str, Field(description='Маскированный номер карты транзакции', title='Pan')]
+    pan: Annotated[str, Field(description="Маскированный номер карты транзакции", title="Pan")]
     date_time: Annotated[
         str,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='dateTime',
-            title='Дата и время транзакции. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="dateTime",
+            title="Дата и время транзакции. Используется стандарт ISO8601",
         ),
     ]
     amount: Annotated[
-        CardTransactionAmountModel, Field(description='Оригинальная сумма и валюта', serialization_alias='Amount')
+        CardTransactionAmountModel, Field(description="Оригинальная сумма и валюта", serialization_alias="Amount")
     ]
     account_amount: Annotated[
         CardTransactionAmountModel,
-        Field(description='Сумма и валюта в валюте счета', serialization_alias='AccountAmount'),
+        Field(description="Сумма и валюта в валюте счета", serialization_alias="AccountAmount"),
     ]
-    terminal_data: Annotated[CardTransactionTerminalData, Field(serialization_alias='TerminalData')]
+    terminal_data: Annotated[CardTransactionTerminalData, Field(serialization_alias="TerminalData")]
 
 
 class CashboxQrCodeResponseModel(BaseModel):
     payload: Annotated[
         str,
         Field(
-            examples=['https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2'],
-            title='Payload зарегистрированного QR-кода в СБП',
+            examples=["https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2"],
+            title="Payload зарегистрированного QR-кода в СБП",
         ),
     ]
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     merchant_id: Annotated[
         str,
-        Field(examples=['MF0000000001'], max_length=12, serialization_alias='merchantId', title='Идентификатор ТСП'),
+        Field(examples=["MF0000000001"], max_length=12, serialization_alias="merchantId", title="Идентификатор ТСП"),
     ]
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
     created_at: Annotated[
         str,
-        Field(examples=['2019-01-01T06:06:06.364+00:00'], serialization_alias='createdAt', title='Время регистрации'),
+        Field(examples=["2019-01-01T06:06:06.364+00:00"], serialization_alias="createdAt", title="Время регистрации"),
     ]
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
-    amount: Annotated[int | None, Field(examples=[0], title='Сумма в копейках')] = None
-    currency: Annotated[str | None, Field(examples=['RUB'], title='Валюта операции')] = 'RUB'
+    amount: Annotated[int | None, Field(examples=[0], title="Сумма в копейках")] = None
+    currency: Annotated[str | None, Field(examples=["RUB"], title="Валюта операции")] = "RUB"
     payment_purpose: Annotated[
         str | None,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ] = None
     params_id: Annotated[
-        str | None, Field(serialization_alias='paramsId', title='Идентификатор активных значений параметров QR-кода')
+        str | None, Field(serialization_alias="paramsId", title="Идентификатор активных значений параметров QR-кода")
     ] = None
-    ttl: Annotated[int | None, Field(examples=[20], title='Период использования в минутах')] = None
+    ttl: Annotated[int | None, Field(examples=[20], title="Период использования в минутах")] = None
     commission: CashboxQrCodeOutputCommission | None = None
     image: QrCodeContent | None = None
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            serialization_alias='redirectUrl',
-            title='Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП',
+            serialization_alias="redirectUrl",
+            title="Ссылка для автоматического возврата плательщика из приложения банка в приложение или на сайт ТСП",
         ),
     ] = None
 
 
 class ChangeCashboxQRCodeAccountRequestDataModel(BaseModel):
-    data: Annotated[ChangeCashboxQRCodeAccountRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[ChangeCashboxQRCodeAccountRequestModel, Field(serialization_alias="Data")]
 
 
 class ChangeCashboxQRCodeAccountResponseDataModel(BaseModel):
-    data: Annotated[ChangeCashboxQRCodeAccountResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[ChangeCashboxQRCodeAccountResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class ConsentCreateRequestModel(BaseModel):
     status: Annotated[
-        Literal['AwaitingAuthorisation'], Field(examples=['AwaitingAuthorisation'], title='Статус разрешения')
-    ] = 'AwaitingAuthorisation'
+        Literal["AwaitingAuthorisation"], Field(examples=["AwaitingAuthorisation"], title="Статус разрешения")
+    ] = "AwaitingAuthorisation"
     creation_date_time: Annotated[
         AwareDatetime | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='creationDateTime',
-            title='Дата и время создания статуса ресурса. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="creationDateTime",
+            title="Дата и время создания статуса ресурса. Используется стандарт ISO8601",
         ),
     ] = None
     status_update_date_time: Annotated[
         AwareDatetime | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='statusUpdateDateTime',
-            title='Дата и время обновления статуса ресурса. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="statusUpdateDateTime",
+            title="Дата и время обновления статуса ресурса. Используется стандарт ISO8601",
         ),
     ] = None
     permissions: Annotated[
         Sequence[ExternalConsentTypeEnum],
-        Field(examples=[['ReadAccountsBasic']], title='Указание типов данных доступа.'),
+        Field(examples=[["ReadAccountsBasic"]], title="Указание типов данных доступа."),
     ]
     expiration_date_time: Annotated[
         AwareDatetime | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='expirationDateTime',
-            title='Дата и время истечения срока действия разрешений. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="expirationDateTime",
+            title="Дата и время истечения срока действия разрешений. Используется стандарт ISO8601",
         ),
     ] = None
 
 
 class ConsentModel(BaseModel):
     status: Annotated[
-        ConsentStatusEnum | None, Field(examples=['AwaitingAuthorisation'], title='Статус разрешения')
+        ConsentStatusEnum | None, Field(examples=["AwaitingAuthorisation"], title="Статус разрешения")
     ] = ConsentStatusEnum.AWAITING_AUTHORISATION
     creation_date_time: Annotated[
         str | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='creationDateTime',
-            title='Дата и время создания статуса ресурса. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="creationDateTime",
+            title="Дата и время создания статуса ресурса. Используется стандарт ISO8601",
         ),
     ] = None
     status_update_date_time: Annotated[
         str | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='statusUpdateDateTime',
-            title='Дата и время обновления статуса ресурса. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="statusUpdateDateTime",
+            title="Дата и время обновления статуса ресурса. Используется стандарт ISO8601",
         ),
     ] = None
     permissions: Annotated[
         Sequence[ExternalConsentTypeEnum],
-        Field(examples=[['ReadAccountsBasic']], title='Указание типов данных доступа.'),
+        Field(examples=[["ReadAccountsBasic"]], title="Указание типов данных доступа."),
     ]
     expiration_date_time: Annotated[
         str | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='expirationDateTime',
-            title='Дата и время истечения срока действия разрешений. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="expirationDateTime",
+            title="Дата и время истечения срока действия разрешений. Используется стандарт ISO8601",
         ),
     ] = None
     consent_id: Annotated[
         str,
         Field(
-            examples=['tochka-intent-88379'],
+            examples=["tochka-intent-88379"],
             max_length=128,
-            serialization_alias='consentId',
-            title='Уникальный идентификатор, предназначенный для идентификации разрешения',
+            serialization_alias="consentId",
+            title="Уникальный идентификатор, предназначенный для идентификации разрешения",
         ),
     ]
     customer_code: Annotated[
         str | None,
-        Field(examples=['300000092'], max_length=9, serialization_alias='customerCode', title='Уникальный код клиента'),
+        Field(examples=["300000092"], max_length=9, serialization_alias="customerCode", title="Уникальный код клиента"),
     ] = None
     application_name: Annotated[
         str | None,
-        Field(examples=['Test'], max_length=60, serialization_alias='applicationName', title='Название приложения'),
+        Field(examples=["Test"], max_length=60, serialization_alias="applicationName", title="Название приложения"),
     ] = None
     client_id: Annotated[
         str | None,
-        Field(examples=['Test'], max_length=60, serialization_alias='clientId', title='ID приложения в oAuth'),
+        Field(examples=["Test"], max_length=60, serialization_alias="clientId", title="ID приложения в oAuth"),
     ] = None
 
 
 class ConsentResponse(BaseModel):
-    data: Annotated[ConsentModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[ConsentModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class ConsentResponseModel(BaseModel):
     status: Annotated[
-        ConsentStatusEnum | None, Field(examples=['AwaitingAuthorisation'], title='Статус разрешения')
+        ConsentStatusEnum | None, Field(examples=["AwaitingAuthorisation"], title="Статус разрешения")
     ] = ConsentStatusEnum.AWAITING_AUTHORISATION
     creation_date_time: Annotated[
         str | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='creationDateTime',
-            title='Дата и время создания статуса ресурса. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="creationDateTime",
+            title="Дата и время создания статуса ресурса. Используется стандарт ISO8601",
         ),
     ] = None
     status_update_date_time: Annotated[
         str | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='statusUpdateDateTime',
-            title='Дата и время обновления статуса ресурса. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="statusUpdateDateTime",
+            title="Дата и время обновления статуса ресурса. Используется стандарт ISO8601",
         ),
     ] = None
     permissions: Annotated[
-        Sequence[ConsentTypeEnum], Field(examples=[['ReadAccountsBasic']], title='Указание типов данных доступа.')
+        Sequence[ConsentTypeEnum], Field(examples=[["ReadAccountsBasic"]], title="Указание типов данных доступа.")
     ]
     expiration_date_time: Annotated[
         str | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='expirationDateTime',
-            title='Дата и время истечения срока действия разрешений. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="expirationDateTime",
+            title="Дата и время истечения срока действия разрешений. Используется стандарт ISO8601",
         ),
     ] = None
     consent_id: Annotated[
         str,
         Field(
-            examples=['tochka-intent-88379'],
+            examples=["tochka-intent-88379"],
             max_length=128,
-            serialization_alias='consentId',
-            title='Уникальный идентификатор, предназначенный для идентификации разрешения',
+            serialization_alias="consentId",
+            title="Уникальный идентификатор, предназначенный для идентификации разрешения",
         ),
     ]
     customer_code: Annotated[
         str | None,
-        Field(examples=['300000092'], max_length=9, serialization_alias='customerCode', title='Уникальный код клиента'),
+        Field(examples=["300000092"], max_length=9, serialization_alias="customerCode", title="Уникальный код клиента"),
     ] = None
     application_name: Annotated[
         str | None,
-        Field(examples=['Test'], max_length=60, serialization_alias='applicationName', title='Название приложения'),
+        Field(examples=["Test"], max_length=60, serialization_alias="applicationName", title="Название приложения"),
     ] = None
     client_id: Annotated[
         str | None,
-        Field(examples=['Test'], max_length=60, serialization_alias='clientId', title='ID приложения в oAuth'),
+        Field(examples=["Test"], max_length=60, serialization_alias="clientId", title="ID приложения в oAuth"),
     ] = None
     is_valid: Annotated[
         bool | None,
-        Field(description='Показывает истек срок разрешения или нет', serialization_alias='isValid', title='Isvalid'),
+        Field(description="Показывает истек срок разрешения или нет", serialization_alias="isValid", title="Isvalid"),
     ] = None
 
 
 class ContractorBankInfoModel(BaseModel):
     scheme_name: Annotated[
         FinancialInstitutionIdentificationEnum | None,
-        Field(examples=['RU.CBR.BIK'], serialization_alias='schemeName', title='БИК/SWIFT банка агента'),
+        Field(examples=["RU.CBR.BIK"], serialization_alias="schemeName", title="БИК/SWIFT банка агента"),
     ] = None
-    identification: Annotated[str | None, Field(examples=['000555777'], max_length=35, title='БИК/SWIFT банка агента')] = (
-        None
-    )
+    identification: Annotated[
+        str | None, Field(examples=["000555777"], max_length=35, title="БИК/SWIFT банка агента")
+    ] = None
     account_identification: Annotated[
         str | None,
         Field(
-            examples=['000555777'], serialization_alias='accountIdentification', title='Номер кор. счета банка агента'
+            examples=["000555777"], serialization_alias="accountIdentification", title="Номер кор. счета банка агента"
         ),
     ] = None
-    name: Annotated[str | None, Field(examples=['ПАО...'], max_length=160, title='Наименование банка агента')] = None
+    name: Annotated[str | None, Field(examples=["ПАО..."], max_length=160, title="Наименование банка агента")] = None
 
 
 class CustomerModel(BaseModel):
     customer_code: Annotated[
         str,
-        Field(examples=['300000092'], max_length=9, serialization_alias='customerCode', title='Уникальный код клиента'),
+        Field(examples=["300000092"], max_length=9, serialization_alias="customerCode", title="Уникальный код клиента"),
     ]
     customer_type: Annotated[
         ExternalTypeEnum,
         Field(
-            examples=['Personal'],
-            serialization_alias='customerType',
-            title='Тип клиент (физическое или юридическое лицо)',
+            examples=["Personal"],
+            serialization_alias="customerType",
+            title="Тип клиент (физическое или юридическое лицо)",
         ),
     ]
-    is_resident: Annotated[bool, Field(examples=[True], serialization_alias='isResident', title='Признак резидента')]
-    tax_code: Annotated[str | None, Field(examples=['660000000000'], serialization_alias='taxCode', title='ИНН')] = None
+    is_resident: Annotated[bool, Field(examples=[True], serialization_alias="isResident", title="Признак резидента")]
+    tax_code: Annotated[str | None, Field(examples=["660000000000"], serialization_alias="taxCode", title="ИНН")] = None
     full_name: Annotated[
         str,
         Field(
-            examples=['Индивидуальный Предприниматель Тест'],
-            serialization_alias='fullName',
-            title='Полное наименование',
+            examples=["Индивидуальный Предприниматель Тест"],
+            serialization_alias="fullName",
+            title="Полное наименование",
         ),
     ]
     short_name: Annotated[
-        str | None, Field(examples=['ИП Тест'], serialization_alias='shortName', title='Краткое наименование')
+        str | None, Field(examples=["ИП Тест"], serialization_alias="shortName", title="Краткое наименование")
     ] = None
-    kpp: Annotated[str | None, Field(examples=['668501001'], title='КПП')] = None
+    kpp: Annotated[str | None, Field(examples=["668501001"], title="КПП")] = None
     customer_ogrn: Annotated[
-        str | None, Field(examples=['319665800211661'], serialization_alias='customerOgrn', title='ОГРН или ОГРНИП')
+        str | None, Field(examples=["319665800211661"], serialization_alias="customerOgrn", title="ОГРН или ОГРНИП")
     ] = None
 
 
 class CustomerResponseModel(BaseModel):
-    data: Annotated[CustomerModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[CustomerModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class DeactivateCashboxQrCodeResponseDataModel(BaseModel):
-    data: Annotated[BooleanResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[BooleanResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class DocumentCreateResponseModel(BaseModel):
-    data: Annotated[DocumentCreateResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[DocumentCreateResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class GetCashboxQRCodeListResponseDataModel(BaseModel):
-    data: Annotated[GetCashboxQRCodeListResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[GetCashboxQRCodeListResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class GetCashboxQRCodeRequestModel(BaseModel):
-    image_params: Annotated[QrCodeImageParams | None, Field(serialization_alias='imageParams')] = None
+    image_params: Annotated[QrCodeImageParams | None, Field(serialization_alias="imageParams")] = None
 
 
 class GetCashboxQrCodeOperationInfoResponseModel(BaseModel):
     qr_code_status: Annotated[
         SBPCashboxOperationQrCodeStatus,
-        Field(examples=['WAITING_PAYMENT'], serialization_alias='qrCodeStatus', title='Статус кассовой ссылки'),
+        Field(examples=["WAITING_PAYMENT"], serialization_alias="qrCodeStatus", title="Статус кассовой ссылки"),
     ]
     trx_status: Annotated[
         SBPCashboxTrxStatus,
-        Field(examples=['ACWP'], serialization_alias='trxStatus', title='Статус операции по кассовой ссылке'),
+        Field(examples=["ACWP"], serialization_alias="trxStatus", title="Статус операции по кассовой ссылке"),
     ]
     trx_id: Annotated[
         str | None,
         Field(
-            examples=['A1A2S3D5F6G7H8J9K0C4S5C6D7V5D1K2'], serialization_alias='trxId', title='Идентификатор операции'
+            examples=["A1A2S3D5F6G7H8J9K0C4S5C6D7V5D1K2"], serialization_alias="trxId", title="Идентификатор операции"
         ),
     ] = None
     amount: Annotated[
         int | None,
         Field(
-            description='Целое, положительное число. Валюта операции – рубли РФ',
+            description="Целое, положительное число. Валюта операции – рубли РФ",
             examples=[100000],
-            title='Сумма Операции в копейках',
+            title="Сумма Операции в копейках",
         ),
     ] = None
     date_time: Annotated[
         str | None,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='dateTime',
-            title='Дата и время выполнения операции',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="dateTime",
+            title="Дата и время выполнения операции",
         ),
     ] = None
     payer_id: Annotated[
         str | None,
         Field(
-            examples=['*********6731'],
-            serialization_alias='payerId',
-            title='Маскированный номер телефона клиента-плательщика',
+            examples=["*********6731"],
+            serialization_alias="payerId",
+            title="Маскированный номер телефона клиента-плательщика",
         ),
     ] = None
     kzo: Annotated[
         str | None,
         Field(
-            examples=['FDOS4JUETLYT639ADAFZ4GAUY9VSM2TG2Y595LQ20EKQF3JM1CIV4ZTZYA1EYIMFMEJSRB2UR7KATMA29Q'],
-            title='Контрольное значение операции СБП',
+            examples=["FDOS4JUETLYT639ADAFZ4GAUY9VSM2TG2Y595LQ20EKQF3JM1CIV4ZTZYA1EYIMFMEJSRB2UR7KATMA29Q"],
+            title="Контрольное значение операции СБП",
         ),
     ] = None
 
 
 class GetCashboxQrCodeResponseDataModel(BaseModel):
-    data: Annotated[CashboxQrCodeResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[CashboxQrCodeResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class GetCashboxQrCodeStatusResponseModel(BaseModel):
-    status: Annotated[SBPCashboxQrCodeStatus, Field(title='Статус операции')]
+    status: Annotated[SBPCashboxQrCodeStatus, Field(title="Статус операции")]
     params_id: Annotated[
-        str, Field(serialization_alias='paramsId', title='Идентификатор активных значений параметров QR-кода')
+        str, Field(serialization_alias="paramsId", title="Идентификатор активных значений параметров QR-кода")
     ]
 
 
@@ -2782,41 +2784,41 @@ class InitStatementModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
+            examples=["40817810802000000008/044525104"],
             max_length=40,
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     statement_id: Annotated[
         str | None,
         Field(
-            examples=['23489'], max_length=40, serialization_alias='statementId', title='Идентификатор ресурса выписки'
+            examples=["23489"], max_length=40, serialization_alias="statementId", title="Идентификатор ресурса выписки"
         ),
     ] = None
-    status: Annotated[StatementStatus, Field(examples=['Ready'], title='Статус готовности выписки')]
+    status: Annotated[StatementStatus, Field(examples=["Ready"], title="Статус готовности выписки")]
     start_date_time: Annotated[
         date_aliased,
         Field(
-            examples=['2019-01-01'],
-            serialization_alias='startDateTime',
-            title='Дата начала выписки. Используется стандарт ISO8601',
+            examples=["2019-01-01"],
+            serialization_alias="startDateTime",
+            title="Дата начала выписки. Используется стандарт ISO8601",
         ),
     ]
     end_date_time: Annotated[
         date_aliased,
         Field(
-            examples=['2019-01-01'],
-            serialization_alias='endDateTime',
-            title='Дата окончания выписки. Используется стандарт ISO8601',
+            examples=["2019-01-01"],
+            serialization_alias="endDateTime",
+            title="Дата окончания выписки. Используется стандарт ISO8601",
         ),
     ]
     creation_date_time: Annotated[
         str,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='creationDateTime',
-            title='Дата и время создания ресурса. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="creationDateTime",
+            title="Дата и время создания ресурса. Используется стандарт ISO8601",
         ),
     ]
 
@@ -2824,570 +2826,570 @@ class InitStatementModel(BaseModel):
 class InvoicePaymentStatusResponse(BaseModel):
     payment_status: Annotated[
         ApplicationInvoiceModelsEnumsPaymentStatusEnum,
-        Field(examples=['payment_paid'], serialization_alias='paymentStatus', title='Статус оплаты документа'),
+        Field(examples=["payment_paid"], serialization_alias="paymentStatus", title="Статус оплаты документа"),
     ]
 
 
 class InvoicePaymentStatusResponseModel(BaseModel):
-    data: Annotated[InvoicePaymentStatusResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[InvoicePaymentStatusResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class LegalEntity(BaseModel):
-    status: Annotated[StatusEnum, Field(examples=['Active'], title='Статус объекта')]
+    status: Annotated[StatusEnum, Field(examples=["Active"], title="Статус объекта")]
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
     created_at: Annotated[
         str,
-        Field(examples=['2019-01-01T06:06:06.364+00:00'], serialization_alias='createdAt', title='Время регистрации'),
+        Field(examples=["2019-01-01T06:06:06.364+00:00"], serialization_alias="createdAt", title="Время регистрации"),
     ]
-    address: Annotated[str | None, Field(examples=['УЛИЦА ТАТАРСКАЯ Б. ДОМ 11'], title='Юридический адрес')] = None
-    city: Annotated[str | None, Field(examples=['Москва'], title='Город')] = None
+    address: Annotated[str | None, Field(examples=["УЛИЦА ТАТАРСКАЯ Б. ДОМ 11"], title="Юридический адрес")] = None
+    city: Annotated[str | None, Field(examples=["Москва"], title="Город")] = None
     country_code: Annotated[
         str,
         Field(
-            examples=['RU'],
-            serialization_alias='countryCode',
+            examples=["RU"],
+            serialization_alias="countryCode",
             title='код страны-регистрации юридического лица, в формате "ISO 3166, Alpha-2"',
         ),
     ]
     country_sub_division_code: Annotated[
         str | None,
         Field(
-            examples=['45'],
-            serialization_alias='countrySubDivisionCode',
-            title='Код региона-регистрации юридического лица, первые две цифры кода ОКТМО',
+            examples=["45"],
+            serialization_alias="countrySubDivisionCode",
+            title="Код региона-регистрации юридического лица, первые две цифры кода ОКТМО",
         ),
     ] = None
-    zip_code: Annotated[str | None, Field(examples=['115184'], serialization_alias='zipCode', title='Индекс')] = None
+    zip_code: Annotated[str | None, Field(examples=["115184"], serialization_alias="zipCode", title="Индекс")] = None
     customer_code: Annotated[
-        str, Field(examples=['300000092'], serialization_alias='customerCode', title='Уникальный код клиента')
+        str, Field(examples=["300000092"], serialization_alias="customerCode", title="Уникальный код клиента")
     ]
     entity_type: Annotated[
         str | None,
         Field(
-            examples=['АО'], serialization_alias='entityType', title='Организационно-правовая форма юридического лица'
+            examples=["АО"], serialization_alias="entityType", title="Организационно-правовая форма юридического лица"
         ),
     ] = None
-    inn: Annotated[str, Field(examples=['7706812159'], title='ИНН')]
-    kpp: Annotated[str | None, Field(examples=['770501001'], title='КПП')] = None
+    inn: Annotated[str, Field(examples=["7706812159"], title="ИНН")]
+    kpp: Annotated[str | None, Field(examples=["770501001"], title="КПП")] = None
     name: Annotated[
         str,
         Field(
             examples=['АКЦИОНЕРНОЕ ОБЩЕСТВО "НАЦИОНАЛЬНАЯ СИСТЕМА ПЛАТЕЖНЫХ КАРТ"'],
-            title='Полное наименование юридического лица',
+            title="Полное наименование юридического лица",
         ),
     ]
-    ogrn: Annotated[str, Field(examples=['1147746831352'], title='ОГРН')]
+    ogrn: Annotated[str, Field(examples=["1147746831352"], title="ОГРН")]
 
 
 class LegalEntityResponseModel(BaseModel):
-    data: Annotated[LegalEntity, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[LegalEntity, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class Merchant(BaseModel):
-    status: Annotated[StatusEnum, Field(examples=['Active'], title='Статус объекта')]
+    status: Annotated[StatusEnum, Field(examples=["Active"], title="Статус объекта")]
     created_at: Annotated[
         str,
-        Field(examples=['2019-01-01T06:06:06.364+00:00'], serialization_alias='createdAt', title='Время регистрации'),
+        Field(examples=["2019-01-01T06:06:06.364+00:00"], serialization_alias="createdAt", title="Время регистрации"),
     ]
-    address: Annotated[str | None, Field(examples=['УЛИЦА ТАТАРСКАЯ Б. ДОМ 11'], title='Юридический адрес')] = None
-    city: Annotated[str | None, Field(examples=['Москва'], title='Город')] = None
+    address: Annotated[str | None, Field(examples=["УЛИЦА ТАТАРСКАЯ Б. ДОМ 11"], title="Юридический адрес")] = None
+    city: Annotated[str | None, Field(examples=["Москва"], title="Город")] = None
     country_code: Annotated[
         str,
         Field(
-            examples=['RU'],
-            serialization_alias='countryCode',
+            examples=["RU"],
+            serialization_alias="countryCode",
             title='код страны-регистрации юридического лица, в формате "ISO 3166, Alpha-2"',
         ),
     ]
     country_sub_division_code: Annotated[
         str | None,
         Field(
-            examples=['45'],
-            serialization_alias='countrySubDivisionCode',
-            title='Код региона-регистрации юридического лица, первые две цифры кода ОКТМО',
+            examples=["45"],
+            serialization_alias="countrySubDivisionCode",
+            title="Код региона-регистрации юридического лица, первые две цифры кода ОКТМО",
         ),
     ] = None
-    zip_code: Annotated[str | None, Field(examples=['115184'], serialization_alias='zipCode', title='Индекс')] = None
+    zip_code: Annotated[str | None, Field(examples=["115184"], serialization_alias="zipCode", title="Индекс")] = None
     merchant_id: Annotated[
         str,
-        Field(examples=['MF0000000001'], max_length=12, serialization_alias='merchantId', title='Идентификатор ТСП'),
+        Field(examples=["MF0000000001"], max_length=12, serialization_alias="merchantId", title="Идентификатор ТСП"),
     ]
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
     brand_name: Annotated[
         str,
-        Field(examples=['Кофейня у Артема'], serialization_alias='brandName', title='Название ТСП (имя по вывеске)'),
+        Field(examples=["Кофейня у Артема"], serialization_alias="brandName", title="Название ТСП (имя по вывеске)"),
     ]
     capabilities: Annotated[
-        CapabilitiesEnum, Field(examples=['001'], title='Возможности ТСП по взаимодействию с покупателем')
+        CapabilitiesEnum, Field(examples=["001"], title="Возможности ТСП по взаимодействию с покупателем")
     ]
     contact_phone_number: Annotated[
         str | None,
         Field(
-            examples=['79991234567'], serialization_alias='contactPhoneNumber', title='"Контактный номер телефона ТСП'
+            examples=["79991234567"], serialization_alias="contactPhoneNumber", title='"Контактный номер телефона ТСП'
         ),
     ] = None
-    mcc: Annotated[str, Field(examples=['4121'], title='MCC код')]
+    mcc: Annotated[str, Field(examples=["4121"], title="MCC код")]
     additional_contacts: Annotated[
         Sequence[Mapping[str, Any]] | None,
-        Field(serialization_alias='additionalContacts', title='Дополнительные контакты'),
+        Field(serialization_alias="additionalContacts", title="Дополнительные контакты"),
     ] = None
 
 
 class MerchantIdResponseModel(BaseModel):
-    data: Annotated[MerchantId, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[MerchantId, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class MerchantListResponse(BaseModel):
-    merchant_list: Annotated[Sequence[Merchant], Field(serialization_alias='MerchantList', title='Merchantlist')]
+    merchant_list: Annotated[Sequence[Merchant], Field(serialization_alias="MerchantList", title="Merchantlist")]
 
 
 class MerchantListResponseModel(BaseModel):
-    data: Annotated[MerchantListResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[MerchantListResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class MerchantResponseModel(BaseModel):
-    data: Annotated[Merchant, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[Merchant, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class OrderModel(BaseModel):
-    order_id: Annotated[str, Field(serialization_alias='orderId', title='Идентификатор платежа')]
-    type: Annotated[OrderType, Field(title='Тип операции')]
-    amount: Annotated[float, Field(title='Сумма операции')]
-    time: Annotated[str, Field(title='Время операции')]
+    order_id: Annotated[str, Field(serialization_alias="orderId", title="Идентификатор платежа")]
+    type: Annotated[OrderType, Field(title="Тип операции")]
+    amount: Annotated[float, Field(title="Сумма операции")]
+    time: Annotated[str, Field(title="Время операции")]
 
 
 class PaymentForSignListResponseDataModel(BaseModel):
-    data: Annotated[PaymentForSignListResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[PaymentForSignListResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class PaymentForSignRequestDataModel(BaseModel):
-    data: Annotated[PaymentForSignRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[PaymentForSignRequestModel, Field(serialization_alias="Data")]
 
 
 class PaymentForSignResponseDataModel(BaseModel):
-    data: Annotated[PaymentForSignResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[PaymentForSignResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class PaymentStatusResponseDataModel(BaseModel):
-    data: Annotated[PaymentStatusResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[PaymentStatusResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class PositionModel(BaseModel):
     position_name: Annotated[
-        str, Field(examples=['Название товара'], serialization_alias='positionName', title='Название товара или услуги')
+        str, Field(examples=["Название товара"], serialization_alias="positionName", title="Название товара или услуги")
     ]
     unit_code: Annotated[
-        UnitCodeEnum, Field(examples=['шт.'], serialization_alias='unitCode', title='Код единицы измерения')
+        UnitCodeEnum, Field(examples=["шт."], serialization_alias="unitCode", title="Код единицы измерения")
     ]
-    nds_kind: Annotated[NdsKindEnum, Field(examples=['nds_0'], serialization_alias='ndsKind', title='Ставка НДС')]
-    price: Annotated[float, Field(examples=['1234.56'], ge=0.0, title='Цена единицы с НДС')]
-    quantity: Annotated[float, Field(examples=['1234.567'], gt=0.0, lt=10000000.0, title='Количество')]
+    nds_kind: Annotated[NdsKindEnum, Field(examples=["nds_0"], serialization_alias="ndsKind", title="Ставка НДС")]
+    price: Annotated[float, Field(examples=["1234.56"], ge=0.0, title="Цена единицы с НДС")]
+    quantity: Annotated[float, Field(examples=["1234.567"], gt=0.0, lt=10000000.0, title="Количество")]
     total_amount: Annotated[
-        float, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalAmount', title='Сумма позиции с НДС')
+        float, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalAmount", title="Сумма позиции с НДС")
     ]
     total_nds: Annotated[
-        float | None, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalNds', title='Сумма НДС')
+        float | None, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalNds", title="Сумма НДС")
     ] = None
 
 
 class QRCodeModelResponseModel(BaseModel):
-    data: Annotated[RegisteredQrCode, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[RegisteredQrCode, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class QRCodePaymentStatusListResponse(BaseModel):
     payment_list: Annotated[
-        Sequence[QrCodePaymentStatus], Field(serialization_alias='paymentList', title='Paymentlist')
+        Sequence[QrCodePaymentStatus], Field(serialization_alias="paymentList", title="Paymentlist")
     ]
 
 
 class QRCodePaymentStatusListResponseModel(BaseModel):
-    data: Annotated[QRCodePaymentStatusListResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[QRCodePaymentStatusListResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class QrCode(BaseModel):
-    status: Annotated[StatusEnum, Field(examples=['Active'], title='Статус объекта')]
+    status: Annotated[StatusEnum, Field(examples=["Active"], title="Статус объекта")]
     payload: Annotated[
         str,
         Field(
-            examples=['https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2'],
-            title='Payload зарегистрированного QR-кода в СБП',
+            examples=["https://qr.nspk.ru/AS1000670LSS7DN18SJQDNP4B05KLJL2"],
+            title="Payload зарегистрированного QR-кода в СБП",
         ),
     ]
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     created_at: Annotated[
         str,
-        Field(examples=['2019-01-01T06:06:06.364+00:00'], serialization_alias='createdAt', title='Время регистрации'),
+        Field(examples=["2019-01-01T06:06:06.364+00:00"], serialization_alias="createdAt", title="Время регистрации"),
     ]
     merchant_id: Annotated[
         str,
-        Field(examples=['MF0000000001'], max_length=12, serialization_alias='merchantId', title='Идентификатор ТСП'),
+        Field(examples=["MF0000000001"], max_length=12, serialization_alias="merchantId", title="Идентификатор ТСП"),
     ]
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
-    amount: Annotated[int | None, Field(examples=[0], title='Сумма в копейках')] = None
-    ttl: Annotated[str | None, Field(examples=['60'], title='Период использования в минутах')] = None
+    amount: Annotated[int | None, Field(examples=[0], title="Сумма в копейках")] = None
+    ttl: Annotated[str | None, Field(examples=["60"], title="Период использования в минутах")] = None
     payment_purpose: Annotated[
         str | None,
         Field(
-            examples=['Оплата по счету № 1 от 01.01.2021. Без НДС'],
+            examples=["Оплата по счету № 1 от 01.01.2021. Без НДС"],
             max_length=140,
-            serialization_alias='paymentPurpose',
-            title='Назначение платежа',
+            serialization_alias="paymentPurpose",
+            title="Назначение платежа",
         ),
     ] = None
     image: QrCodeContent | None = None
     commission_percent: Annotated[
-        float, Field(examples=[0], serialization_alias='commissionPercent', title='Размер комиссии в процентах')
+        float, Field(examples=[0], serialization_alias="commissionPercent", title="Размер комиссии в процентах")
     ]
-    currency: Annotated[str | None, Field(examples=['RUB'], title='Валюта операции')] = None
-    qrc_type: Annotated[QrTypeEnum, Field(examples=['01'], serialization_alias='qrcType', title='Тип QR-кода')]
+    currency: Annotated[str | None, Field(examples=["RUB"], title="Валюта операции")] = None
+    qrc_type: Annotated[QrTypeEnum, Field(examples=["01"], serialization_alias="qrcType", title="Тип QR-кода")]
     template_version: Annotated[
-        str, Field(examples=['01'], serialization_alias='templateVersion', title='Версия payload QR-кода')
+        str, Field(examples=["01"], serialization_alias="templateVersion", title="Версия payload QR-кода")
     ]
     source_name: Annotated[
         str | None,
         Field(
-            examples=['tochka.com'],
-            serialization_alias='sourceName',
-            title='название источника (системы создавшей QR-код)',
+            examples=["tochka.com"],
+            serialization_alias="sourceName",
+            title="название источника (системы создавшей QR-код)",
         ),
     ] = None
 
 
 class ReceiptItemModelInput(BaseModel):
-    vat_type: Annotated[VatType | None, Field(serialization_alias='vatType', title='Ставка НДС')] = None
-    name: Annotated[str, Field(max_length=256, min_length=1, title='Название товара')]
-    amount: Annotated[float, Field(examples=['1234.00'], gt=0.0, title='Цена за единицу товара')]
-    quantity: Annotated[float, Field(examples=[1], gt=0.0, title='Количество товара')]
+    vat_type: Annotated[VatType | None, Field(serialization_alias="vatType", title="Ставка НДС")] = None
+    name: Annotated[str, Field(max_length=256, min_length=1, title="Название товара")]
+    amount: Annotated[float, Field(examples=["1234.00"], gt=0.0, title="Цена за единицу товара")]
+    quantity: Annotated[float, Field(examples=[1], gt=0.0, title="Количество товара")]
     payment_method: Annotated[
-        PaymentMethod | None, Field(examples=['full_payment'], serialization_alias='paymentMethod', title='Тип оплаты')
+        PaymentMethod | None, Field(examples=["full_payment"], serialization_alias="paymentMethod", title="Тип оплаты")
     ] = None
     payment_object: Annotated[
         PaymentObject | None,
-        Field(examples=['service'], serialization_alias='paymentObject', title='Признак предмета расчёта'),
+        Field(examples=["service"], serialization_alias="paymentObject", title="Признак предмета расчёта"),
     ] = None
-    measure: Annotated[Measure | None, Field(examples=['шт.'], title='Единица измерения. По умолчанию - штуки')] = (
+    measure: Annotated[Measure | None, Field(examples=["шт."], title="Единица измерения. По умолчанию - штуки")] = (
         Measure.ШТ_
     )
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
 
 
 class ReceiptItemModelOutput(BaseModel):
-    vat_type: Annotated[VatType | None, Field(serialization_alias='vatType', title='Ставка НДС')] = None
-    name: Annotated[str, Field(max_length=256, min_length=1, title='Название товара')]
-    amount: Annotated[float, Field(examples=['1234.00'], title='Цена за единицу товара')]
-    quantity: Annotated[float, Field(examples=[1], title='Количество товара')]
+    vat_type: Annotated[VatType | None, Field(serialization_alias="vatType", title="Ставка НДС")] = None
+    name: Annotated[str, Field(max_length=256, min_length=1, title="Название товара")]
+    amount: Annotated[float, Field(examples=["1234.00"], title="Цена за единицу товара")]
+    quantity: Annotated[float, Field(examples=[1], title="Количество товара")]
     payment_method: Annotated[
-        PaymentMethod | None, Field(examples=['full_payment'], serialization_alias='paymentMethod', title='Тип оплаты')
+        PaymentMethod | None, Field(examples=["full_payment"], serialization_alias="paymentMethod", title="Тип оплаты")
     ] = None
     payment_object: Annotated[
         PaymentObject | None,
-        Field(examples=['service'], serialization_alias='paymentObject', title='Признак предмета расчёта'),
+        Field(examples=["service"], serialization_alias="paymentObject", title="Признак предмета расчёта"),
     ] = None
-    measure: Annotated[Measure | None, Field(examples=['шт.'], title='Единица измерения. По умолчанию - штуки')] = (
+    measure: Annotated[Measure | None, Field(examples=["шт."], title="Единица измерения. По умолчанию - штуки")] = (
         Measure.ШТ_
     )
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
 
 
 class ReceiptItemResponseModel(BaseModel):
-    vat_type: Annotated[VatTypeHistorical | None, Field(serialization_alias='vatType', title='Ставка НДС')] = None
-    name: Annotated[str, Field(max_length=256, min_length=1, title='Название товара')]
-    amount: Annotated[float, Field(examples=['1234.00'], title='Цена за единицу товара')]
-    quantity: Annotated[float, Field(examples=[1], title='Количество товара')]
+    vat_type: Annotated[VatTypeHistorical | None, Field(serialization_alias="vatType", title="Ставка НДС")] = None
+    name: Annotated[str, Field(max_length=256, min_length=1, title="Название товара")]
+    amount: Annotated[float, Field(examples=["1234.00"], title="Цена за единицу товара")]
+    quantity: Annotated[float, Field(examples=[1], title="Количество товара")]
     payment_method: Annotated[
-        PaymentMethod | None, Field(examples=['full_payment'], serialization_alias='paymentMethod', title='Тип оплаты')
+        PaymentMethod | None, Field(examples=["full_payment"], serialization_alias="paymentMethod", title="Тип оплаты")
     ] = None
     payment_object: Annotated[
         PaymentObject | None,
-        Field(examples=['service'], serialization_alias='paymentObject', title='Признак предмета расчёта'),
+        Field(examples=["service"], serialization_alias="paymentObject", title="Признак предмета расчёта"),
     ] = None
-    measure: Annotated[Measure | None, Field(examples=['шт.'], title='Единица измерения. По умолчанию - штуки')] = (
+    measure: Annotated[Measure | None, Field(examples=["шт."], title="Единица измерения. По умолчанию - штуки")] = (
         Measure.ШТ_
     )
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
 
 
 class RegisterCashboxQrCodeRequestDataModel(BaseModel):
-    data: Annotated[RegisterCashboxQrCodeRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[RegisterCashboxQrCodeRequestModel, Field(serialization_alias="Data")]
 
 
 class RegisterCashboxQrCodeResponseDataModel(BaseModel):
-    data: Annotated[RegisterCashboxQrCodeResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[RegisterCashboxQrCodeResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class RegisterMerchant(BaseModel):
-    address: Annotated[str, Field(examples=['УЛИЦА ТАТАРСКАЯ Б. ДОМ 11'], max_length=140, title='Юридический адрес')]
-    city: Annotated[str, Field(examples=['Москва'], max_length=140, title='Город')]
+    address: Annotated[str, Field(examples=["УЛИЦА ТАТАРСКАЯ Б. ДОМ 11"], max_length=140, title="Юридический адрес")]
+    city: Annotated[str, Field(examples=["Москва"], max_length=140, title="Город")]
     country_code: Annotated[
         str,
         Field(
-            examples=['RU'],
+            examples=["RU"],
             max_length=2,
-            serialization_alias='countryCode',
+            serialization_alias="countryCode",
             title='код страны-регистрации юридического лица, в формате "ISO 3166, Alpha-2"',
         ),
     ]
     country_sub_division_code: Annotated[
         str,
         Field(
-            examples=['45'],
+            examples=["45"],
             max_length=2,
-            serialization_alias='countrySubDivisionCode',
-            title='Код региона-регистрации юридического лица, первые две цифры кода ОКТМО',
+            serialization_alias="countrySubDivisionCode",
+            title="Код региона-регистрации юридического лица, первые две цифры кода ОКТМО",
         ),
     ]
-    zip_code: Annotated[str, Field(examples=['115184'], max_length=6, serialization_alias='zipCode', title='Индекс')]
+    zip_code: Annotated[str, Field(examples=["115184"], max_length=6, serialization_alias="zipCode", title="Индекс")]
     brand_name: Annotated[
         str,
         Field(
-            examples=['Кофейня у Артема'],
+            examples=["Кофейня у Артема"],
             max_length=35,
-            serialization_alias='brandName',
-            title='Название ТСП (имя по вывеске)',
+            serialization_alias="brandName",
+            title="Название ТСП (имя по вывеске)",
         ),
     ]
     capabilities: Annotated[
-        CapabilitiesEnum, Field(examples=['001'], title='Возможности ТСП по взаимодействию с покупателем')
+        CapabilitiesEnum, Field(examples=["001"], title="Возможности ТСП по взаимодействию с покупателем")
     ]
     contact_phone_number: Annotated[
         str | None,
         Field(
-            examples=['79991234567'],
+            examples=["79991234567"],
             max_length=13,
-            serialization_alias='contactPhoneNumber',
+            serialization_alias="contactPhoneNumber",
             title='"Контактный номер телефона ТСП',
         ),
     ] = None
-    mcc: Annotated[str, Field(examples=['4121'], max_length=4, title='MCC код')]
-    scenario: Annotated[ScenarioEnum | None, Field(examples=['C2B'], title='Сценарий использования ТСП')] = (
+    mcc: Annotated[str, Field(examples=["4121"], max_length=4, title="MCC код")]
+    scenario: Annotated[ScenarioEnum | None, Field(examples=["C2B"], title="Сценарий использования ТСП")] = (
         ScenarioEnum.C2_B
     )
     sales_mode: Annotated[
-        SalesModeEnum | None, Field(examples=['REMOTE'], serialization_alias='salesMode', title='Способ торговли ТСП')
+        SalesModeEnum | None, Field(examples=["REMOTE"], serialization_alias="salesMode", title="Способ торговли ТСП")
     ] = SalesModeEnum.REMOTE
 
 
 class RegisterMerchantRequest(BaseModel):
-    data: Annotated[RegisterMerchant, Field(serialization_alias='Data')]
+    data: Annotated[RegisterMerchant, Field(serialization_alias="Data")]
 
 
 class SBPPayment(BaseModel):
     qrc_id: Annotated[
         str,
         Field(
-            examples=['AS000000000000000000000000000001'],
-            serialization_alias='qrcId',
-            title='Идентификатор QR-кода в СБП',
+            examples=["AS000000000000000000000000000001"],
+            serialization_alias="qrcId",
+            title="Идентификатор QR-кода в СБП",
         ),
     ]
     status: Annotated[
         ApplicationSbpModelsEnumsPaymentStatusEnum,
-        Field(examples=['InProgress'], title='Статус операции, инициированной Dynamic QR-кодом'),
+        Field(examples=["InProgress"], title="Статус операции, инициированной Dynamic QR-кодом"),
     ]
-    message: Annotated[str, Field(examples=['Запрос обработан успешно'], title='Текстовое представление статуса')]
+    message: Annotated[str, Field(examples=["Запрос обработан успешно"], title="Текстовое представление статуса")]
     ref_transaction_id: Annotated[
         str,
         Field(
-            examples=['56746525-2768-5023-97aa-21a09c49d4d0'],
-            serialization_alias='refTransactionId',
-            title='Идентификатор операции, инициированной Dynamic QR-кодом',
+            examples=["56746525-2768-5023-97aa-21a09c49d4d0"],
+            serialization_alias="refTransactionId",
+            title="Идентификатор операции, инициированной Dynamic QR-кодом",
         ),
     ]
 
 
 class SBPPaymentList(BaseModel):
-    payments: Annotated[Sequence[SBPPayment], Field(serialization_alias='Payments', title='Payments')]
+    payments: Annotated[Sequence[SBPPayment], Field(serialization_alias="Payments", title="Payments")]
 
 
 class SBPPaymentsResponse(BaseModel):
-    data: Annotated[SBPPaymentList, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[SBPPaymentList, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class SendDocumentToEmailRequestDataModel(BaseModel):
-    data: Annotated[SendDocumentToEmailRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[SendDocumentToEmailRequestModel, Field(serialization_alias="Data")]
 
 
 class StatementInitRequestDataModel(BaseModel):
-    data: Annotated[StatementInitRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[StatementInitRequestModel, Field(serialization_alias="Data")]
 
 
 class StatementInitResponseModel(BaseModel):
-    statement: Annotated[InitStatementModel, Field(serialization_alias='Statement')]
+    statement: Annotated[InitStatementModel, Field(serialization_alias="Statement")]
 
 
 class Status(BaseModel):
-    status: Annotated[StatusEnum, Field(examples=['Active'], title='Статус объекта')]
+    status: Annotated[StatusEnum, Field(examples=["Active"], title="Статус объекта")]
 
 
 class StatusRequest(BaseModel):
-    data: Annotated[Status, Field(serialization_alias='Data')]
+    data: Annotated[Status, Field(serialization_alias="Data")]
 
 
 class TransactionModel(BaseModel):
     transaction_id: Annotated[
         str | None,
         Field(
-            examples=['23489'],
+            examples=["23489"],
             max_length=210,
-            serialization_alias='transactionId',
-            title='Уникальный идентификатор транзакции',
+            serialization_alias="transactionId",
+            title="Уникальный идентификатор транзакции",
         ),
     ] = None
     payment_id: Annotated[
         str | None,
         Field(
-            examples=['abcd-11234'],
-            serialization_alias='paymentId',
-            title='Уникальный идентификатор платежа, по которому произошла транзакция',
+            examples=["abcd-11234"],
+            serialization_alias="paymentId",
+            title="Уникальный идентификатор платежа, по которому произошла транзакция",
         ),
     ] = None
     credit_debit_indicator: Annotated[
         ExternalCreditDebitIndicatorEnum,
-        Field(examples=['Credit'], serialization_alias='creditDebitIndicator', title='Приход/Уход'),
+        Field(examples=["Credit"], serialization_alias="creditDebitIndicator", title="Приход/Уход"),
     ]
-    status: Annotated[ExternalTransactionStatusEnum, Field(examples=['Booked'], title='Статус транзакции')]
+    status: Annotated[ExternalTransactionStatusEnum, Field(examples=["Booked"], title="Статус транзакции")]
     document_number: Annotated[
         str | None,
         Field(
-            examples=['123456'], max_length=12, serialization_alias='documentNumber', title='Номер платежного документа'
+            examples=["123456"], max_length=12, serialization_alias="documentNumber", title="Номер платежного документа"
         ),
     ] = None
     transaction_type_code: Annotated[
         ExternalTransationTypeEnum | None,
         Field(
-            examples=['Платежный ордер'],
-            serialization_alias='transactionTypeCode',
-            title='Код типа транзакции (Вид платежного документа)',
+            examples=["Платежный ордер"],
+            serialization_alias="transactionTypeCode",
+            title="Код типа транзакции (Вид платежного документа)",
         ),
     ] = None
     document_process_date: Annotated[
         date_aliased | None,
-        Field(examples=['2019-01-01'], serialization_alias='documentProcessDate', title='Дата отражения на балансе'),
+        Field(examples=["2019-01-01"], serialization_alias="documentProcessDate", title="Дата отражения на балансе"),
     ] = None
-    description: Annotated[str | None, Field(examples=['string'], title='Назначение платежа')] = None
-    amount: Annotated[TransactionAmountModel, Field(serialization_alias='Amount')]
+    description: Annotated[str | None, Field(examples=["string"], title="Назначение платежа")] = None
+    amount: Annotated[TransactionAmountModel, Field(serialization_alias="Amount")]
     debtor_party: Annotated[
         ContractorInfoModel | None,
-        Field(serialization_alias='DebtorParty', title='Информация о контрагенте в случае кредитной операции'),
+        Field(serialization_alias="DebtorParty", title="Информация о контрагенте в случае кредитной операции"),
     ] = None
     debtor_account: Annotated[
         CashAccountInfoModel | None,
-        Field(serialization_alias='DebtorAccount', title='Идентификация счета дебитора, в случае кредитной операции'),
+        Field(serialization_alias="DebtorAccount", title="Идентификация счета дебитора, в случае кредитной операции"),
     ] = None
     debtor_agent: Annotated[
         ContractorBankInfoModel | None,
-        Field(serialization_alias='DebtorAgent', title='Финансовое организация, обслуживающая счет дебитора'),
+        Field(serialization_alias="DebtorAgent", title="Финансовое организация, обслуживающая счет дебитора"),
     ] = None
     creditor_party: Annotated[
         ContractorInfoModel | None,
-        Field(serialization_alias='CreditorParty', title='Информация о контрагенте в случае дебетовой транзакции'),
+        Field(serialization_alias="CreditorParty", title="Информация о контрагенте в случае дебетовой транзакции"),
     ] = None
     creditor_account: Annotated[
         CashAccountInfoModel | None,
         Field(
-            serialization_alias='CreditorAccount', title='Идентификация счета кредитора, в случае дебетовой транзакции'
+            serialization_alias="CreditorAccount", title="Идентификация счета кредитора, в случае дебетовой транзакции"
         ),
     ] = None
     creditor_agent: Annotated[
         ContractorBankInfoModel | None,
-        Field(serialization_alias='CreditorAgent', title='Финансовое организация, обслуживающая счет кредитора'),
+        Field(serialization_alias="CreditorAgent", title="Финансовое организация, обслуживающая счет кредитора"),
     ] = None
-    tax_fields: Annotated[TaxFieldsModel | None, Field(serialization_alias='TaxFields', title='Налоговые поля')] = None
+    tax_fields: Annotated[TaxFieldsModel | None, Field(serialization_alias="TaxFields", title="Налоговые поля")] = None
 
 
 class UpdModel(BaseModel):
     positions: Annotated[
-        Sequence[PositionModel], Field(min_length=1, serialization_alias='Positions', title='Список позиций')
+        Sequence[PositionModel], Field(min_length=1, serialization_alias="Positions", title="Список позиций")
     ]
     date: Annotated[
         date_aliased | None,
         Field(
-            examples=['2010-10-29'],
-            title='Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.',
+            examples=["2010-10-29"],
+            title="Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.",
         ),
     ] = None
     total_amount: Annotated[
-        float, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalAmount', title='Сумма всех позиций с НДС')
+        float, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalAmount", title="Сумма всех позиций с НДС")
     ]
     total_nds: Annotated[
-        float | None, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalNds', title='Сумма НДС')
+        float | None, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalNds", title="Сумма НДС")
     ] = None
-    function: Annotated[UpdFunctionEnum, Field(examples=['dop'], title='Функция документа')]
-    number: Annotated[str, Field(examples=['1'], title='Номер УПД')]
+    function: Annotated[UpdFunctionEnum, Field(examples=["dop"], title="Функция документа")]
+    number: Annotated[str, Field(examples=["1"], title="Номер УПД")]
     based_on: Annotated[
         str | None,
         Field(
-            examples=['Основание платежа'],
-            serialization_alias='basedOn',
-            title='Документ, на основании которого выставляется счёт',
+            examples=["Основание платежа"],
+            serialization_alias="basedOn",
+            title="Документ, на основании которого выставляется счёт",
         ),
     ] = None
     shipment_documents: Annotated[
         Sequence[ShipmentDocumentModel] | None,
         Field(
             min_length=1,
-            serialization_alias='shipmentDocuments',
-            title='Реквизиты документа, подтверждающего отгрузку товаров, работ или услуг',
+            serialization_alias="shipmentDocuments",
+            title="Реквизиты документа, подтверждающего отгрузку товаров, работ или услуг",
         ),
     ] = None
 
@@ -3396,338 +3398,338 @@ class Webhook(BaseModel):
     webhooks_list: Annotated[
         Sequence[WebhookTypeEnum],
         Field(
-            examples=[['incomingPayment']],
-            serialization_alias='webhooksList',
-            title='Список событий, на которое подписано приложение',
+            examples=[["incomingPayment"]],
+            serialization_alias="webhooksList",
+            title="Список событий, на которое подписано приложение",
         ),
     ]
-    url: Annotated[AnyUrl, Field(title='url на который необходимо отправлять запрос')]
+    url: Annotated[AnyUrl, Field(title="url на который необходимо отправлять запрос")]
 
 
 class WebhookEditRequest(BaseModel):
     webhooks_list: Annotated[
         Sequence[WebhookTypeEnum],
         Field(
-            examples=[['incomingPayment']],
-            serialization_alias='webhooksList',
-            title='Новый список событий, на которые нужно подписаться',
+            examples=[["incomingPayment"]],
+            serialization_alias="webhooksList",
+            title="Новый список событий, на которые нужно подписаться",
         ),
     ]
-    url: Annotated[AnyUrl, Field(title='url на который необходимо отправлять запрос')]
+    url: Annotated[AnyUrl, Field(title="url на который необходимо отправлять запрос")]
 
 
 class WebhookResponseModel(BaseModel):
-    data: Annotated[Webhook, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[Webhook, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class WebhookTestSendRequest(BaseModel):
-    webhook_type: Annotated[WebhookTypeEnum, Field(serialization_alias='webhookType', title='Тип вебхука')]
+    webhook_type: Annotated[WebhookTypeEnum, Field(serialization_alias="webhookType", title="Тип вебхука")]
 
 
 class ApplicationSbpModelsResponseModelsSbpAccountListResponseModel(BaseModel):
-    data: Annotated[AccountListResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AccountListResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AccountListModel(BaseModel):
-    account: Annotated[Sequence[AccountModel], Field(serialization_alias='Account', title='Account')]
+    account: Annotated[Sequence[AccountModel], Field(serialization_alias="Account", title="Account")]
 
 
 class AcquiringCreatePaymentOperationRequestDataModel(BaseModel):
-    data: Annotated[AcquiringCreatePaymentOperationRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[AcquiringCreatePaymentOperationRequestModel, Field(serialization_alias="Data")]
 
 
 class AcquiringCreatePaymentOperationResponseDataModel(BaseModel):
-    data: Annotated[AcquiringCreatePaymentOperationResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringCreatePaymentOperationResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringCreatePaymentOperationWithReceiptRequestModel(BaseModel):
     customer_code: Annotated[
         str,
         Field(
-            examples=['300000092'],
+            examples=["300000092"],
             max_length=9,
             min_length=9,
-            serialization_alias='customerCode',
-            title='Уникальный код клиента',
+            serialization_alias="customerCode",
+            title="Уникальный код клиента",
         ),
     ]
-    amount: Annotated[float, Field(examples=['1234.00'], gt=0.0, title='Сумма платежа')]
+    amount: Annotated[float, Field(examples=["1234.00"], gt=0.0, title="Сумма платежа")]
     purpose: Annotated[
-        str, Field(examples=['Перевод за оказанные услуги'], max_length=140, min_length=1, title='Назначение платежа')
+        str, Field(examples=["Перевод за оказанные услуги"], max_length=140, min_length=1, title="Назначение платежа")
     ]
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com'],
-            serialization_alias='redirectUrl',
-            title='URL адрес, куда будет переправлен клиент после оплаты услуги',
+            examples=["https://example.com"],
+            serialization_alias="redirectUrl",
+            title="URL адрес, куда будет переправлен клиент после оплаты услуги",
         ),
     ] = None
     fail_redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/fail'],
-            serialization_alias='failRedirectUrl',
-            title='URL адрес, куда будет переправлен клиент в случае неуспешной оплаты',
+            examples=["https://example.com/fail"],
+            serialization_alias="failRedirectUrl",
+            title="URL адрес, куда будет переправлен клиент в случае неуспешной оплаты",
         ),
     ] = None
     payment_mode: Annotated[
         Sequence[AcquiringPaymentMode],
         Field(
-            examples=[['sbp', 'card', 'tinkoff', 'dolyame']],
+            examples=[["sbp", "card", "tinkoff", "dolyame"]],
             min_length=1,
-            serialization_alias='paymentMode',
-            title='Способ оплаты',
+            serialization_alias="paymentMode",
+            title="Способ оплаты",
         ),
     ]
     save_card: Annotated[
         bool | None,
-        Field(examples=[True], serialization_alias='saveCard', title='Предложить покупателю сохранить карту'),
+        Field(examples=[True], serialization_alias="saveCard", title="Предложить покупателю сохранить карту"),
     ] = None
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
+            examples=["200000000001056"],
             max_length=15,
             min_length=15,
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
     pre_authorization: Annotated[
-        bool | None, Field(serialization_alias='preAuthorization', title='Создать платёж с двухэтапной оплатой')
+        bool | None, Field(serialization_alias="preAuthorization", title="Создать платёж с двухэтапной оплатой")
     ] = None
-    ttl: Annotated[int | None, Field(ge=1, le=44640, title='Время жизни платёжной ссылки в минутах')] = 10080
+    ttl: Annotated[int | None, Field(ge=1, le=44640, title="Время жизни платёжной ссылки в минутах")] = 10080
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
     tax_system_code: Annotated[
         TaxSystemCodeInput | None,
-        Field(examples=['osn'], serialization_alias='taxSystemCode', title='Система налогообложения'),
+        Field(examples=["osn"], serialization_alias="taxSystemCode", title="Система налогообложения"),
     ] = None
-    client: Annotated[ReceiptClientModel, Field(serialization_alias='Client', title='Данные покупателя')]
+    client: Annotated[ReceiptClientModel, Field(serialization_alias="Client", title="Данные покупателя")]
     items: Annotated[
         Sequence[ReceiptItemModelInput],
-        Field(min_length=1, serialization_alias='Items', title='Список товаров в заказе'),
+        Field(min_length=1, serialization_alias="Items", title="Список товаров в заказе"),
     ]
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
 
 
 class AcquiringCreatePaymentOperationWithReceiptResponseModel(BaseModel):
-    purpose: Annotated[str, Field(examples=['Футболка женская молочная'], title='Назначение платежа')]
-    status: Annotated[
-        AcquiringPaymentStatus | None, Field(examples=['CREATED'], title='Статус операции')
-    ] = AcquiringPaymentStatus.CREATED
-    amount: Annotated[float, Field(examples=['1234.00'], title='Сумма платежа')]
+    purpose: Annotated[str, Field(examples=["Футболка женская молочная"], title="Назначение платежа")]
+    status: Annotated[AcquiringPaymentStatus | None, Field(examples=["CREATED"], title="Статус операции")] = (
+        AcquiringPaymentStatus.CREATED
+    )
+    amount: Annotated[float, Field(examples=["1234.00"], title="Сумма платежа")]
     operation_id: Annotated[
         str,
         Field(
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='operationId',
-            title='Идентификатор платежа',
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="operationId",
+            title="Идентификатор платежа",
         ),
     ]
     payment_link: Annotated[
         str,
         Field(
-            examples=['https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43'],
-            serialization_alias='paymentLink',
-            title='Ссылка на оплату',
+            examples=["https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43"],
+            serialization_alias="paymentLink",
+            title="Ссылка на оплату",
         ),
     ]
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            examples=["200000000001056"],
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
     pre_authorization: Annotated[
-        bool | None, Field(serialization_alias='preAuthorization', title='Создать платёж с двухэтапной оплатой')
+        bool | None, Field(serialization_alias="preAuthorization", title="Создать платёж с двухэтапной оплатой")
     ] = None
-    ttl: Annotated[int | None, Field(ge=1, le=44640, title='Время жизни платёжной ссылки в минутах')] = 10080
+    ttl: Annotated[int | None, Field(ge=1, le=44640, title="Время жизни платёжной ссылки в минутах")] = 10080
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
     payment_mode: Annotated[
         Sequence[AcquiringPaymentMode],
         Field(
-            examples=[['sbp', 'card', 'tinkoff', 'dolyame']],
+            examples=[["sbp", "card", "tinkoff", "dolyame"]],
             min_length=1,
-            serialization_alias='paymentMode',
-            title='Способ оплаты',
+            serialization_alias="paymentMode",
+            title="Способ оплаты",
         ),
     ]
     customer_code: Annotated[
         str,
         Field(
-            examples=['300000092'],
+            examples=["300000092"],
             max_length=9,
             min_length=9,
-            serialization_alias='customerCode',
-            title='Уникальный код клиента',
+            serialization_alias="customerCode",
+            title="Уникальный код клиента",
         ),
     ]
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com'],
-            serialization_alias='redirectUrl',
-            title='URL адрес, куда будет переправлен клиент после оплаты услуги',
+            examples=["https://example.com"],
+            serialization_alias="redirectUrl",
+            title="URL адрес, куда будет переправлен клиент после оплаты услуги",
         ),
     ] = None
     fail_redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/fail'],
-            serialization_alias='failRedirectUrl',
-            title='URL адрес, куда будет переправлен клиент в случае неуспешной оплаты',
+            examples=["https://example.com/fail"],
+            serialization_alias="failRedirectUrl",
+            title="URL адрес, куда будет переправлен клиент в случае неуспешной оплаты",
         ),
     ] = None
     tax_system_code: Annotated[
         TaxSystemCodeInput | None,
-        Field(examples=['osn'], serialization_alias='taxSystemCode', title='Система налогообложения'),
+        Field(examples=["osn"], serialization_alias="taxSystemCode", title="Система налогообложения"),
     ] = None
-    client: Annotated[ReceiptClientModel, Field(serialization_alias='Client', title='Данные покупателя')]
+    client: Annotated[ReceiptClientModel, Field(serialization_alias="Client", title="Данные покупателя")]
     items: Annotated[
         Sequence[ReceiptItemModelOutput],
-        Field(min_length=1, serialization_alias='Items', title='Список товаров в заказе'),
+        Field(min_length=1, serialization_alias="Items", title="Список товаров в заказе"),
     ]
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
 
 
 class AcquiringCreateSubscriptionRequestModel(BaseModel):
     customer_code: Annotated[
         str,
         Field(
-            examples=['300000092'],
+            examples=["300000092"],
             max_length=9,
             min_length=9,
-            serialization_alias='customerCode',
-            title='Уникальный код клиента',
+            serialization_alias="customerCode",
+            title="Уникальный код клиента",
         ),
     ]
     amount: Annotated[
         float,
         Field(
-            examples=['1234.00'], gt=0.0, title='Сумма платежа, которая будет списываться в указанный клиентом период'
+            examples=["1234.00"], gt=0.0, title="Сумма платежа, которая будет списываться в указанный клиентом период"
         ),
     ]
     purpose: Annotated[
-        str, Field(examples=['Перевод за оказанные услуги'], max_length=140, min_length=1, title='Назначение платежа')
+        str, Field(examples=["Перевод за оказанные услуги"], max_length=140, min_length=1, title="Назначение платежа")
     ]
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com'],
-            serialization_alias='redirectUrl',
-            title='URL адрес, куда будет переправлен клиент после оплаты услуги',
+            examples=["https://example.com"],
+            serialization_alias="redirectUrl",
+            title="URL адрес, куда будет переправлен клиент после оплаты услуги",
         ),
     ] = None
     fail_redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/fail'],
-            serialization_alias='failRedirectUrl',
-            title='URL адрес, куда будет переправлен клиент в случае неуспешной оплаты',
+            examples=["https://example.com/fail"],
+            serialization_alias="failRedirectUrl",
+            title="URL адрес, куда будет переправлен клиент в случае неуспешной оплаты",
         ),
     ] = None
     save_card: Annotated[
         bool | None,
-        Field(examples=[True], serialization_alias='saveCard', title='Предложить покупателю сохранить карту'),
+        Field(examples=[True], serialization_alias="saveCard", title="Предложить покупателю сохранить карту"),
     ] = None
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            examples=["200000000001056"],
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
-    recurring: Annotated[bool | None, Field(title='Создание рекуррентной оплаты')] = None
+    recurring: Annotated[bool | None, Field(title="Создание рекуррентной оплаты")] = None
     options: Annotated[
-        AcquiringSubscriptionInputOptions | None, Field(serialization_alias='Options', title='Опции подписки')
+        AcquiringSubscriptionInputOptions | None, Field(serialization_alias="Options", title="Опции подписки")
     ] = None
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
 
 
 class AcquiringCreateSubscriptionResponseModel(BaseModel):
     purpose: Annotated[
-        str, Field(examples=['Перевод за оказанные услуги'], max_length=140, min_length=1, title='Назначение платежа')
+        str, Field(examples=["Перевод за оказанные услуги"], max_length=140, min_length=1, title="Назначение платежа")
     ]
     amount: Annotated[
-        float, Field(examples=['1234.00'], title='Сумма платежа, которая будет списываться в указанный клиентом период')
+        float, Field(examples=["1234.00"], title="Сумма платежа, которая будет списываться в указанный клиентом период")
     ]
-    status: Annotated[
-        AcquiringCreatedStatus | None, Field(examples=['CREATED'], title='Статус платежа')
-    ] = AcquiringCreatedStatus.CREATED
+    status: Annotated[AcquiringCreatedStatus | None, Field(examples=["CREATED"], title="Статус платежа")] = (
+        AcquiringCreatedStatus.CREATED
+    )
     operation_id: Annotated[
         str,
         Field(
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='operationId',
-            title='Идентификатор платежа',
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="operationId",
+            title="Идентификатор платежа",
         ),
     ]
     payment_link: Annotated[
         str,
         Field(
-            examples=['https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43'],
-            serialization_alias='paymentLink',
-            title='Ссылка на оплату',
+            examples=["https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43"],
+            serialization_alias="paymentLink",
+            title="Ссылка на оплату",
         ),
     ]
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
-    recurring: Annotated[bool | None, Field(title='Рекуррентная подписка')] = None
+    recurring: Annotated[bool | None, Field(title="Рекуррентная подписка")] = None
     options: Annotated[
-        AcquiringSubscriptionOutputOptions | None, Field(serialization_alias='Options', title='Опции подписки')
+        AcquiringSubscriptionOutputOptions | None, Field(serialization_alias="Options", title="Опции подписки")
     ] = None
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
 
 
@@ -3735,863 +3737,863 @@ class AcquiringCreateSubscriptionWithReceiptRequestModel(BaseModel):
     customer_code: Annotated[
         str,
         Field(
-            examples=['300000092'],
+            examples=["300000092"],
             max_length=9,
             min_length=9,
-            serialization_alias='customerCode',
-            title='Уникальный код клиента',
+            serialization_alias="customerCode",
+            title="Уникальный код клиента",
         ),
     ]
     amount: Annotated[
         float,
         Field(
-            examples=['1234.00'], gt=0.0, title='Сумма платежа, которая будет списываться в указанный клиентом период'
+            examples=["1234.00"], gt=0.0, title="Сумма платежа, которая будет списываться в указанный клиентом период"
         ),
     ]
     purpose: Annotated[
-        str, Field(examples=['Перевод за оказанные услуги'], max_length=140, min_length=1, title='Назначение платежа')
+        str, Field(examples=["Перевод за оказанные услуги"], max_length=140, min_length=1, title="Назначение платежа")
     ]
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com'],
-            serialization_alias='redirectUrl',
-            title='URL адрес, куда будет переправлен клиент после оплаты услуги',
+            examples=["https://example.com"],
+            serialization_alias="redirectUrl",
+            title="URL адрес, куда будет переправлен клиент после оплаты услуги",
         ),
     ] = None
     fail_redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/fail'],
-            serialization_alias='failRedirectUrl',
-            title='URL адрес, куда будет переправлен клиент в случае неуспешной оплаты',
+            examples=["https://example.com/fail"],
+            serialization_alias="failRedirectUrl",
+            title="URL адрес, куда будет переправлен клиент в случае неуспешной оплаты",
         ),
     ] = None
     save_card: Annotated[
         bool | None,
-        Field(examples=[True], serialization_alias='saveCard', title='Предложить покупателю сохранить карту'),
+        Field(examples=[True], serialization_alias="saveCard", title="Предложить покупателю сохранить карту"),
     ] = None
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            examples=["200000000001056"],
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
-    recurring: Annotated[bool | None, Field(title='Создание рекуррентной оплаты')] = None
+    recurring: Annotated[bool | None, Field(title="Создание рекуррентной оплаты")] = None
     options: Annotated[
-        AcquiringSubscriptionInputOptions | None, Field(serialization_alias='Options', title='Опции подписки')
+        AcquiringSubscriptionInputOptions | None, Field(serialization_alias="Options", title="Опции подписки")
     ] = None
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
     tax_system_code: Annotated[
         TaxSystemCodeInput | None,
-        Field(examples=['osn'], serialization_alias='taxSystemCode', title='Система налогообложения'),
+        Field(examples=["osn"], serialization_alias="taxSystemCode", title="Система налогообложения"),
     ] = None
-    client: Annotated[ReceiptClientModel, Field(serialization_alias='Client', title='Данные покупателя')]
+    client: Annotated[ReceiptClientModel, Field(serialization_alias="Client", title="Данные покупателя")]
     items: Annotated[
         Sequence[ReceiptItemModelInput],
-        Field(min_length=1, serialization_alias='Items', title='Список товаров в заказе'),
+        Field(min_length=1, serialization_alias="Items", title="Список товаров в заказе"),
     ]
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
 
 
 class AcquiringCreateSubscriptionWithReceiptResponseModel(BaseModel):
     purpose: Annotated[
-        str, Field(examples=['Перевод за оказанные услуги'], max_length=140, min_length=1, title='Назначение платежа')
+        str, Field(examples=["Перевод за оказанные услуги"], max_length=140, min_length=1, title="Назначение платежа")
     ]
     amount: Annotated[
-        float, Field(examples=['1234.00'], title='Сумма платежа, которая будет списываться в указанный клиентом период')
+        float, Field(examples=["1234.00"], title="Сумма платежа, которая будет списываться в указанный клиентом период")
     ]
-    status: Annotated[
-        AcquiringCreatedStatus | None, Field(examples=['CREATED'], title='Статус платежа')
-    ] = AcquiringCreatedStatus.CREATED
+    status: Annotated[AcquiringCreatedStatus | None, Field(examples=["CREATED"], title="Статус платежа")] = (
+        AcquiringCreatedStatus.CREATED
+    )
     operation_id: Annotated[
         str,
         Field(
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='operationId',
-            title='Идентификатор платежа',
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="operationId",
+            title="Идентификатор платежа",
         ),
     ]
     payment_link: Annotated[
         str,
         Field(
-            examples=['https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43'],
-            serialization_alias='paymentLink',
-            title='Ссылка на оплату',
+            examples=["https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43"],
+            serialization_alias="paymentLink",
+            title="Ссылка на оплату",
         ),
     ]
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
-    recurring: Annotated[bool | None, Field(title='Рекуррентная подписка')] = None
+    recurring: Annotated[bool | None, Field(title="Рекуррентная подписка")] = None
     options: Annotated[
-        AcquiringSubscriptionOutputOptions | None, Field(serialization_alias='Options', title='Опции подписки')
+        AcquiringSubscriptionOutputOptions | None, Field(serialization_alias="Options", title="Опции подписки")
     ] = None
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
     customer_code: Annotated[
         str,
         Field(
-            examples=['300000092'],
+            examples=["300000092"],
             max_length=9,
             min_length=9,
-            serialization_alias='customerCode',
-            title='Уникальный код клиента',
+            serialization_alias="customerCode",
+            title="Уникальный код клиента",
         ),
     ]
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com'],
-            serialization_alias='redirectUrl',
-            title='URL адрес, куда будет переправлен клиент после оплаты услуги',
+            examples=["https://example.com"],
+            serialization_alias="redirectUrl",
+            title="URL адрес, куда будет переправлен клиент после оплаты услуги",
         ),
     ] = None
     fail_redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/fail'],
-            serialization_alias='failRedirectUrl',
-            title='URL адрес, куда будет переправлен клиент в случае неуспешной оплаты',
+            examples=["https://example.com/fail"],
+            serialization_alias="failRedirectUrl",
+            title="URL адрес, куда будет переправлен клиент в случае неуспешной оплаты",
         ),
     ] = None
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            examples=["200000000001056"],
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
     tax_system_code: Annotated[
         TaxSystemCodeInput | None,
-        Field(examples=['osn'], serialization_alias='taxSystemCode', title='Система налогообложения'),
+        Field(examples=["osn"], serialization_alias="taxSystemCode", title="Система налогообложения"),
     ] = None
-    client: Annotated[ReceiptClientModel, Field(serialization_alias='Client', title='Данные покупателя')]
+    client: Annotated[ReceiptClientModel, Field(serialization_alias="Client", title="Данные покупателя")]
     items: Annotated[
         Sequence[ReceiptItemModelOutput],
-        Field(min_length=1, serialization_alias='Items', title='Список товаров в заказе'),
+        Field(min_length=1, serialization_alias="Items", title="Список товаров в заказе"),
     ]
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
 
 
 class AcquiringGetPaymentOperationListItemModel(BaseModel):
     customer_code: Annotated[
         str,
         Field(
-            examples=['300000092'],
+            examples=["300000092"],
             max_length=9,
             min_length=9,
-            serialization_alias='customerCode',
-            title='Уникальный код клиента',
+            serialization_alias="customerCode",
+            title="Уникальный код клиента",
         ),
     ]
     tax_system_code: Annotated[
         TaxSystemCodeOutput | None,
-        Field(examples=['osn'], serialization_alias='taxSystemCode', title='Система налогообложения'),
+        Field(examples=["osn"], serialization_alias="taxSystemCode", title="Система налогообложения"),
     ] = None
     payment_type: Annotated[
         ExternalAcquiringPaymentTypeEnum | None,
         Field(
-            description='Присутствует, если оплата произведена',
-            examples=['card'],
-            serialization_alias='paymentType',
-            title='Тип оплаты',
+            description="Присутствует, если оплата произведена",
+            examples=["card"],
+            serialization_alias="paymentType",
+            title="Тип оплаты",
         ),
     ] = None
     payment_id: Annotated[
         str | None,
         Field(
-            examples=['A22031016256670100000533E625FCB3'],
-            serialization_alias='paymentId',
-            title='Идентификатор платежа в процессинге или СБП',
+            examples=["A22031016256670100000533E625FCB3"],
+            serialization_alias="paymentId",
+            title="Идентификатор платежа в процессинге или СБП",
         ),
     ] = None
     transaction_id: Annotated[
         str | None,
         Field(
-            description='Используется для возврата при оплате по СБП',
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='transactionId',
-            title='Идентификатор транзакции в СБП',
+            description="Используется для возврата при оплате по СБП",
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="transactionId",
+            title="Идентификатор транзакции в СБП",
         ),
     ] = None
     created_at: Annotated[
         str,
         Field(
-            examples=['2022-10-18T08:28:59+00:00'],
-            serialization_alias='createdAt',
-            title='Дата и время создания операции. Используется стандарт ISO8601',
+            examples=["2022-10-18T08:28:59+00:00"],
+            serialization_alias="createdAt",
+            title="Дата и время создания операции. Используется стандарт ISO8601",
         ),
     ]
     payment_mode: Annotated[
         Sequence[AcquiringPaymentMode] | None,
         Field(
-            examples=[['sbp', 'card', 'tinkoff', 'dolyame']],
+            examples=[["sbp", "card", "tinkoff", "dolyame"]],
             min_length=1,
-            serialization_alias='paymentMode',
-            title='Способ оплаты',
+            serialization_alias="paymentMode",
+            title="Способ оплаты",
         ),
     ] = None
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com'],
-            serialization_alias='redirectUrl',
-            title='URL адрес, куда будет переправлен клиент после оплаты услуги',
+            examples=["https://example.com"],
+            serialization_alias="redirectUrl",
+            title="URL адрес, куда будет переправлен клиент после оплаты услуги",
         ),
     ] = None
     fail_redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/fail'],
-            serialization_alias='failRedirectUrl',
-            title='URL адрес, куда будет переправлен клиент в случае неуспешной оплаты',
+            examples=["https://example.com/fail"],
+            serialization_alias="failRedirectUrl",
+            title="URL адрес, куда будет переправлен клиент в случае неуспешной оплаты",
         ),
     ] = None
-    client: Annotated[ReceiptClientModel | None, Field(serialization_alias='Client', title='Данные покупателя')] = None
+    client: Annotated[ReceiptClientModel | None, Field(serialization_alias="Client", title="Данные покупателя")] = None
     items: Annotated[
         Sequence[ReceiptItemResponseModel] | None,
-        Field(min_length=1, serialization_alias='Items', title='Список товаров в заказе'),
+        Field(min_length=1, serialization_alias="Items", title="Список товаров в заказе"),
     ] = None
     purpose: Annotated[
         str | None,
         Field(
-            description='Отсутствует, если при создании платежа назначение не было указано',
-            examples=['Перевод за оказанные услуги'],
-            title='Назначение платежа',
+            description="Отсутствует, если при создании платежа назначение не было указано",
+            examples=["Перевод за оказанные услуги"],
+            title="Назначение платежа",
         ),
     ] = None
-    amount: Annotated[float, Field(examples=['1234.00'], title='Сумма платежа')]
-    status: Annotated[AcquiringPaymentStatus, Field(examples=['CREATED'], title='Статус платежа')]
+    amount: Annotated[float, Field(examples=["1234.00"], title="Сумма платежа")]
+    status: Annotated[AcquiringPaymentStatus, Field(examples=["CREATED"], title="Статус платежа")]
     operation_id: Annotated[
         str,
         Field(
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='operationId',
-            title='Идентификатор платежа',
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="operationId",
+            title="Идентификатор платежа",
         ),
     ]
     payment_link: Annotated[
         str,
         Field(
-            examples=['https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43'],
-            serialization_alias='paymentLink',
-            title='Ссылка на оплату',
+            examples=["https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43"],
+            serialization_alias="paymentLink",
+            title="Ссылка на оплату",
         ),
     ]
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            examples=["200000000001056"],
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
     order: Annotated[
-        Sequence[OrderModel], Field(serialization_alias='Order', title='Список операций, связанных с платежом.')
+        Sequence[OrderModel], Field(serialization_alias="Order", title="Список операций, связанных с платежом.")
     ]
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
     pre_authorization: Annotated[
-        bool | None, Field(serialization_alias='preAuthorization', title='Создать платёж с двухэтапной оплатой')
+        bool | None, Field(serialization_alias="preAuthorization", title="Создать платёж с двухэтапной оплатой")
     ] = None
-    paid_at: Annotated[str | None, Field(serialization_alias='paidAt', title='Дата и время оплаты')] = None
+    paid_at: Annotated[str | None, Field(serialization_alias="paidAt", title="Дата и время оплаты")] = None
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
 
 
 class AcquiringGetPaymentOperationListResponseModel(BaseModel):
     operation: Annotated[
-        Sequence[AcquiringGetPaymentOperationListItemModel], Field(serialization_alias='Operation', title='Operation')
+        Sequence[AcquiringGetPaymentOperationListItemModel], Field(serialization_alias="Operation", title="Operation")
     ]
 
 
 class AcquiringGetSubscriptionStatusResponseDataModel(BaseModel):
-    data: Annotated[AcquiringGetSubscriptionStatusResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringGetSubscriptionStatusResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringRetailerListModel(BaseModel):
-    retailer: Annotated[Sequence[AcquiringRetailerModel], Field(serialization_alias='Retailer', title='Retailer')]
+    retailer: Annotated[Sequence[AcquiringRetailerModel], Field(serialization_alias="Retailer", title="Retailer")]
 
 
 class AcquiringRetailerListResponseModel(BaseModel):
-    data: Annotated[AcquiringRetailerListModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringRetailerListModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringSetSubscriptionStatusRequestDataModel(BaseModel):
-    data: Annotated[AcquiringSetSubscriptionStatusRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[AcquiringSetSubscriptionStatusRequestModel, Field(serialization_alias="Data")]
 
 
 class AcquiringSubscriptionListItemModel(BaseModel):
     customer_code: Annotated[
         str,
         Field(
-            examples=['300000092'],
+            examples=["300000092"],
             max_length=9,
             min_length=9,
-            serialization_alias='customerCode',
-            title='Уникальный код клиента',
+            serialization_alias="customerCode",
+            title="Уникальный код клиента",
         ),
     ]
     tax_system_code: Annotated[
         TaxSystemCodeOutput | None,
-        Field(examples=['osn'], serialization_alias='taxSystemCode', title='Система налогообложения'),
+        Field(examples=["osn"], serialization_alias="taxSystemCode", title="Система налогообложения"),
     ] = None
     payment_id: Annotated[
         str | None,
         Field(
-            examples=['A22031016256670100000533E625FCB3'],
-            serialization_alias='paymentId',
-            title='Идентификатор платежа в процессинге или СБП',
+            examples=["A22031016256670100000533E625FCB3"],
+            serialization_alias="paymentId",
+            title="Идентификатор платежа в процессинге или СБП",
         ),
     ] = None
     transaction_id: Annotated[
         str | None,
         Field(
-            description='Используется для возврата при оплате по СБП',
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='transactionId',
-            title='Идентификатор транзакции в СБП',
+            description="Используется для возврата при оплате по СБП",
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="transactionId",
+            title="Идентификатор транзакции в СБП",
         ),
     ] = None
     created_at: Annotated[
         str,
         Field(
-            examples=['2022-10-18T08:28:59+00:00'],
-            serialization_alias='createdAt',
-            title='Дата и время создания операции. Используется стандарт ISO8601',
+            examples=["2022-10-18T08:28:59+00:00"],
+            serialization_alias="createdAt",
+            title="Дата и время создания операции. Используется стандарт ISO8601",
         ),
     ]
     redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com'],
-            serialization_alias='redirectUrl',
-            title='URL адрес, куда будет переправлен клиент после оплаты услуги',
+            examples=["https://example.com"],
+            serialization_alias="redirectUrl",
+            title="URL адрес, куда будет переправлен клиент после оплаты услуги",
         ),
     ] = None
     fail_redirect_url: Annotated[
         AnyUrl | None,
         Field(
-            examples=['https://example.com/fail'],
-            serialization_alias='failRedirectUrl',
-            title='URL адрес, куда будет переправлен клиент в случае неуспешной оплаты',
+            examples=["https://example.com/fail"],
+            serialization_alias="failRedirectUrl",
+            title="URL адрес, куда будет переправлен клиент в случае неуспешной оплаты",
         ),
     ] = None
-    client: Annotated[ReceiptClientModel | None, Field(serialization_alias='Client', title='Данные покупателя')] = None
+    client: Annotated[ReceiptClientModel | None, Field(serialization_alias="Client", title="Данные покупателя")] = None
     items: Annotated[
         Sequence[ReceiptItemResponseModel],
-        Field(min_length=1, serialization_alias='Items', title='Список товаров в заказе'),
+        Field(min_length=1, serialization_alias="Items", title="Список товаров в заказе"),
     ]
     purpose: Annotated[
         str | None,
         Field(
-            description='Отсутствует, если при создании платежа назначение не было указано',
-            examples=['Перевод за оказанные услуги'],
-            title='Назначение платежа',
+            description="Отсутствует, если при создании платежа назначение не было указано",
+            examples=["Перевод за оказанные услуги"],
+            title="Назначение платежа",
         ),
     ] = None
-    amount: Annotated[float, Field(examples=['1234.00'], title='Сумма платежа')]
-    status: Annotated[AcquiringPaymentStatus, Field(examples=['CREATED'], title='Статус платежа')]
+    amount: Annotated[float, Field(examples=["1234.00"], title="Сумма платежа")]
+    status: Annotated[AcquiringPaymentStatus, Field(examples=["CREATED"], title="Статус платежа")]
     operation_id: Annotated[
         str,
         Field(
-            examples=['48232c9a-ce82-1593-3cb6-5c85a1ffef8f'],
-            serialization_alias='operationId',
-            title='Идентификатор платежа',
+            examples=["48232c9a-ce82-1593-3cb6-5c85a1ffef8f"],
+            serialization_alias="operationId",
+            title="Идентификатор платежа",
         ),
     ]
     payment_link: Annotated[
         str,
         Field(
-            examples=['https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43'],
-            serialization_alias='paymentLink',
-            title='Ссылка на оплату',
+            examples=["https://merch.example.com/order/?uuid=16ea4c54-bf1d-4e6a-a1ef-53ad55666e43"],
+            serialization_alias="paymentLink",
+            title="Ссылка на оплату",
         ),
     ]
     merchant_id: Annotated[
         str | None,
         Field(
-            examples=['200000000001056'],
-            serialization_alias='merchantId',
-            title='Идентификатор торговой точки в интернет-эквайринге',
+            examples=["200000000001056"],
+            serialization_alias="merchantId",
+            title="Идентификатор торговой точки в интернет-эквайринге",
         ),
     ] = None
     consumer_id: Annotated[
         str | None,
         Field(
-            examples=['fedac807-078d-45ac-a43b-5c01c57edbf8'],
-            serialization_alias='consumerId',
-            title='Идентификатор покупателя',
+            examples=["fedac807-078d-45ac-a43b-5c01c57edbf8"],
+            serialization_alias="consumerId",
+            title="Идентификатор покупателя",
         ),
     ] = None
     options: Annotated[
-        AcquiringSubscriptionOutputOptions | None, Field(serialization_alias='Options', title='Опции подписки')
+        AcquiringSubscriptionOutputOptions | None, Field(serialization_alias="Options", title="Опции подписки")
     ] = None
-    supplier: Annotated[SupplierModel | None, Field(serialization_alias='Supplier', title='Данные поставщика')] = None
-    recurring: Annotated[bool | None, Field(title='Создание рекуррентной оплаты')] = None
+    supplier: Annotated[SupplierModel | None, Field(serialization_alias="Supplier", title="Данные поставщика")] = None
+    recurring: Annotated[bool | None, Field(title="Создание рекуррентной оплаты")] = None
     payment_link_id: Annotated[
         str | None,
-        Field(max_length=45, min_length=1, serialization_alias='paymentLinkId', title='Уникальный номер заказа'),
+        Field(max_length=45, min_length=1, serialization_alias="paymentLinkId", title="Уникальный номер заказа"),
     ] = None
 
 
 class AcquiringSubscriptionListResponseModel(BaseModel):
     subscription: Annotated[
-        Sequence[AcquiringSubscriptionListItemModel], Field(serialization_alias='Subscription', title='Subscription')
+        Sequence[AcquiringSubscriptionListItemModel], Field(serialization_alias="Subscription", title="Subscription")
     ]
 
 
 class ActModel(BaseModel):
     positions: Annotated[
-        Sequence[PositionModel], Field(min_length=1, serialization_alias='Positions', title='Список позиций')
+        Sequence[PositionModel], Field(min_length=1, serialization_alias="Positions", title="Список позиций")
     ]
     date: Annotated[
         date_aliased | None,
         Field(
-            examples=['2010-10-29'],
-            title='Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.',
+            examples=["2010-10-29"],
+            title="Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.",
         ),
     ] = None
     total_amount: Annotated[
-        float, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalAmount', title='Сумма всех позиций с НДС')
+        float, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalAmount", title="Сумма всех позиций с НДС")
     ]
     total_nds: Annotated[
-        float | None, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalNds', title='Сумма НДС')
+        float | None, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalNds", title="Сумма НДС")
     ] = None
-    number: Annotated[str, Field(examples=['1'], title='Номер акта')]
+    number: Annotated[str, Field(examples=["1"], title="Номер акта")]
     based_on: Annotated[
         str | None,
         Field(
-            examples=['Основание платежа'],
-            serialization_alias='basedOn',
-            title='Документ, на основании которого вы выставляете акт',
+            examples=["Основание платежа"],
+            serialization_alias="basedOn",
+            title="Документ, на основании которого вы выставляете акт",
         ),
     ] = None
 
 
 class BalanceListModel(BaseModel):
-    balance: Annotated[Sequence[BalanceModel], Field(serialization_alias='Balance', title='Balance')]
+    balance: Annotated[Sequence[BalanceModel], Field(serialization_alias="Balance", title="Balance")]
 
 
 class BalanceListResponseModel(BaseModel):
-    data: Annotated[BalanceListModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[BalanceListModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class CardTransactionListModel(BaseModel):
     transactions: Annotated[
-        Sequence[CardTransactionModel], Field(serialization_alias='Transactions', title='Transactions')
+        Sequence[CardTransactionModel], Field(serialization_alias="Transactions", title="Transactions")
     ]
 
 
 class CardTransactionsListResponseModel(BaseModel):
-    data: Annotated[CardTransactionListModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[CardTransactionListModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class ConsentCreateRequest(BaseModel):
-    data: Annotated[ConsentCreateRequestModel, Field(serialization_alias='Data')]
-    risks: Annotated[Mapping[str, Any] | None, Field(serialization_alias='Risks', title='Risks')] = None
+    data: Annotated[ConsentCreateRequestModel, Field(serialization_alias="Data")]
+    risks: Annotated[Mapping[str, Any] | None, Field(serialization_alias="Risks", title="Risks")] = None
 
 
 class ConsentListModel(BaseModel):
-    consent: Annotated[Sequence[ConsentResponseModel], Field(serialization_alias='Consent', title='Consent')]
+    consent: Annotated[Sequence[ConsentResponseModel], Field(serialization_alias="Consent", title="Consent")]
 
 
 class ConsentListResponse(BaseModel):
-    data: Annotated[ConsentListModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[ConsentListModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class ContentAct(BaseModel):
-    act: Annotated[ActModel, Field(serialization_alias='Act', title='Содержимое акта')]
+    act: Annotated[ActModel, Field(serialization_alias="Act", title="Содержимое акта")]
 
 
 class ContentUpd(BaseModel):
-    upd: Annotated[UpdModel, Field(serialization_alias='Upd', title='Содержимое УПД')]
+    upd: Annotated[UpdModel, Field(serialization_alias="Upd", title="Содержимое УПД")]
 
 
 class CustomerInfoResponseV3(BaseModel):
-    status: Annotated[StatusEnum, Field(examples=['Active'], title='Статус объекта')]
+    status: Annotated[StatusEnum, Field(examples=["Active"], title="Статус объекта")]
     legal_id: Annotated[
         str,
         Field(
-            examples=['LF0000000001'],
-            serialization_alias='legalId',
-            title='Идентификатор зарегистрированного юрлица в СБП (12 символов)',
+            examples=["LF0000000001"],
+            serialization_alias="legalId",
+            title="Идентификатор зарегистрированного юрлица в СБП (12 символов)",
         ),
     ]
     created_at: Annotated[
         str,
-        Field(examples=['2019-01-01T06:06:06.364+00:00'], serialization_alias='createdAt', title='Время регистрации'),
+        Field(examples=["2019-01-01T06:06:06.364+00:00"], serialization_alias="createdAt", title="Время регистрации"),
     ]
-    address: Annotated[str | None, Field(examples=['УЛИЦА ТАТАРСКАЯ Б. ДОМ 11'], title='Юридический адрес')] = None
-    city: Annotated[str | None, Field(examples=['Москва'], title='Город')] = None
+    address: Annotated[str | None, Field(examples=["УЛИЦА ТАТАРСКАЯ Б. ДОМ 11"], title="Юридический адрес")] = None
+    city: Annotated[str | None, Field(examples=["Москва"], title="Город")] = None
     country_code: Annotated[
         str,
         Field(
-            examples=['RU'],
-            serialization_alias='countryCode',
+            examples=["RU"],
+            serialization_alias="countryCode",
             title='код страны-регистрации юридического лица, в формате "ISO 3166, Alpha-2"',
         ),
     ]
     country_sub_division_code: Annotated[
         str | None,
         Field(
-            examples=['45'],
-            serialization_alias='countrySubDivisionCode',
-            title='Код региона-регистрации юридического лица, первые две цифры кода ОКТМО',
+            examples=["45"],
+            serialization_alias="countrySubDivisionCode",
+            title="Код региона-регистрации юридического лица, первые две цифры кода ОКТМО",
         ),
     ] = None
-    zip_code: Annotated[str | None, Field(examples=['115184'], serialization_alias='zipCode', title='Индекс')] = None
+    zip_code: Annotated[str | None, Field(examples=["115184"], serialization_alias="zipCode", title="Индекс")] = None
     customer_code: Annotated[
-        str, Field(examples=['300000092'], serialization_alias='customerCode', title='Уникальный код клиента')
+        str, Field(examples=["300000092"], serialization_alias="customerCode", title="Уникальный код клиента")
     ]
     entity_type: Annotated[
         str | None,
         Field(
-            examples=['АО'], serialization_alias='entityType', title='Организационно-правовая форма юридического лица'
+            examples=["АО"], serialization_alias="entityType", title="Организационно-правовая форма юридического лица"
         ),
     ] = None
-    inn: Annotated[str, Field(examples=['7706812159'], title='ИНН')]
-    kpp: Annotated[str | None, Field(examples=['770501001'], title='КПП')] = None
+    inn: Annotated[str, Field(examples=["7706812159"], title="ИНН")]
+    kpp: Annotated[str | None, Field(examples=["770501001"], title="КПП")] = None
     name: Annotated[
         str,
         Field(
             examples=['АКЦИОНЕРНОЕ ОБЩЕСТВО "НАЦИОНАЛЬНАЯ СИСТЕМА ПЛАТЕЖНЫХ КАРТ"'],
-            title='Полное наименование юридического лица',
+            title="Полное наименование юридического лица",
         ),
     ]
-    ogrn: Annotated[str, Field(examples=['1147746831352'], title='ОГРН')]
-    bank_code: Annotated[str, Field(examples=['041234678'], serialization_alias='bankCode', title='БИК банка клиента')]
-    merchant_list: Annotated[Sequence[Merchant] | None, Field(serialization_alias='MerchantList', title='Merchantlist')] = (
-        None
-    )
-    account_list: Annotated[Sequence[Account] | None, Field(serialization_alias='AccountList', title='Accountlist')] = (
+    ogrn: Annotated[str, Field(examples=["1147746831352"], title="ОГРН")]
+    bank_code: Annotated[str, Field(examples=["041234678"], serialization_alias="bankCode", title="БИК банка клиента")]
+    merchant_list: Annotated[
+        Sequence[Merchant] | None, Field(serialization_alias="MerchantList", title="Merchantlist")
+    ] = None
+    account_list: Annotated[Sequence[Account] | None, Field(serialization_alias="AccountList", title="Accountlist")] = (
         None
     )
 
 
 class CustomerListModel(BaseModel):
-    customer: Annotated[Sequence[CustomerModel], Field(serialization_alias='Customer', title='Customer')]
+    customer: Annotated[Sequence[CustomerModel], Field(serialization_alias="Customer", title="Customer")]
 
 
 class CustomerListResponseModel(BaseModel):
-    data: Annotated[CustomerListModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[CustomerListModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class GetCashboxQRCodeRequestDataModel(BaseModel):
-    data: Annotated[GetCashboxQRCodeRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[GetCashboxQRCodeRequestModel, Field(serialization_alias="Data")]
 
 
 class GetCashboxQrCodeOperationInfoResponseDataModel(BaseModel):
-    data: Annotated[GetCashboxQrCodeOperationInfoResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[GetCashboxQrCodeOperationInfoResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class GetCashboxQrCodeStatusResponseDataModel(BaseModel):
-    data: Annotated[GetCashboxQrCodeStatusResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[GetCashboxQrCodeStatusResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class GetCustomerInfoResponseModelV3(BaseModel):
-    data: Annotated[CustomerInfoResponseV3, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[CustomerInfoResponseV3, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class InvoiceModel(BaseModel):
     positions: Annotated[
-        Sequence[PositionModel], Field(min_length=1, serialization_alias='Positions', title='Список позиций')
+        Sequence[PositionModel], Field(min_length=1, serialization_alias="Positions", title="Список позиций")
     ]
     date: Annotated[
         date_aliased | None,
         Field(
-            examples=['2010-10-29'],
-            title='Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.',
+            examples=["2010-10-29"],
+            title="Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.",
         ),
     ] = None
     total_amount: Annotated[
-        float, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalAmount', title='Сумма всех позиций с НДС')
+        float, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalAmount", title="Сумма всех позиций с НДС")
     ]
     total_nds: Annotated[
-        float | None, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalNds', title='Сумма НДС')
+        float | None, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalNds", title="Сумма НДС")
     ] = None
-    number: Annotated[str, Field(examples=['1'], title='Номер выставляемого счёта')]
+    number: Annotated[str, Field(examples=["1"], title="Номер выставляемого счёта")]
     based_on: Annotated[
         str | None,
         Field(
-            examples=['Основание платежа'],
-            serialization_alias='basedOn',
-            title='Документ, на основании которого выставляется счёт',
+            examples=["Основание платежа"],
+            serialization_alias="basedOn",
+            title="Документ, на основании которого выставляется счёт",
         ),
     ] = None
-    comment: Annotated[str | None, Field(examples=['Комментарий к платежу'], title='Комментарий')] = None
+    comment: Annotated[str | None, Field(examples=["Комментарий к платежу"], title="Комментарий")] = None
     payment_expiry_date: Annotated[
         date_aliased | None,
         Field(
-            examples=['2020-01-20'],
-            serialization_alias='paymentExpiryDate',
-            title='Срок оплаты в виде даты, приведенной к часовому поясу Москвы',
+            examples=["2020-01-20"],
+            serialization_alias="paymentExpiryDate",
+            title="Срок оплаты в виде даты, приведенной к часовому поясу Москвы",
         ),
     ] = None
 
 
 class InvoicefModel(BaseModel):
     positions: Annotated[
-        Sequence[PositionModel], Field(min_length=1, serialization_alias='Positions', title='Список позиций')
+        Sequence[PositionModel], Field(min_length=1, serialization_alias="Positions", title="Список позиций")
     ]
     date: Annotated[
         date_aliased | None,
         Field(
-            examples=['2010-10-29'],
-            title='Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.',
+            examples=["2010-10-29"],
+            title="Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.",
         ),
     ] = None
     total_amount: Annotated[
-        float, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalAmount', title='Сумма всех позиций с НДС')
+        float, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalAmount", title="Сумма всех позиций с НДС")
     ]
     total_nds: Annotated[
-        float | None, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalNds', title='Сумма НДС')
+        float | None, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalNds", title="Сумма НДС")
     ] = None
-    number: Annotated[str, Field(examples=['1'], title='Номер счёт-фактуры')]
+    number: Annotated[str, Field(examples=["1"], title="Номер счёт-фактуры")]
     based_on: Annotated[
         str | None,
         Field(
-            examples=['Основание платежа'],
-            serialization_alias='basedOn',
-            title='Документ, на основании которого выставляется счёт',
+            examples=["Основание платежа"],
+            serialization_alias="basedOn",
+            title="Документ, на основании которого выставляется счёт",
         ),
     ] = None
     shipment_documents: Annotated[
         Sequence[ShipmentDocumentModel] | None,
         Field(
             min_length=1,
-            serialization_alias='shipmentDocuments',
-            title='Реквизиты документа, подтверждающего отгрузку товаров, работ или услуг',
+            serialization_alias="shipmentDocuments",
+            title="Реквизиты документа, подтверждающего отгрузку товаров, работ или услуг",
         ),
     ] = None
 
 
 class PackingListModel(BaseModel):
     positions: Annotated[
-        Sequence[PositionModel], Field(min_length=1, serialization_alias='Positions', title='Список позиций')
+        Sequence[PositionModel], Field(min_length=1, serialization_alias="Positions", title="Список позиций")
     ]
     date: Annotated[
         date_aliased | None,
         Field(
-            examples=['2010-10-29'],
-            title='Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.',
+            examples=["2010-10-29"],
+            title="Дата выставления счета, приведенная к часовому поясу Москвы. Если не передана, то текущая дата.",
         ),
     ] = None
     total_amount: Annotated[
-        float, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalAmount', title='Сумма всех позиций с НДС')
+        float, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalAmount", title="Сумма всех позиций с НДС")
     ]
     total_nds: Annotated[
-        float | None, Field(examples=['1234.56'], ge=0.0, serialization_alias='totalNds', title='Сумма НДС')
+        float | None, Field(examples=["1234.56"], ge=0.0, serialization_alias="totalNds", title="Сумма НДС")
     ] = None
-    number: Annotated[str, Field(examples=['1'], title='Номер товарной накладной')]
+    number: Annotated[str, Field(examples=["1"], title="Номер товарной накладной")]
     based_on: Annotated[
         str | None,
         Field(
-            examples=['Основание платежа'],
-            serialization_alias='basedOn',
-            title='Документ, на основании которого вы выставляете накладную',
+            examples=["Основание платежа"],
+            serialization_alias="basedOn",
+            title="Документ, на основании которого вы выставляете накладную",
         ),
     ] = None
 
 
 class QRCodeListResponse(BaseModel):
-    qr_code_list: Annotated[Sequence[QrCode], Field(serialization_alias='qrCodeList', title='Qrcodelist')]
+    qr_code_list: Annotated[Sequence[QrCode], Field(serialization_alias="qrCodeList", title="Qrcodelist")]
 
 
 class QRCodeListResponseModel(BaseModel):
-    data: Annotated[QRCodeListResponse, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[QRCodeListResponse, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class QRCodeResponseModel(BaseModel):
-    data: Annotated[QrCode, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[QrCode, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class StatementInitResponseDataModel(BaseModel):
-    data: Annotated[StatementInitResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[StatementInitResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class StatementModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
+            examples=["40817810802000000008/044525104"],
             max_length=40,
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     statement_id: Annotated[
         str | None,
         Field(
-            examples=['23489'], max_length=40, serialization_alias='statementId', title='Идентификатор ресурса выписки'
+            examples=["23489"], max_length=40, serialization_alias="statementId", title="Идентификатор ресурса выписки"
         ),
     ] = None
-    status: Annotated[StatementStatus, Field(examples=['Ready'], title='Статус готовности выписки')]
+    status: Annotated[StatementStatus, Field(examples=["Ready"], title="Статус готовности выписки")]
     start_date_time: Annotated[
         date_aliased,
         Field(
-            examples=['2019-01-01'],
-            serialization_alias='startDateTime',
-            title='Дата начала выписки. Используется стандарт ISO8601',
+            examples=["2019-01-01"],
+            serialization_alias="startDateTime",
+            title="Дата начала выписки. Используется стандарт ISO8601",
         ),
     ]
     end_date_time: Annotated[
         date_aliased,
         Field(
-            examples=['2019-01-01'],
-            serialization_alias='endDateTime',
-            title='Дата окончания выписки. Используется стандарт ISO8601',
+            examples=["2019-01-01"],
+            serialization_alias="endDateTime",
+            title="Дата окончания выписки. Используется стандарт ISO8601",
         ),
     ]
     creation_date_time: Annotated[
         str,
         Field(
-            examples=['2019-01-01T06:06:06.364+00:00'],
-            serialization_alias='creationDateTime',
-            title='Дата и время создания ресурса. Используется стандарт ISO8601',
+            examples=["2019-01-01T06:06:06.364+00:00"],
+            serialization_alias="creationDateTime",
+            title="Дата и время создания ресурса. Используется стандарт ISO8601",
         ),
     ]
     start_date_balance: Annotated[
         float | None,
         Field(
             examples=[1234.5],
-            serialization_alias='startDateBalance',
-            title='Баланс на начало запрашиваемого периода выписки в валюте счета',
+            serialization_alias="startDateBalance",
+            title="Баланс на начало запрашиваемого периода выписки в валюте счета",
         ),
     ] = None
     end_date_balance: Annotated[
         float | None,
         Field(
             examples=[1234.5],
-            serialization_alias='endDateBalance',
-            title='Баланс на конец запрашиваемого периода выписки в валюте счета',
+            serialization_alias="endDateBalance",
+            title="Баланс на конец запрашиваемого периода выписки в валюте счета",
         ),
     ] = None
     transaction: Annotated[
-        Sequence[TransactionModel] | None, Field(serialization_alias='Transaction', title='Transaction')
+        Sequence[TransactionModel] | None, Field(serialization_alias="Transaction", title="Transaction")
     ] = None
 
 
 class ApplicationOpenBankingModelsExternalModelsAccountListResponseModel(BaseModel):
-    data: Annotated[AccountListModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AccountListModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringCreatePaymentOperationWithReceiptRequestDataModel(BaseModel):
-    data: Annotated[AcquiringCreatePaymentOperationWithReceiptRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[AcquiringCreatePaymentOperationWithReceiptRequestModel, Field(serialization_alias="Data")]
 
 
 class AcquiringCreatePaymentOperationWithReceiptResponseDataModel(BaseModel):
-    data: Annotated[AcquiringCreatePaymentOperationWithReceiptResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringCreatePaymentOperationWithReceiptResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringCreateSubscriptionRequestDataModel(BaseModel):
-    data: Annotated[AcquiringCreateSubscriptionRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[AcquiringCreateSubscriptionRequestModel, Field(serialization_alias="Data")]
 
 
 class AcquiringCreateSubscriptionResponseDataModel(BaseModel):
-    data: Annotated[AcquiringCreateSubscriptionResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringCreateSubscriptionResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringCreateSubscriptionWithReceiptRequestDataModel(BaseModel):
-    data: Annotated[AcquiringCreateSubscriptionWithReceiptRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[AcquiringCreateSubscriptionWithReceiptRequestModel, Field(serialization_alias="Data")]
 
 
 class AcquiringCreateSubscriptionWithReceiptResponseDataModel(BaseModel):
-    data: Annotated[AcquiringCreateSubscriptionWithReceiptResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringCreateSubscriptionWithReceiptResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringGetPaymentOperationInfoResponseDataModel(BaseModel):
-    data: Annotated[AcquiringGetPaymentOperationListResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringGetPaymentOperationListResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringGetPaymentOperationListResponseDataModel(BaseModel):
-    data: Annotated[AcquiringGetPaymentOperationListResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[PaginatedLinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringGetPaymentOperationListResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[PaginatedLinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class AcquiringSubscriptionListResponseDataModel(BaseModel):
-    data: Annotated[AcquiringSubscriptionListResponseModel, Field(serialization_alias='Data')]
-    links: Annotated[PaginatedLinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[AcquiringSubscriptionListResponseModel, Field(serialization_alias="Data")]
+    links: Annotated[PaginatedLinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class ContentInvoice(BaseModel):
-    invoice: Annotated[InvoiceModel, Field(serialization_alias='Invoice', title='Содержимое счета на оплату')]
+    invoice: Annotated[InvoiceModel, Field(serialization_alias="Invoice", title="Содержимое счета на оплату")]
 
 
 class ContentInvoicef(BaseModel):
-    invoicef: Annotated[InvoicefModel, Field(serialization_alias='Invoicef', title='Содержимое счета-фактуры')]
+    invoicef: Annotated[InvoicefModel, Field(serialization_alias="Invoicef", title="Содержимое счета-фактуры")]
 
 
 class ContentPackingList(BaseModel):
     packing_list: Annotated[
-        PackingListModel, Field(serialization_alias='PackingList', title='Содержимое товарной накладной')
+        PackingListModel, Field(serialization_alias="PackingList", title="Содержимое товарной накладной")
     ]
 
 
@@ -4599,64 +4601,64 @@ class InvoiceCreateRequestModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     customer_code: Annotated[
-        str, Field(examples=['300000092'], serialization_alias='customerCode', title='Уникальный код клиента')
+        str, Field(examples=["300000092"], serialization_alias="customerCode", title="Уникальный код клиента")
     ]
     second_side: Annotated[
         SecondSideModel,
-        Field(serialization_alias='SecondSide', title='Сторона заказчика/покупателя в сделке в документе'),
+        Field(serialization_alias="SecondSide", title="Сторона заказчика/покупателя в сделке в документе"),
     ]
-    content: Annotated[ContentInvoice, Field(serialization_alias='Content', title='Содержимое счета на оплату')]
+    content: Annotated[ContentInvoice, Field(serialization_alias="Content", title="Содержимое счета на оплату")]
 
 
 class StatementListModel(BaseModel):
-    statement: Annotated[Sequence[StatementModel], Field(serialization_alias='Statement', title='Statement')]
+    statement: Annotated[Sequence[StatementModel], Field(serialization_alias="Statement", title="Statement")]
 
 
 class StatementResponseDataModel(BaseModel):
-    data: Annotated[StatementListModel, Field(serialization_alias='Data')]
-    links: Annotated[LinkModel, Field(serialization_alias='Links')]
-    meta: Annotated[MetaModel, Field(serialization_alias='Meta')]
+    data: Annotated[StatementListModel, Field(serialization_alias="Data")]
+    links: Annotated[LinkModel, Field(serialization_alias="Links")]
+    meta: Annotated[MetaModel, Field(serialization_alias="Meta")]
 
 
 class ClosingDocumentCreateRequestModel(BaseModel):
     account_id: Annotated[
         str,
         Field(
-            examples=['40817810802000000008/044525104'],
-            serialization_alias='accountId',
-            title='Уникальный и неизменный идентификатор счёта',
+            examples=["40817810802000000008/044525104"],
+            serialization_alias="accountId",
+            title="Уникальный и неизменный идентификатор счёта",
         ),
     ]
     customer_code: Annotated[
-        str, Field(examples=['300000092'], serialization_alias='customerCode', title='Уникальный код клиента')
+        str, Field(examples=["300000092"], serialization_alias="customerCode", title="Уникальный код клиента")
     ]
     second_side: Annotated[
         SecondSideModel,
-        Field(serialization_alias='SecondSide', title='Сторона заказчика/покупателя в сделке в документе'),
+        Field(serialization_alias="SecondSide", title="Сторона заказчика/покупателя в сделке в документе"),
     ]
     document_id: Annotated[
         str | None,
         Field(
-            examples=['1cf95c4f-e794-4407-bac4-0829f19bd2be'],
-            serialization_alias='documentId',
-            title='ID родительского документа',
+            examples=["1cf95c4f-e794-4407-bac4-0829f19bd2be"],
+            serialization_alias="documentId",
+            title="ID родительского документа",
         ),
     ] = None
     content: Annotated[
         ContentAct | ContentPackingList | ContentInvoicef | ContentUpd,
-        Field(serialization_alias='Content', title='Содержимое закрывающего документа'),
+        Field(serialization_alias="Content", title="Содержимое закрывающего документа"),
     ]
 
 
 class InvoiceCreateRequestDataModel(BaseModel):
-    data: Annotated[InvoiceCreateRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[InvoiceCreateRequestModel, Field(serialization_alias="Data")]
 
 
 class ClosingDocumentCreateRequestDataModel(BaseModel):
-    data: Annotated[ClosingDocumentCreateRequestModel, Field(serialization_alias='Data')]
+    data: Annotated[ClosingDocumentCreateRequestModel, Field(serialization_alias="Data")]

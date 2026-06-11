@@ -7,7 +7,7 @@ API JSON. Each asserts WHY the behavior matters, not just that a call returns.
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Any, cast
 
 import niquests
 import pytest
@@ -17,7 +17,7 @@ from tochka_api import models
 
 from .fakes import FakeAsyncSession, FakeResponse
 
-LIST_ENVELOPE = {"Data": {"Operation": []}, "Links": {"self": "http://x"}, "Meta": {"totalPages": 7}}
+LIST_ENVELOPE: dict[str, Any] = {"Data": {"Operation": []}, "Links": {"self": "http://x"}, "Meta": {"totalPages": 7}}
 
 
 async def test_query_kwargs_map_to_wire_names_and_drop_none(
