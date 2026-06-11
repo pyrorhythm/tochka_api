@@ -1,0 +1,124 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tochka-api"
+version = "0.1.0"
+description = "Tochka Bank API Client"
+readme = "README.md"
+authors = [
+  {name = "Alexey Pechenin", email = "me@pyrorhythm.dev"}
+]
+maintainers = [
+  {name = "Alexey Pechenin", email = "me@pyrorhythm.dev"}
+]
+classifiers = [
+    "Typing :: Typed",
+    # TODO: Add additional classifiers as needed
+]
+license = {text = "MIT"}
+dependencies = [
+  "typer",
+  "rich",
+  "niquests[speedups]>=3.19.1",
+  "pydantic>=2.13.4",
+  "orjson>=3.11.9",
+  "email-validator>=2.3.0",
+]
+requires-python = ">= 3.12"
+
+[dependency-groups]
+dev = [
+    { include-group = "lint" },
+    { include-group = "test" },
+    { include-group = "typecheck" },
+]
+lint = [
+    "ruff",
+]
+test = [
+    "coverage",
+    "pytest",
+    "pytest-asyncio>=1.4.0",
+]
+typecheck = [
+    "pyrefly",
+    "zuban",
+]
+
+[project.urls]
+bugs = "https://github.com/pyrorhythm/tochka_api/issues"
+changelog = "https://github.com/pyrorhythm/tochka_api/releases"
+homepage = "https://github.com/pyrorhythm/tochka_api"
+
+[project.scripts]
+tochka_api = "tochka_api.cli:app"
+
+[tool.pyrefly]
+project-includes = ["src", "tests"]
+search-path = ["src", "."]
+
+# Zuban reads the [tool.mypy] table and runs in Mypy-compatible mode when it is present.
+[tool.mypy]
+files = ["src", "tests"]
+strict = true
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+
+[tool.coverage.run]
+branch = true
+parallel = true
+source = ["src/", "tests/"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 50
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if typing.TYPE_CHECKING:",
+    "@overload",
+    "@typing.overload",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+    "raise NotImplementedError",
+    "\\.\\.\\.",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = [
+    "sandbox: live tests against the Tochka sandbox (need TOCHKA_SANDBOX_TOKEN)",
+]
+
+[tool.uv]
+package = true
+default-groups = ["dev"]
+
+[tool.datamodel-codegen]
+allof-class-hierarchy = "always"
+capitalise-enum-members = true
+field-constraints = true
+formatters = ["builtin"]
+input-file-type = "openapi"
+snake-case-field = true
+use-annotated = true
+use-generic-container-types = true
+use-serialization-alias = true
+use-type-alias = true
+use-union-operator = true
+output-model-type = "pydantic_v2.BaseModel"
+set-default-enum-member = true
+use-enum-values-in-discriminator = true
