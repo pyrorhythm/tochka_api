@@ -7,11 +7,11 @@ from pathlib import Path
 
 import orjson as json
 
-from tochka_api import models
+from tochka_client import models
 
 ROOT = Path(__file__).resolve().parent.parent
 SWAGGER = ROOT / "swagger.json"
-OUT_DIR = ROOT / "src" / "tochka_api" / "mixins"
+OUT_DIR = ROOT / "src" / "tochka_client" / "mixins"
 
 HTTP_METHODS = ("get", "post", "put", "delete", "patch")
 TYPE_MAP = {"integer": "int", "number": "float", "boolean": "bool", "string": "str"}

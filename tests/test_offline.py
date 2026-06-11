@@ -12,8 +12,8 @@ from typing import Any, cast
 import niquests
 import pytest
 
-import tochka_api as tochka
-from tochka_api import models
+import tochka_client as tochka
+from tochka_client import models
 
 from .fakes import FakeAsyncSession, FakeResponse
 

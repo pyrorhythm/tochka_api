@@ -1,11 +1,11 @@
 # Tochka Bank API Client
 
-![PyPI version](https://img.shields.io/pypi/v/tochka-api.svg)
+![PyPI version](https://img.shields.io/pypi/v/tochka-client.svg)
 
 Tochka Bank API Client
 
-* GitHub: https://github.com/pyrorhythm/tochka-api/
-* PyPI package: https://pypi.org/project/tochka-api/
+* GitHub: https://github.com/pyrorhythm/tochka-client/
+* PyPI package: https://pypi.org/project/tochka-client/
 * Created by: **[Alexey Pechenin](https://pyrorhythm.dev/)** | GitHub https://github.com/pyrorhythm | PyPI https://pypi.org/user/pyrorhythm/
 * Free software: MIT License
 
@@ -23,14 +23,12 @@ To set up for local development:
 
 ```bash
 # Clone your fork
-git clone git@github.com:your_username/tochka-api.git
-cd tochka-api
+git clone git@github.com:your_username/tochka-client.git
+cd tochka-client
 
 # Install in editable mode with live updates
 uv tool install --editable .
 ```
-
-This installs the CLI globally but with live updates - any changes you make to the source code are immediately available when you run `tochka_api`.
 
 Run tests:
 

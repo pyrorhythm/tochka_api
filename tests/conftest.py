@@ -7,7 +7,7 @@ from typing import cast
 import niquests
 import pytest
 
-import tochka_api as tochka
+import tochka_client as tochka
 
 from .fakes import FakeAsyncSession
 

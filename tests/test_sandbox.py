@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-import tochka_api as tochka
-from tochka_api import models
+import tochka_client as tochka
+from tochka_client import models
 
 pytestmark = pytest.mark.sandbox
 

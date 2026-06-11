@@ -1,4 +1,4 @@
-# Justfile for tochka-api
+# Justfile for tochka-client
 
 # Show available commands
 list:
@@ -10,7 +10,7 @@ alias t := test
 alias tc := type-check
 
 codegen:
-    uvx --from datamodel-code-generator datamodel-codegen --input swagger.json --output src/tochka_api/models.py
+    uvx --from datamodel-code-generator datamodel-codegen --input swagger.json --output src/tochka_client/models.py
 
 # Type check the project with zuban
 type-check:

@@ -1,9 +1,9 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.11.20,<0.12"]
+build-backend = "uv_build"
 
 [project]
-name = "tochka-api"
+name = "tochka-client"
 version = "0.1.0"
 description = "Tochka Bank API Client"
 readme = "README.md"
@@ -48,12 +48,9 @@ typecheck = [
 ]
 
 [project.urls]
-bugs = "https://github.com/pyrorhythm/tochka_api/issues"
-changelog = "https://github.com/pyrorhythm/tochka_api/releases"
-homepage = "https://github.com/pyrorhythm/tochka_api"
-
-[project.scripts]
-tochka_api = "tochka_api.cli:app"
+bugs = "https://github.com/pyrorhythm/tochka-client/issues"
+changelog = "https://github.com/pyrorhythm/tochka-client/releases"
+homepage = "https://github.com/pyrorhythm/tochka-client"
 
 [tool.pyrefly]
 project-includes = ["src", "tests"]
